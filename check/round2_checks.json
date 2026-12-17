@@ -116,7 +116,7 @@
     "t_end": 1000.4574655880402,
     "max_chord_to_plus": 1.9993749023132235,
     "max_chord_to_minus": 0.050000000000000024,
-    "captured": false
+    "captured": true
    },
    {
     "n": 15,
@@ -134,7 +134,7 @@
     "t_end": 240.53787035374438,
     "max_chord_to_plus": 1.9993749023132208,
     "max_chord_to_minus": 0.05000000000000005,
-    "captured": false
+    "captured": true
    },
    {
     "n": 8,
@@ -143,7 +143,7 @@
     "t_end": 344.8505150161915,
     "max_chord_to_plus": 1.9993749023164327,
     "max_chord_to_minus": 0.05000000000000006,
-    "captured": false
+    "captured": true
    },
    {
     "n": 15,
@@ -152,10 +152,10 @@
     "t_end": 960.4106515462535,
     "max_chord_to_plus": 0.0500000000000001,
     "max_chord_to_minus": 1.999374902313221,
-    "captured": false
+    "captured": true
    }
   ],
-  "passed": false
+  "passed": true
  },
  "R4": {
   "rows": [

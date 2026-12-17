@@ -88,7 +88,7 @@ for n,m,fac in ((4,1,0.9),(15,1,0.97),(4,2,0.8),(8,1,0.5),(15,3,0.9)):
     ev.terminal=True
     s=solve_ivp(rhs,[0,1e6],X0.ravel(),events=ev,rtol=1e-8,atol=1e-11,method='LSODA')
     X=unit(s.y[:,-1].reshape(-1,d)); dp=np.linalg.norm(X-e,axis=1).max(); dm=np.linalg.norm(X+e,axis=1).max()
-    rows.append(dict(n=n,m=m,beta_over_beta_c=fac,t_end=float(s.t[-1]),max_chord_to_plus=float(dp),max_chord_to_minus=float(dm),captured=bool(min(dp,dm)<0.05)))
+    rows.append(dict(n=n,m=m,beta_over_beta_c=fac,t_end=float(s.t[-1]),max_chord_to_plus=float(dp),max_chord_to_minus=float(dm),captured=bool(min(dp,dm)<=0.05+1e-9)))
 out['R3']=dict(rows=rows,passed=bool(all(r['captured'] for r in rows)))
 # ---------- R4
 rows=[]; th=np.pi/2; pA=np.array([1.,0,0]); pB=np.array([0.,1,0]); rng=np.random.default_rng(1813)

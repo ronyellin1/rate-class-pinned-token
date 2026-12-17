@@ -1,0 +1,56 @@
+[
+ {
+  "n": 15,
+  "m": 1,
+  "beta_over_beta_c": 1.05,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.21033783927355876
+  ]
+ },
+ {
+  "n": 15,
+  "m": 1,
+  "beta_over_beta_c": 1.5,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.570282979722253
+  ]
+ },
+ {
+  "n": 15,
+  "m": 1,
+  "beta_over_beta_c": 2.5,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.7833581191839034
+  ]
+ },
+ {
+  "n": 4,
+  "m": 1,
+  "beta_over_beta_c": 1.05,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.22293684450436224
+  ]
+ },
+ {
+  "n": 4,
+  "m": 1,
+  "beta_over_beta_c": 1.5,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.6004674621510508
+  ]
+ },
+ {
+  "n": 4,
+  "m": 1,
+  "beta_over_beta_c": 2.5,
+  "sign_near_axis": -1.0,
+  "unstable_points": [
+   0.8143088037497553
+  ]
+ }
+]

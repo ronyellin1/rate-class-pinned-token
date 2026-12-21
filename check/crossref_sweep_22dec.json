@@ -1,0 +1,81 @@
+{
+ "Yi": [],
+ "KY": [],
+ "GCK": [],
+ "Rig": [
+  [
+   "proceedings-article",
+   "Proceedings of the International Congress of Mathematicians 2026 - Volume 7: Invited Lectures (Sections 15\u201320)",
+   null,
+   null,
+   "389-404",
+   [
+    2026,
+    7
+   ],
+   "10.1137/25m1826342",
+   [
+    "Rigollet"
+   ]
+  ]
+ ],
+ "LA": [],
+ "RST": [],
+ "RN": [],
+ "Alt": [
+  [
+   "journal-article",
+   "IEEE Transactions on Automatic Control",
+   "71",
+   "10",
+   "6582-6595",
+   [
+    2026,
+    10
+   ],
+   "10.1109/tac.2026.3687461",
+   [
+    "Altafini"
+   ]
+  ]
+ ],
+ "GLPR": [
+  [
+   "journal-article",
+   "Bulletin of the American Mathematical Society",
+   "62",
+   "3",
+   "427-479",
+   [
+    2025,
+    4,
+    29
+   ],
+   "10.1090/bull/1863",
+   [
+    "Geshkovski",
+    "Letrouit",
+    "Polyanskiy",
+    "Rigollet"
+   ]
+  ]
+ ],
+ "KPR": [
+  [
+   "proceedings-article",
+   "Advances in Neural Information Processing Systems 37",
+   null,
+   null,
+   "115652-115681",
+   [
+    2024
+   ],
+   "10.52202/079017-3673",
+   [
+    "Karagodin",
+    "Polyanskiy",
+    "Rigollet"
+   ]
+  ]
+ ]
+}

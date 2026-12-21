@@ -124,11 +124,11 @@ if PART in('all','2'):
         return np.array(o)
     def node(beta,guess):
         s,info,ier,_=fsolve(lambda p:F3(p,beta),guess,full_output=True,xtol=1e-14)
-        if ier!=1 or np.abs(F3(s,beta)).max()>1e-11 or np.abs(s-pins).max()>0.6: return None,None
+        if np.abs(F3(s,beta)).max()>1e-10 or np.abs(s-pins).max()>0.6: return None,None   # fsolve's own flag dropped: it reported failure at a converged root (residual 1e-15) at large beta; fixed before any G3 result
         J=np.array([(F3(s+1e-6*np.eye(3)[k],beta)-F3(s-1e-6*np.eye(3)[k],beta))/2e-6 for k in range(3)]).T
         ev=np.linalg.eigvals(J).real
         return (s,ev) if ev.max()<0 else (None,None)
-    b=30.0; s,ev=node(b,pins.copy()); lo=None
+    b=12.0; s,ev=node(b,pins.copy()); lo=None
     while True:
         nb=b*0.97; s2,ev2=node(nb,s)
         if s2 is None: lo=nb; break

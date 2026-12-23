@@ -1,15 +1,22 @@
 """Figure only (23 Dec 2026): illustrates results already checked in ghost_scaling_check and round4 G1. No new claim.
-Case theta = pi/2, n = 4, m = 1. Left: reduced field above, at and below beta_c. Right: phi(t) from the label for
+Case theta = pi/2, n = 4, m = 1. Left: the stable and the unstable fixed point against beta/beta_c (zeros of the reduced field). Right: phi(t) from the label for
 three distances below beta_c, with the time pi/sqrt(a b (beta_c - beta)) of eq. (ghostT) marked."""
 import numpy as np, json, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
 sys.argv=['x','none']; exec(open('round4_growth.py').read().split("if PART in('all','1')")[0])
 g=[x for x in json.load(open('round4_growth.json'))['PART2']['G1'] if x['theta']=='pi/2' and x['r']==4.0][0]
 th=np.pi/2; r=4.0; bc=g['beta_c']; a=g['a']; b=g['b']; pf=g['phi_fold']
-fig,ax=plt.subplots(1,2,figsize=(9.2,3.5)); ps=np.linspace(0,0.3,600)
-for fac,c,l in ((1.03,'C0',r'$\beta=1.03\,\beta_c$'),(1.0,'k',r'$\beta=\beta_c$'),(0.97,'C3',r'$\beta=0.97\,\beta_c$')):
-    ax[0].plot(ps,fvec(ps,fac*bc,th,r),color=c,lw=1.6,label=l)
-ax[0].axhline(0,color='0.6',lw=0.7); ax[0].set_xlabel(r'distance of the cluster from its label, $\varphi$ (rad)'); ax[0].set_ylabel(r'speed toward the other label, $\dot\varphi$'); ax[0].legend(frameon=False,fontsize=8); ax[0].set_ylim(-0.004,0.006)
+fig,ax=plt.subplots(1,2,figsize=(9.2,3.5))
+from scipy.optimize import brentq
+bs=bc*np.r_[1+np.logspace(-6,np.log10(0.35),160)]; st=[]; un=[]
+for be in bs:
+    ps=np.linspace(1e-9,th/2*0.98,6001); v=fvec(ps,be,th,r); idx=[i for i in range(len(ps)-1) if v[i]*v[i+1]<0][:2]
+    z=[brentq(lambda p:f(p,be,th,r),ps[i],ps[i+1],xtol=1e-14) for i in idx]; st.append(z[0]); un.append(z[1])
+B=np.r_[1.0,bs/bc]; ax[0].plot(B,np.r_[pf,st],'k-',lw=1.8,label='stable: the cluster rests here'); ax[0].plot(B,np.r_[pf,un],'k--',lw=1.4,label='unstable: edge of its basin')
+ax[0].plot([1],[pf],'o',color='C3',ms=6); ax[0].axvline(1,color='0.7',lw=0.7); ax[0].axvspan(0.85,1,color='C3',alpha=0.07)
+ax[0].annotate('the two meet;\nbelow, the ghost lingers here',xy=(1,pf),xytext=(0.862,0.24),fontsize=7.5,color='C3',arrowprops=dict(arrowstyle='->',color='C3',lw=0.8))
+ax[0].text(0.862,0.03,'no fixed point:\nthe cluster leaves',fontsize=7.5,color='0.3')
+ax[0].set_xlim(0.85,1.35); ax[0].set_ylim(0,0.45); ax[0].set_xlabel(r'sharpness of attention, $\beta/\beta_c$'); ax[0].set_ylabel(r'distance of the cluster from its label, $\varphi$ (rad)'); ax[0].legend(frameon=False,fontsize=8,loc='upper right')
 out={}
 for rel,c in ((1e-2,'C3'),(1e-3,'C1'),(1e-4,'C2')):
     beta=bc*(1-rel); T=np.pi/np.sqrt(a*b*bc*rel)
@@ -19,4 +26,4 @@ for rel,c in ((1e-2,'C3'),(1e-3,'C1'),(1e-4,'C2')):
     ax[1].axvline(T,color=c,lw=0.8,ls=':'); out[str(rel)]=dict(T_formula=T,T_sim=float(s.t_events[0][0]))
 ax[1].axhline(pf,color='0.6',lw=0.7); ax[1].text(1.2,pf+0.012,'where the fixed point was',fontsize=7,color='0.4')
 ax[1].set_xlabel('time'); ax[1].set_ylabel(r'$\varphi$ (rad)'); ax[1].legend(frameon=False,fontsize=8,loc='upper left')
-plt.tight_layout(); plt.savefig('../figs/fig-ghost.png',dpi=200); json.dump(out,open('fig_ghost.json','w'),indent=1); print(out,bc,pf)
+plt.tight_layout(); plt.savefig('../figs/fig-ghost.png',dpi=200); out['branch']=dict(beta_over_bc=B.tolist(),stable=[pf]+st,unstable=[pf]+un); json.dump(out,open('fig_ghost.json','w'),indent=1); print(out,bc,pf)

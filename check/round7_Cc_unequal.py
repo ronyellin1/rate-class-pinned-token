@@ -11,12 +11,12 @@ Pass: (a) C_c(4,4) and C_c(15,15) equal the equal-count C_c of the paper (10.921
 Reported, no rule: xi_1, xi_2 at the fold; a small table of C_c(r_1, r_2)."""
 import numpy as np, json, sys
 from scipy.optimize import fsolve
-def G(x,C,r1,r2):
+def Gun(x,C,r1,r2):
     E=lambda z: np.exp(-C*z*z/2); x1,x2=x; s=1-x1-x2
     return np.array([-x1*E(x1)+r2*s*E(s)+(1-x1)*E(1-x1), -x2*E(x2)+r1*s*E(s)+(1-x2)*E(1-x2)])
 def sys3(v,r1,r2):
-    x=v[:2]; C=v[2]; e=1e-6; J=np.array([(G(x+e*np.eye(2)[k],C,r1,r2)-G(x-e*np.eye(2)[k],C,r1,r2))/(2*e) for k in range(2)]).T
-    return np.r_[G(x,C,r1,r2),np.linalg.det(J)*1e2]
+    x=v[:2]; C=v[2]; e=1e-6; J=np.array([(Gun(x+e*np.eye(2)[k],C,r1,r2)-Gun(x-e*np.eye(2)[k],C,r1,r2))/(2*e) for k in range(2)]).T
+    return np.r_[Gun(x,C,r1,r2),np.linalg.det(J)*1e2]
 def Cc2(r1,r2):
     best=None
     for C0 in (8,10,12,14,16,18,22):

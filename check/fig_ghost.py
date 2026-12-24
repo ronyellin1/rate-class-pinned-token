@@ -13,9 +13,12 @@ for be in bs:
     ps=np.linspace(1e-9,th/2*0.98,6001); v=fvec(ps,be,th,r); idx=[i for i in range(len(ps)-1) if v[i]*v[i+1]<0][:2]
     z=[brentq(lambda p:f(p,be,th,r),ps[i],ps[i+1],xtol=1e-14) for i in idx]; st.append(z[0]); un.append(z[1])
 B=np.r_[1.0,bs/bc]; ax[0].plot(B,np.r_[pf,st],'k-',lw=1.8,label='stable: the cluster rests here'); ax[0].plot(B,np.r_[pf,un],'k--',lw=1.4,label='unstable: edge of its basin')
+from scipy.optimize import minimize_scalar
+bl=np.linspace(0.85,1.0,40); gl=[minimize_scalar(lambda p:f(p,x*bc,th,r),bounds=(0.03,0.30),method='bounded',options=dict(xatol=1e-10)).x for x in bl]
+ax[0].plot(bl,gl,':',color='C3',lw=1.6,label='no fixed point: slowest place (ghost)')
 ax[0].plot([1],[pf],'o',color='C3',ms=6); ax[0].axvline(1,color='0.7',lw=0.7); ax[0].axvspan(0.85,1,color='C3',alpha=0.07)
-ax[0].annotate('the two meet;\nbelow, the ghost lingers here',xy=(1,pf),xytext=(0.862,0.24),fontsize=7.5,color='C3',arrowprops=dict(arrowstyle='->',color='C3',lw=0.8))
-ax[0].text(0.862,0.03,'no fixed point:\nthe cluster leaves',fontsize=7.5,color='0.3')
+ax[0].annotate('the two meet',xy=(1,pf),xytext=(0.885,0.22),fontsize=7.5,color='C3',arrowprops=dict(arrowstyle='->',color='C3',lw=0.8))
+ax[0].text(0.862,0.03,'the cluster leaves',fontsize=7.5,color='0.3')
 ax[0].set_xlim(0.85,1.35); ax[0].set_ylim(0,0.45); ax[0].set_xlabel(r'sharpness of attention, $\beta/\beta_c$'); ax[0].set_ylabel(r'distance of the cluster from its label, $\varphi$ (rad)'); ax[0].legend(frameon=False,fontsize=8,loc='upper right')
 ps=np.linspace(0,0.3,600)
 for fac,c,l in ((1.03,'C0',r'$1.03\,\beta_c$: two fixed points'),(1.0,'k',r'$\beta_c$: they meet'),(0.97,'C3',r'$0.97\,\beta_c$: none')):
@@ -33,4 +36,4 @@ for rel,c in ((1e-2,'C3'),(1e-3,'C1'),(1e-4,'C2')):
     ax[1].axvline(T,color=c,lw=0.8,ls=':'); out[str(rel)]=dict(T_formula=T,T_sim=float(s.t_events[0][0]))
 ax[1].axhline(pf,color='0.6',lw=0.7); ax[1].text(1.2,pf+0.012,'where the fixed point was',fontsize=7,color='0.4')
 ax[1].set_xlabel('time'); ax[1].set_ylabel(r'$\varphi$ (rad)'); ax[1].legend(frameon=False,fontsize=8,loc='upper left')
-plt.tight_layout(); plt.savefig('../figs/fig-ghost.png',dpi=200); out['branch']=dict(beta_over_bc=B.tolist(),stable=[pf]+st,unstable=[pf]+un); json.dump(out,open('fig_ghost.json','w'),indent=1); print(out,bc,pf)
+plt.tight_layout(); plt.savefig('../figs/fig-ghost.png',dpi=200); out['ghost_line']=dict(beta_over_bc=bl.tolist(),phi_min=[float(x) for x in gl]); out['branch']=dict(beta_over_bc=B.tolist(),stable=[pf]+st,unstable=[pf]+un); json.dump(out,open('fig_ghost.json','w'),indent=1); print(out,bc,pf)

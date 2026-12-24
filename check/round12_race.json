@@ -131,5 +131,115 @@
   "half_point": 5.333333333333333,
   "prediction": 3.673051982854761,
   "met": false
+ },
+ "Y1": {
+  "d": 64,
+  "N": 24,
+  "m": 2,
+  "rows": [
+   {
+    "beta": 3.5,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 141.43080412856273
+   },
+   {
+    "beta": 4.5,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 201.10690883079735
+   },
+   {
+    "beta": 5.5,
+    "counts": {
+     "KEEP": 3,
+     "CAPTURED": 17,
+     "OTHER": 0
+    },
+    "t_settle_median": 307.0980051713482
+   },
+   {
+    "beta": 6.5,
+    "counts": {
+     "KEEP": 9,
+     "CAPTURED": 11,
+     "OTHER": 0
+    },
+    "t_settle_median": 381.63914514544297
+   },
+   {
+    "beta": 8,
+    "counts": {
+     "KEEP": 14,
+     "CAPTURED": 6,
+     "OTHER": 0
+    },
+    "t_settle_median": 524.6549760179244
+   }
+  ],
+  "half_point": 6.8,
+  "prediction": 5.35196761756641,
+  "met": false
+ },
+ "Y3": {
+  "d": 64,
+  "N": 12,
+  "m": 1,
+  "rows": [
+   {
+    "beta": 4.5,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 251.1376021295027
+   },
+   {
+    "beta": 5.5,
+    "counts": {
+     "KEEP": 1,
+     "CAPTURED": 19,
+     "OTHER": 0
+    },
+    "t_settle_median": 440.8170480887288
+   },
+   {
+    "beta": 6.7,
+    "counts": {
+     "KEEP": 3,
+     "CAPTURED": 17,
+     "OTHER": 0
+    },
+    "t_settle_median": 850.5514831215785
+   },
+   {
+    "beta": 8,
+    "counts": {
+     "KEEP": 8,
+     "CAPTURED": 12,
+     "OTHER": 0
+    },
+    "t_settle_median": 950.1973443464396
+   },
+   {
+    "beta": 9.5,
+    "counts": {
+     "KEEP": 11,
+     "CAPTURED": 9,
+     "OTHER": 0
+    },
+    "t_settle_median": 1973.9572459014246
+   }
+  ],
+  "half_point": 9.0,
+  "prediction": 6.741424385017189,
+  "met": false
  }
 }

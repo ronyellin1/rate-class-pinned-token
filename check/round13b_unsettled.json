@@ -1,0 +1,486 @@
+{
+ "8_4.0": [
+  {
+   "seed": 0,
+   "max_speed": 4.443059973708341e-16,
+   "max_chord_to_nearest": 0.034195799117727084,
+   "labels_holding": 3,
+   "assigned": 24,
+   "split": [
+    14,
+    8,
+    2
+   ]
+  },
+  {
+   "seed": 1,
+   "max_speed": 4.002966042486721e-16,
+   "max_chord_to_nearest": 0.025458553688761276,
+   "labels_holding": 3,
+   "assigned": 24,
+   "split": [
+    12,
+    9,
+    3
+   ]
+  },
+  {
+   "seed": 2,
+   "max_speed": 3.510833468576701e-16,
+   "max_chord_to_nearest": 0.0615545347898309,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    21,
+    3,
+    0
+   ]
+  },
+  {
+   "seed": 3,
+   "max_speed": 2.9893669801409083e-16,
+   "max_chord_to_nearest": 4.4273405789475394e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 4,
+   "max_speed": 3.510833468576701e-16,
+   "max_chord_to_nearest": 0.037835200203224076,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    13,
+    11,
+    0
+   ]
+  },
+  {
+   "seed": 5,
+   "max_speed": 3.3307142486596306e-16,
+   "max_chord_to_nearest": 0.06456945588314057,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    22,
+    2,
+    0
+   ]
+  },
+  {
+   "seed": 6,
+   "max_speed": 2.2221394694025363e-16,
+   "max_chord_to_nearest": 0.061554534789832006,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    21,
+    3,
+    0
+   ]
+  },
+  {
+   "seed": 7,
+   "max_speed": 3.3306690738754696e-16,
+   "max_chord_to_nearest": 3.4844027277880974e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 8,
+   "max_speed": 5.551115123125783e-16,
+   "max_chord_to_nearest": 3.0303191209571215e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 9,
+   "max_speed": 2.9893669801409083e-16,
+   "max_chord_to_nearest": 3.684284767501182e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 10,
+   "max_speed": 3.7238012298709097e-16,
+   "max_chord_to_nearest": 0.06456945588314028,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    22,
+    2,
+    0
+   ]
+  },
+  {
+   "seed": 11,
+   "max_speed": 5.23691153334427e-16,
+   "max_chord_to_nearest": 3.542290046519584e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 12,
+   "max_speed": 1.2321301866060464e-12,
+   "max_chord_to_nearest": 3.135338999845414e-11,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 13,
+   "max_speed": 3.3306690738754696e-16,
+   "max_chord_to_nearest": 3.884194229483362e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14,
+   "max_speed": 2.2247786310271853e-16,
+   "max_chord_to_nearest": 0.052585328085390404,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    18,
+    6,
+    0
+   ]
+  },
+  {
+   "seed": 15,
+   "max_speed": 4.002966042486721e-16,
+   "max_chord_to_nearest": 0.03783520020322189,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    13,
+    11,
+    0
+   ]
+  },
+  {
+   "seed": 16,
+   "max_speed": 3.332294980281256e-16,
+   "max_chord_to_nearest": 0.04371052631014365,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    15,
+    9,
+    0
+   ]
+  },
+  {
+   "seed": 17,
+   "max_speed": 3.841043270333388e-13,
+   "max_chord_to_nearest": 9.774113147341973e-12,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 18,
+   "max_speed": 3.7238012298709097e-16,
+   "max_chord_to_nearest": 0.04371052631014602,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    15,
+    9,
+    0
+   ]
+  },
+  {
+   "seed": 19,
+   "max_speed": 3.510833468576701e-16,
+   "max_chord_to_nearest": 0.03490750727714587,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    12,
+    12,
+    0
+   ]
+  }
+ ],
+ "16_4.0": [
+  {
+   "seed": 0,
+   "max_speed": 4.002966042486721e-16,
+   "max_chord_to_nearest": 4.731491273748397e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 1,
+   "max_speed": 2.9893669801409083e-16,
+   "max_chord_to_nearest": 2.1897020778056687e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 2,
+   "max_speed": 1.2602626989719468e-14,
+   "max_chord_to_nearest": 3.206868134605129e-13,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 3,
+   "max_speed": 2.9893669801409083e-16,
+   "max_chord_to_nearest": 3.836700112198049e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 4,
+   "max_speed": 4.002966042486721e-16,
+   "max_chord_to_nearest": 4.6271133556207615e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 5,
+   "max_speed": 5.23691153334427e-16,
+   "max_chord_to_nearest": 2.248030287623391e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 6,
+   "max_speed": 2.3214767356576782e-14,
+   "max_chord_to_nearest": 5.907412778416825e-13,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 7,
+   "max_speed": 1.2412670766236366e-16,
+   "max_chord_to_nearest": 0.06456945588313963,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    22,
+    2,
+    0
+   ]
+  },
+  {
+   "seed": 8,
+   "max_speed": 2.482534153247273e-16,
+   "max_chord_to_nearest": 5.661048867003676e-16,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 9,
+   "max_speed": 4.47545209131181e-16,
+   "max_chord_to_nearest": 4.6840360722841785e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 10,
+   "max_speed": 2.2215299868541707e-16,
+   "max_chord_to_nearest": 0.06155453478983246,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    21,
+    3,
+    0
+   ]
+  },
+  {
+   "seed": 11,
+   "max_speed": 6.473657049138938e-16,
+   "max_chord_to_nearest": 0.0615545347898294,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    21,
+    3,
+    0
+   ]
+  },
+  {
+   "seed": 12,
+   "max_speed": 2.220446049250313e-16,
+   "max_chord_to_nearest": 2.0380985511143445e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 13,
+   "max_speed": 2.482534153247273e-16,
+   "max_chord_to_nearest": 2.631954563432281e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14,
+   "max_speed": 2.220446049250313e-16,
+   "max_chord_to_nearest": 1.4475537224895361e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 15,
+   "max_speed": 3.6825597837230256e-15,
+   "max_chord_to_nearest": 3.533213490098934e-14,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 16,
+   "max_speed": 4.041272810440265e-16,
+   "max_chord_to_nearest": 1.3911054626160788e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 17,
+   "max_speed": 3.330770716278224e-16,
+   "max_chord_to_nearest": 0.06456945588314009,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    22,
+    2,
+    0
+   ]
+  },
+  {
+   "seed": 18,
+   "max_speed": 4.965068306494546e-16,
+   "max_chord_to_nearest": 1.4010381148703524e-15,
+   "labels_holding": 1,
+   "assigned": 24,
+   "split": [
+    24,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 19,
+   "max_speed": 7.108895957933346e-16,
+   "max_chord_to_nearest": 0.055563402081159424,
+   "labels_holding": 2,
+   "assigned": 24,
+   "split": [
+    19,
+    5,
+    0
+   ]
+  }
+ ]
+}

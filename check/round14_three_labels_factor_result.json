@@ -1,0 +1,7253 @@
+{
+ "script": "three_labels_factor.py",
+ "round": 14,
+ "smoke": false,
+ "seconds": 66.98715114593506,
+ "machine": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cores": 14,
+  "python": "3.14.4",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1"
+ },
+ "factor": 1.4,
+ "configs": {
+  "A": {
+   "d": 32,
+   "N": 24,
+   "m": 1,
+   "table": [
+    {
+     "beta": 9.5,
+     "three": 5,
+     "two": 13,
+     "one": 2,
+     "unsettled": 0
+    },
+    {
+     "beta": 11,
+     "three": 8,
+     "two": 12,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 12.5,
+     "three": 11,
+     "two": 8,
+     "one": 1,
+     "unsettled": 0
+    },
+    {
+     "beta": 14,
+     "three": 13,
+     "two": 7,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 16,
+     "three": 14,
+     "two": 6,
+     "one": 0,
+     "unsettled": 0
+    }
+   ],
+   "half_all_three": 12.0,
+   "half_at_least_two": null,
+   "two_label_law": 7.942056466749114,
+   "prediction": 11.11887905344876,
+   "met": true
+  },
+  "B": {
+   "d": 64,
+   "N": 24,
+   "m": 2,
+   "table": [
+    {
+     "beta": 6.5,
+     "three": 4,
+     "two": 10,
+     "one": 6,
+     "unsettled": 0
+    },
+    {
+     "beta": 8,
+     "three": 9,
+     "two": 9,
+     "one": 2,
+     "unsettled": 0
+    },
+    {
+     "beta": 9,
+     "three": 11,
+     "two": 8,
+     "one": 1,
+     "unsettled": 0
+    },
+    {
+     "beta": 10.5,
+     "three": 13,
+     "two": 6,
+     "one": 1,
+     "unsettled": 0
+    },
+    {
+     "beta": 12,
+     "three": 14,
+     "two": 5,
+     "one": 1,
+     "unsettled": 0
+    }
+   ],
+   "half_all_three": 8.5,
+   "half_at_least_two": null,
+   "two_label_law": 6.408259712854139,
+   "prediction": 8.971563597995795,
+   "met": true
+  },
+  "C": {
+   "d": 64,
+   "N": 24,
+   "m": 4,
+   "table": [
+    {
+     "beta": 3.5,
+     "three": 0,
+     "two": 5,
+     "one": 15,
+     "unsettled": 0
+    },
+    {
+     "beta": 4.5,
+     "three": 10,
+     "two": 7,
+     "one": 3,
+     "unsettled": 0
+    },
+    {
+     "beta": 5.5,
+     "three": 16,
+     "two": 3,
+     "one": 1,
+     "unsettled": 0
+    },
+    {
+     "beta": 6.5,
+     "three": 18,
+     "two": 2,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 8,
+     "three": 18,
+     "two": 1,
+     "one": 1,
+     "unsettled": 0
+    }
+   ],
+   "half_all_three": 4.5,
+   "half_at_least_two": 3.9166666666666665,
+   "two_label_law": 3.9100650744635455,
+   "prediction": 5.474091104248964,
+   "met": true
+  },
+  "D": {
+   "d": 16,
+   "N": 24,
+   "m": 2,
+   "table": [
+    {
+     "beta": 3.5,
+     "three": 1,
+     "two": 5,
+     "one": 14,
+     "unsettled": 0
+    },
+    {
+     "beta": 4.3,
+     "three": 3,
+     "two": 10,
+     "one": 7,
+     "unsettled": 0
+    },
+    {
+     "beta": 5.1,
+     "three": 8,
+     "two": 10,
+     "one": 2,
+     "unsettled": 0
+    },
+    {
+     "beta": 6,
+     "three": 12,
+     "two": 6,
+     "one": 2,
+     "unsettled": 0
+    },
+    {
+     "beta": 7.2,
+     "three": 14,
+     "two": 6,
+     "one": 0,
+     "unsettled": 0
+    }
+   ],
+   "half_all_three": 5.55,
+   "half_at_least_two": 3.957142857142857,
+   "two_label_law": 3.6644904847845456,
+   "prediction": 5.130286678698363,
+   "met": true
+  },
+  "E": {
+   "d": 16,
+   "N": 12,
+   "m": 1,
+   "table": [
+    {
+     "beta": 5.5,
+     "three": 8,
+     "two": 9,
+     "one": 3,
+     "unsettled": 0
+    },
+    {
+     "beta": 6.5,
+     "three": 12,
+     "two": 8,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 7.6,
+     "three": 14,
+     "two": 6,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 8.8,
+     "three": 15,
+     "two": 5,
+     "one": 0,
+     "unsettled": 0
+    },
+    {
+     "beta": 10.5,
+     "three": 16,
+     "two": 4,
+     "one": 0,
+     "unsettled": 0
+    }
+   ],
+   "half_all_three": 6.0,
+   "half_at_least_two": null,
+   "two_label_law": 5.4481733895500035,
+   "prediction": 7.627442745370004,
+   "met": false
+  }
+ },
+ "runs": [
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 4,
+   "settled": true,
+   "t_end": 171594.89884304404,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 2.3138431252293486e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 9,
+   "settled": true,
+   "t_end": 383884.0291900057,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 7.326570816837628e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 7,
+   "settled": true,
+   "t_end": 252739.94813303312,
+   "labels_holding": 3,
+   "split": [
+    12,
+    11,
+    1
+   ],
+   "max_chord_to_label": 6.849524924946933e-08
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 8,
+   "settled": true,
+   "t_end": 327178.36822813057,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 1.4273515526892685e-05
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 10,
+   "settled": true,
+   "t_end": 169907.91497738086,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 1.595900890761271e-07
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 0,
+   "settled": true,
+   "t_end": 289560.9075600385,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 2.2895048277976225e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 1,
+   "settled": true,
+   "t_end": 135901.20360131672,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 4.5762985014178186e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 13,
+   "settled": true,
+   "t_end": 190343.66571411912,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 2.4216558910643024e-05
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 2,
+   "settled": true,
+   "t_end": 292399.20325290784,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.977521276795096e-05
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 11,
+   "settled": true,
+   "t_end": 285140.5442176156,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 2.042167071918749e-07
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 6,
+   "settled": true,
+   "t_end": 334706.65118771564,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 3.269385693905029e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 5,
+   "settled": true,
+   "t_end": 201677.97521473013,
+   "labels_holding": 2,
+   "split": [
+    13,
+    11,
+    0
+   ],
+   "max_chord_to_label": 2.0568043584474497e-07
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 3,
+   "settled": true,
+   "t_end": 375302.70274986955,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 1.1958650609928617e-06
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 12,
+   "settled": true,
+   "t_end": 386346.01475128124,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 2.6851394843814048e-05
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 0,
+   "settled": true,
+   "t_end": 3269.9928925829454,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 1.0551660847253697e-07
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 14,
+   "settled": true,
+   "t_end": 187748.78434500404,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 1.916913986881374e-05
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 15,
+   "settled": true,
+   "t_end": 220883.85401343575,
+   "labels_holding": 3,
+   "split": [
+    12,
+    8,
+    4
+   ],
+   "max_chord_to_label": 2.5923295405120463e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 16,
+   "settled": true,
+   "t_end": 216336.1151519301,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 3.2326083097095833e-09
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 19,
+   "settled": true,
+   "t_end": 210752.2118307563,
+   "labels_holding": 3,
+   "split": [
+    11,
+    9,
+    4
+   ],
+   "max_chord_to_label": 7.669030724014899e-10
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 17,
+   "settled": true,
+   "t_end": 50384.93101232906,
+   "labels_holding": 3,
+   "split": [
+    14,
+    5,
+    5
+   ],
+   "max_chord_to_label": 2.9437541054234195e-10
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 2,
+   "settled": true,
+   "t_end": 7472.842222866231,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 5.935308527559392e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 6,
+   "settled": true,
+   "t_end": 4013.131877877792,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 1.1211139662744259e-07
+  },
+  {
+   "key": "A",
+   "beta": 16,
+   "seed": 18,
+   "settled": true,
+   "t_end": 939626.2521139705,
+   "labels_holding": 3,
+   "split": [
+    11,
+    9,
+    4
+   ],
+   "max_chord_to_label": 1.9028965265020893e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 10,
+   "settled": true,
+   "t_end": 2675.293414201963,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 6.594788154834816e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 5,
+   "settled": true,
+   "t_end": 11705.648617092816,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 5.9353093081615425e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 8,
+   "settled": true,
+   "t_end": 4422.695438834857,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 9.232703251677148e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 1,
+   "settled": true,
+   "t_end": 14591.06244050723,
+   "labels_holding": 3,
+   "split": [
+    22,
+    1,
+    1
+   ],
+   "max_chord_to_label": 1.3849055263753487e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 9,
+   "settled": true,
+   "t_end": 3496.0382904669855,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.5168013011867484e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 7,
+   "settled": true,
+   "t_end": 8622.853731153193,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 1.055166132031892e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 4,
+   "settled": true,
+   "t_end": 4857.392995776143,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.5168012866494755e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 14,
+   "settled": true,
+   "t_end": 3100.623856648319,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 8.573224461601011e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 17,
+   "settled": true,
+   "t_end": 4383.192934841938,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.2530097999671534e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 19,
+   "settled": true,
+   "t_end": 1282.684823061058,
+   "labels_holding": 3,
+   "split": [
+    10,
+    10,
+    4
+   ],
+   "max_chord_to_label": 3.956873916282365e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 3,
+   "settled": true,
+   "t_end": 10520.255519453067,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 9.23270304341497e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 16,
+   "settled": true,
+   "t_end": 2965.8482398215383,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 8.57322443682027e-08
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 4,
+   "settled": true,
+   "t_end": 45846.42963342616,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 4.599132751460409e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 0,
+   "settled": true,
+   "t_end": 61552.4906598109,
+   "labels_holding": 3,
+   "split": [
+    14,
+    5,
+    5
+   ],
+   "max_chord_to_label": 5.910021986309829e-09
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 11,
+   "settled": true,
+   "t_end": 9061.994377054074,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 8.573224723699079e-08
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 1,
+   "settled": true,
+   "t_end": 35829.82312951116,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 9.194701711021414e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 7,
+   "settled": true,
+   "t_end": 55517.30637774107,
+   "labels_holding": 3,
+   "split": [
+    12,
+    11,
+    1
+   ],
+   "max_chord_to_label": 6.66862656180778e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 12,
+   "settled": true,
+   "t_end": 16834.326272196537,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.2530134935652584e-07
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 15,
+   "settled": true,
+   "t_end": 5476.739609743516,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 5.275830437451235e-08
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 2,
+   "settled": true,
+   "t_end": 75959.74976848577,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.675938000442464e-05
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 6,
+   "settled": true,
+   "t_end": 67416.1593213082,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 1.2728415667477534e-06
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 9,
+   "settled": true,
+   "t_end": 47408.37614254738,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 9.870019506783218e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 3,
+   "settled": true,
+   "t_end": 257627.4254050687,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 5.143411258628789e-07
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 8,
+   "settled": true,
+   "t_end": 43917.801830981254,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 1.5196869049927751e-05
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 978.7354476796377,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 1.001128641171612e-06
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 10,
+   "settled": true,
+   "t_end": 31333.09734955918,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 1.6608515923078444e-07
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 5,
+   "settled": true,
+   "t_end": 203074.42105825988,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.4468920344017311e-05
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 13,
+   "settled": true,
+   "t_end": 29112.24206047846,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.350683745787067e-08
+  },
+  {
+   "key": "B",
+   "beta": 12,
+   "seed": 18,
+   "settled": true,
+   "t_end": 7673.13483461039,
+   "labels_holding": 3,
+   "split": [
+    11,
+    7,
+    6
+   ],
+   "max_chord_to_label": 3.297393543466424e-08
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 19,
+   "settled": true,
+   "t_end": 29831.263224475973,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 3.7201380935552608e-06
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 15,
+   "settled": true,
+   "t_end": 62202.979283752175,
+   "labels_holding": 3,
+   "split": [
+    12,
+    8,
+    4
+   ],
+   "max_chord_to_label": 5.216796215312108e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 17,
+   "settled": true,
+   "t_end": 11975.289960001614,
+   "labels_holding": 3,
+   "split": [
+    14,
+    5,
+    5
+   ],
+   "max_chord_to_label": 5.9101469027511e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 11,
+   "settled": true,
+   "t_end": 44805.118282044845,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 2.1739245284334715e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 2333.235754428264,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 6.257053748897845e-07
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 14,
+   "settled": true,
+   "t_end": 34029.45786513237,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 2.0371278419635998e-05
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 1608.3444626708913,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.3765518992367031e-06
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 13,
+   "settled": true,
+   "t_end": 32893.14622626658,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.4216508249617545e-05
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 2666.9351354198034,
+   "labels_holding": 3,
+   "split": [
+    16,
+    7,
+    1
+   ],
+   "max_chord_to_label": 9.385581025466207e-07
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 12,
+   "settled": true,
+   "t_end": 64185.419333721264,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 2.8616675481511266e-05
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 835.4214782058766,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.4391224403088763e-06
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 893.6643823350136,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 6.257054014334064e-07
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 16,
+   "settled": true,
+   "t_end": 44753.646743797515,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 5.61847824417711e-09
+  },
+  {
+   "key": "A",
+   "beta": 14,
+   "seed": 18,
+   "settled": true,
+   "t_end": 347459.034892865,
+   "labels_holding": 3,
+   "split": [
+    11,
+    8,
+    5
+   ],
+   "max_chord_to_label": 1.8285350257949574e-08
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 745.7069803839923,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 8.134170220409473e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 482.5732004152203,
+   "labels_holding": 3,
+   "split": [
+    10,
+    10,
+    4
+   ],
+   "max_chord_to_label": 3.754232532000751e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 846.168260594218,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 8.134170225920732e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 948.3291647489517,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 1.063699183088971e-06
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 2092.8153158874393,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 5.631348615547576e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 1205.730721686748,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.1888402662101899e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 13531.162648297799,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 8.722445549534635e-08
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 3324.900562757412,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 5.631348627531578e-07
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 8535.92639212394,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.187333592722632e-08
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 3004.6282913348928,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 1.001128641219686e-06
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 3630.610451738508,
+   "labels_holding": 3,
+   "split": [
+    22,
+    1,
+    1
+   ],
+   "max_chord_to_label": 1.3139813683170408e-06
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 3133.8534105009485,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 8.134170226043214e-07
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 19330.05132145878,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 4.361092921648115e-08
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 20880.520066902554,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 5.608009712049793e-08
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 22063.125974443257,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.439122572474176e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 24248.574046420537,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.463787018982003e-05
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 6867.9019093425895,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 9.343757003580156e-08
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 4296.529613683326,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 2.1210697965418042e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 8500.8313775619,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 1.7072053992205818e-07
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 18029.14185732976,
+   "labels_holding": 3,
+   "split": [
+    15,
+    8,
+    1
+   ],
+   "max_chord_to_label": 1.1550052845173428e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 9021.990351839573,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.4957619068895936e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 0,
+   "settled": true,
+   "t_end": 388.7385552182021,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 9.499605179759114e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 14563.078448601414,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 1.3407984099523865e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 87496.62435105717,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 0.00010419938264275824
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 11626.980271696719,
+   "labels_holding": 3,
+   "split": [
+    15,
+    6,
+    3
+   ],
+   "max_chord_to_label": 2.3015222454719877e-07
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 3,
+   "settled": true,
+   "t_end": 539.0947584462829,
+   "labels_holding": 3,
+   "split": [
+    16,
+    7,
+    1
+   ],
+   "max_chord_to_label": 8.90587980145039e-06
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 37535.81137277833,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.3765518509396163e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 16943.530300907612,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 3.0207812256846433e-05
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 4180.156994377588,
+   "labels_holding": 3,
+   "split": [
+    14,
+    5,
+    5
+   ],
+   "max_chord_to_label": 5.607284713221233e-08
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 11808.409388451159,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 3.868941019275021e-05
+  },
+  {
+   "key": "B",
+   "beta": 10.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 2779.385378716164,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 6.257054011156298e-07
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 9993.013111356344,
+   "labels_holding": 3,
+   "split": [
+    12,
+    8,
+    4
+   ],
+   "max_chord_to_label": 4.9838318446098545e-08
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 8082.084982590031,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 3.872076380852608e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 7,
+   "settled": true,
+   "t_end": 1180.3515334123929,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 9.499605533605302e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 9,
+   "settled": true,
+   "t_end": 205.816993338779,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.3655682480543281e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 10,
+   "settled": true,
+   "t_end": 344.93601962364806,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 6.5309784859879915e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 1,
+   "settled": true,
+   "t_end": 870.449149891712,
+   "labels_holding": 3,
+   "split": [
+    22,
+    1,
+    1
+   ],
+   "max_chord_to_label": 1.2468231912068735e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 2,
+   "settled": true,
+   "t_end": 653.480433373302,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.3061956502323758e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 4,
+   "settled": true,
+   "t_end": 815.3372760579588,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.3061957258419614e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 6,
+   "settled": true,
+   "t_end": 479.01857540542903,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 1.0093330464480255e-05
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 69258.74322722794,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.4077736208673991e-05
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 13180.448956109158,
+   "labels_holding": 3,
+   "split": [
+    12,
+    10,
+    2
+   ],
+   "max_chord_to_label": 6.17790821881103e-08
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 14,
+   "settled": true,
+   "t_end": 255.20702571099244,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 7.718429130863627e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 16,
+   "settled": true,
+   "t_end": 247.56703586900673,
+   "labels_holding": 3,
+   "split": [
+    15,
+    8,
+    1
+   ],
+   "max_chord_to_label": 8.312154497858604e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 19,
+   "settled": true,
+   "t_end": 133.34490492703026,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 4.7498025498775215e-06
+  },
+  {
+   "key": "A",
+   "beta": 12.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 66079.69009197861,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 1.1456716041189198e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 17,
+   "settled": true,
+   "t_end": 355.6046926013022,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 1.2468231975380211e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 13,
+   "settled": true,
+   "t_end": 1029.4093341396724,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.040317964975534e-08
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 15,
+   "settled": true,
+   "t_end": 506.2582858231988,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 5.9372531841474205e-06
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 11,
+   "settled": true,
+   "t_end": 1119.6894852484193,
+   "labels_holding": 3,
+   "split": [
+    18,
+    5,
+    1
+   ],
+   "max_chord_to_label": 1.0093330465560998e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 1,
+   "settled": true,
+   "t_end": 6165.452610958235,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 8.275731201296588e-07
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 0,
+   "settled": true,
+   "t_end": 8918.326720669484,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 4.137884868192176e-07
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 4,
+   "settled": true,
+   "t_end": 4047.6840801930794,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.3177167625138484e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 8,
+   "settled": true,
+   "t_end": 1410.8457831017265,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 5.0548886437763976e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 18,
+   "settled": true,
+   "t_end": 1115.5307378154835,
+   "labels_holding": 3,
+   "split": [
+    19,
+    4,
+    1
+   ],
+   "max_chord_to_label": 1.0687055755715792e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 9,
+   "settled": true,
+   "t_end": 2557.8726268354394,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 8.866843194714817e-07
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 10,
+   "settled": true,
+   "t_end": 1279.6201013282093,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 5.911231907296105e-07
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 12,
+   "settled": true,
+   "t_end": 6147.345309871405,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.3655683502313678e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 6,
+   "settled": true,
+   "t_end": 2861.9910209551217,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 8.867345664412934e-07
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 7,
+   "settled": true,
+   "t_end": 5072.617062925593,
+   "labels_holding": 3,
+   "split": [
+    15,
+    8,
+    1
+   ],
+   "max_chord_to_label": 1.2153523715829543e-06
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 2,
+   "settled": true,
+   "t_end": 8241.18468132741,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.264196328134428e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 8,
+   "settled": true,
+   "t_end": 4405.112004520625,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.3061956738806805e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 1,
+   "settled": true,
+   "t_end": 415.9003602314153,
+   "labels_holding": 3,
+   "split": [
+    22,
+    1,
+    1
+   ],
+   "max_chord_to_label": 5.590222391373885e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 13,
+   "settled": true,
+   "t_end": 2059.2367917858646,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.399959831739662e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 17,
+   "settled": true,
+   "t_end": 1465.7195733322847,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 4.137866412752171e-07
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 0,
+   "settled": true,
+   "t_end": 282.24753809200445,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 5.856423469465774e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 5,
+   "settled": true,
+   "t_end": 623.2299084492739,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 5.856423733930581e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 4,
+   "settled": true,
+   "t_end": 451.6065113590588,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 6.122624879777364e-05
+  },
+  {
+   "key": "B",
+   "beta": 9,
+   "seed": 5,
+   "settled": true,
+   "t_end": 1298.0452982412758,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 1.306195736003499e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 19,
+   "settled": true,
+   "t_end": 2260.551946414261,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 4.023643719609086e-06
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 14,
+   "settled": true,
+   "t_end": 2944.5191166834543,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 5.4878746204241313e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 2,
+   "settled": true,
+   "t_end": 415.44713916855335,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 5.856424689643444e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 9,
+   "settled": true,
+   "t_end": 80.58726518289492,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 6.122624723084563e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 18,
+   "settled": true,
+   "t_end": 27670.645883127825,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 1.1513824191989869e-06
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 12,
+   "settled": true,
+   "t_end": 4354.176335450735,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 3.2109491676543894e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 3,
+   "settled": true,
+   "t_end": 19420.502995173672,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.405773646466933e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 15,
+   "settled": true,
+   "t_end": 2025.2680400568593,
+   "labels_holding": 3,
+   "split": [
+    12,
+    8,
+    4
+   ],
+   "max_chord_to_label": 4.728964235782993e-07
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 7,
+   "settled": true,
+   "t_end": 608.8683977097207,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 4.259216868570786e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 10,
+   "settled": true,
+   "t_end": 172.86071440787973,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 2.9282114552055845e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 14,
+   "settled": true,
+   "t_end": 144.12746502870544,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 3.460613620684933e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 3,
+   "settled": true,
+   "t_end": 577.7155184113263,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 6.122624298870041e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 16,
+   "settled": true,
+   "t_end": 4366.823667286028,
+   "labels_holding": 3,
+   "split": [
+    12,
+    10,
+    2
+   ],
+   "max_chord_to_label": 5.902957807527368e-07
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 5,
+   "settled": true,
+   "t_end": 19031.267700939898,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.262860710228265e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 18,
+   "settled": true,
+   "t_end": 389.35798648523473,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 5.324021239667053e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 19,
+   "settled": true,
+   "t_end": 84.37778814882388,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 2.6620105171529986e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 17,
+   "settled": true,
+   "t_end": 199.75660634075547,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 5.590222655222751e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 11,
+   "settled": true,
+   "t_end": 446.2054229863186,
+   "labels_holding": 3,
+   "split": [
+    18,
+    5,
+    1
+   ],
+   "max_chord_to_label": 4.525418086753063e-05
+  },
+  {
+   "key": "A",
+   "beta": 11,
+   "seed": 11,
+   "settled": true,
+   "t_end": 19649.096173942944,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.404628674112035e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 6,
+   "settled": true,
+   "t_end": 744.3084783512651,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.940072940962927e-08
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 16,
+   "settled": true,
+   "t_end": 114.61769974485146,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 3.4606138422667534e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 0,
+   "settled": true,
+   "t_end": 67.3746046039524,
+   "labels_holding": 3,
+   "split": [
+    16,
+    4,
+    4
+   ],
+   "max_chord_to_label": 1.5968233805450993e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 1,
+   "settled": true,
+   "t_end": 144.9448182444564,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 2.1290978704124753e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 2,
+   "settled": true,
+   "t_end": 50.94693811199585,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 1.4637547679674662e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 4,
+   "settled": true,
+   "t_end": 63.71658699470355,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 2.7944410060090923e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 3,
+   "settled": true,
+   "t_end": 67.40526627825858,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 1.8629606393082527e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 6,
+   "settled": true,
+   "t_end": 72.11979383682453,
+   "labels_holding": 3,
+   "split": [
+    13,
+    9,
+    2
+   ],
+   "max_chord_to_label": 1.4637547913352464e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 10,
+   "settled": true,
+   "t_end": 58.30852713240539,
+   "labels_holding": 3,
+   "split": [
+    9,
+    8,
+    7
+   ],
+   "max_chord_to_label": 2.6613722999303772e-06
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 12,
+   "settled": true,
+   "t_end": 100.31708747665313,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 1.4637547679426854e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 8,
+   "settled": true,
+   "t_end": 176.48011423368249,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 1.7298920088615428e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 5,
+   "settled": true,
+   "t_end": 136.96190257007083,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 1.1976175505289706e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 7,
+   "settled": true,
+   "t_end": 59.1927476633665,
+   "labels_holding": 3,
+   "split": [
+    12,
+    6,
+    6
+   ],
+   "max_chord_to_label": 7.984116866503949e-06
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 9,
+   "settled": true,
+   "t_end": 86.33497063105423,
+   "labels_holding": 3,
+   "split": [
+    19,
+    4,
+    1
+   ],
+   "max_chord_to_label": 2.395235124498365e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 11,
+   "settled": true,
+   "t_end": 128.83963629161684,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 1.7298920088766152e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 14,
+   "settled": true,
+   "t_end": 64.31279874454081,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 1.4637547679744044e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 15,
+   "settled": true,
+   "t_end": 69.69031735511074,
+   "labels_holding": 3,
+   "split": [
+    14,
+    7,
+    3
+   ],
+   "max_chord_to_label": 1.4637547803177588e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 15,
+   "settled": true,
+   "t_end": 306.44973444016375,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 2.6620105199092658e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 18,
+   "settled": true,
+   "t_end": 95.77683956901956,
+   "labels_holding": 3,
+   "split": [
+    14,
+    7,
+    3
+   ],
+   "max_chord_to_label": 1.4637547803605799e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 13,
+   "settled": true,
+   "t_end": 564.0944998980691,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.675931018279065e-12
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 17,
+   "settled": true,
+   "t_end": 79.53280708498238,
+   "labels_holding": 3,
+   "split": [
+    16,
+    7,
+    1
+   ],
+   "max_chord_to_label": 1.9960292718588404e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 16,
+   "settled": true,
+   "t_end": 110.6164418354928,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 1.7298920364931883e-05
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 893.084818942352,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.1218066066038709e-05
+  },
+  {
+   "key": "C",
+   "beta": 8,
+   "seed": 19,
+   "settled": true,
+   "t_end": 47.38267615568135,
+   "labels_holding": 3,
+   "split": [
+    11,
+    9,
+    4
+   ],
+   "max_chord_to_label": 9.314803134304095e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 939.2840159626294,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 1.3042291699785044e-05
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 8,
+   "settled": true,
+   "t_end": 1509.5312671993017,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 6.122624514756048e-05
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 428.00996424738395,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 7.852601076194989e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 327.7761609192062,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 8.290220773471384e-05
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 836.0627747112829,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.082891582514615e-05
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 706.4569254797887,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 5.609053689636354e-06
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 13,
+   "settled": true,
+   "t_end": 901.5448391006254,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.949219304283755e-08
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 543.5723698307288,
+   "labels_holding": 3,
+   "split": [
+    17,
+    5,
+    2
+   ],
+   "max_chord_to_label": 8.413588783382508e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 2057.9475988632307,
+   "labels_holding": 2,
+   "split": [
+    16,
+    8,
+    0
+   ],
+   "max_chord_to_label": 8.974510899362403e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 3617.7472770974427,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 9.398402334986347e-05
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 3279.922091599531,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 4.90035882181657e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 383.45503693834075,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 3.754232451553739e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 519.3996378878549,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 2.502821606003622e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 442.24495289872505,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 2.502821675066283e-07
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 711.2184930007403,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 5.832775447284821e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 1158.9710374243425,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 6.257054329946099e-07
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 2796.355484862325,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.091408438997265e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 963.007482118007,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 1.0011286399109986e-06
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 1114.9032078690977,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.0011288195712279e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 597.7706909118727,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 5.609063168134161e-06
+  },
+  {
+   "key": "B",
+   "beta": 8,
+   "seed": 12,
+   "settled": true,
+   "t_end": 3175.5172877360033,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 6.12262537412973e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 7793.884459216466,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.3765518707351827e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 4842.700119972246,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 8.413546872395134e-06
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 703.2198243943539,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 1.1262697228462333e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 5323.58709029246,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.3576861440089026e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 749.0619950150349,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 6.257054015369339e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 7041.224203125767,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 6.25705405213466e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 768.6937702323064,
+   "labels_holding": 3,
+   "split": [
+    8,
+    3,
+    1
+   ],
+   "max_chord_to_label": 8.759875637215708e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 3109.3286289902835,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 1.001128641873544e-06
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 581.9876904086167,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 3.7542324095737737e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 445.4907176680385,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 6.25705455752424e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 613.6347439705274,
+   "labels_holding": 3,
+   "split": [
+    6,
+    3,
+    3
+   ],
+   "max_chord_to_label": 3.754232408057181e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 787.1104328873987,
+   "labels_holding": 2,
+   "split": [
+    6,
+    6,
+    0
+   ],
+   "max_chord_to_label": 7.508465483255995e-07
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 666.740149298801,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 7.852620776826909e-06
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 1965.8630240930122,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.084447110234132e-05
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 1338.2714568969272,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 5.00564321170179e-07
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 226.93140614711666,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.000583136619097789
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 2851.9222400004005,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 6.257054013153632e-07
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 199.95454418577086,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.000583136651282106
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 769.7083324902587,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 5.005643212742601e-07
+  },
+  {
+   "key": "E",
+   "beta": 10.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 1042.735458344273,
+   "labels_holding": 3,
+   "split": [
+    7,
+    4,
+    1
+   ],
+   "max_chord_to_label": 7.508464848049196e-07
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 50.987098754657104,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366381093023
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 4982.417330261108,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 7.078394262665546e-05
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 153.4482652483954,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366194511063
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 1285.6993546518802,
+   "labels_holding": 3,
+   "split": [
+    12,
+    10,
+    2
+   ],
+   "max_chord_to_label": 5.60792801461733e-06
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 57.41080037700892,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 0.0002535357692558449
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 153.89303242686933,
+   "labels_holding": 3,
+   "split": [
+    19,
+    4,
+    1
+   ],
+   "max_chord_to_label": 0.00045636658653849853
+  },
+  {
+   "key": "A",
+   "beta": 9.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 7259.163367287474,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 3.353066056601153e-05
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 122.73247970609772,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366468069581
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 53.949811236242546,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.8188058781893966e-08
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 345.0085798536075,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366452754524
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 264.9711542439382,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366082748251
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 341.553909622653,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.811992946868246e-08
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 26.191249050688416,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 0.00017714042746351738
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 82.86033395064463,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 0.0002535362735086842
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 697.0954653303489,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.0005577827865780783
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 375.1133061321487,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.81340468780442e-08
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 31.56452970193239,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.00020244629789698757
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 19.935617502751324,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 0.0001644875517382638
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 345.0872396600926,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.8099844434753756e-08
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 21.17098841256406,
+   "labels_holding": 3,
+   "split": [
+    12,
+    6,
+    6
+   ],
+   "max_chord_to_label": 7.591727298138335e-05
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 21.437121007301982,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 0.00020244640996995705
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 28.75025274769776,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.0002657110714109065
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 23.627862389268905,
+   "labels_holding": 3,
+   "split": [
+    13,
+    10,
+    1
+   ],
+   "max_chord_to_label": 0.0001518348159406961
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 45.73284375652462,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 0.00011387603170775897
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 303.0279371655249,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.0005577828197422166
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 92.98597877698579,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 0.00017714042746228077
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 321.2611741053724,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.00043101189421426993
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 52.71025948031614,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 0.00016448755173856713
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 34.31216088602342,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 0.00013918172224817218
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 22.14758522975642,
+   "labels_holding": 3,
+   "split": [
+    9,
+    8,
+    7
+   ],
+   "max_chord_to_label": 2.530576385174591e-05
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 26.41653685576202,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 0.00016448771470854162
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 0,
+   "settled": true,
+   "t_end": 140.24033203029865,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 4.808887574842686e-06
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 18.57932509234037,
+   "labels_holding": 3,
+   "split": [
+    20,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.00024040510455100407
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 56.673677230669476,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.00024040524466903578
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 2,
+   "settled": true,
+   "t_end": 331.4474850960703,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 8.014812643149612e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 1,
+   "settled": true,
+   "t_end": 179.01303939639988,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 3.2059250301155506e-06
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 490.20321344345786,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.815669457754701e-08
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 23.902183434604485,
+   "labels_holding": 3,
+   "split": [
+    14,
+    6,
+    4
+   ],
+   "max_chord_to_label": 0.00012652885169826865
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 4,
+   "settled": true,
+   "t_end": 168.02304111285557,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 3.205925047657632e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 8,
+   "settled": true,
+   "t_end": 191.44066313307022,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 1.4426662828421792e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 6,
+   "settled": true,
+   "t_end": 335.1023523805645,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 1.4426662808200046e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 9,
+   "settled": true,
+   "t_end": 449.8826287552223,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 1.282370018444866e-05
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 20.379706428762216,
+   "labels_holding": 3,
+   "split": [
+    12,
+    8,
+    4
+   ],
+   "max_chord_to_label": 0.00010122310296122782
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 19.114027983743373,
+   "labels_holding": 3,
+   "split": [
+    14,
+    7,
+    3
+   ],
+   "max_chord_to_label": 0.00013918179523234901
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 27.646746745489992,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 0.00011387603170955464
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 5,
+   "settled": true,
+   "t_end": 350.6181852093651,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.2823700278197149e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 15,
+   "settled": true,
+   "t_end": 142.01636168947473,
+   "labels_holding": 3,
+   "split": [
+    7,
+    4,
+    1
+   ],
+   "max_chord_to_label": 9.617775158060454e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 14,
+   "settled": true,
+   "t_end": 179.87348823571995,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 4.808887596095757e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 17,
+   "settled": true,
+   "t_end": 218.3844624778116,
+   "labels_holding": 3,
+   "split": [
+    7,
+    4,
+    1
+   ],
+   "max_chord_to_label": 9.617775152452144e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 11,
+   "settled": true,
+   "t_end": 243.94663541929978,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 8.014811731888332e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 13,
+   "settled": true,
+   "t_end": 194.32759372217518,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.2823700291444603e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 12,
+   "settled": true,
+   "t_end": 234.27335613872728,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 1.2823700292477816e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 7,
+   "settled": true,
+   "t_end": 1771.5612565401632,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 8.014812636996813e-06
+  },
+  {
+   "key": "C",
+   "beta": 6.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 27.768303157454376,
+   "labels_holding": 3,
+   "split": [
+    13,
+    10,
+    1
+   ],
+   "max_chord_to_label": 0.000151834815941069
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 3,
+   "settled": true,
+   "t_end": 1610.1599614264683,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 1.7632587763553875e-05
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 10,
+   "settled": true,
+   "t_end": 541.6417239975823,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 8.014812637379656e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 19,
+   "settled": true,
+   "t_end": 225.27417167721586,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 6.411850078020792e-06
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 16,
+   "settled": true,
+   "t_end": 224.9812853893644,
+   "labels_holding": 3,
+   "split": [
+    6,
+    3,
+    3
+   ],
+   "max_chord_to_label": 4.808887534712286e-06
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 785.5888773812176,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.827124610880148e-08
+  },
+  {
+   "key": "E",
+   "beta": 8.8,
+   "seed": 18,
+   "settled": true,
+   "t_end": 462.7589986764078,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 6.411850077615498e-06
+  },
+  {
+   "key": "B",
+   "beta": 6.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 866.1801913631627,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005831366183089679
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 17.85788196393648,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.0009138735984398814
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 15.213620224742126,
+   "labels_holding": 3,
+   "split": [
+    17,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.0008567569952687727
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 47.81661021630875,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 0.0011423511119190866
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 14.027004053570828,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 0.0007425288650766418
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 35.21356716008291,
+   "labels_holding": 3,
+   "split": [
+    17,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.0008567569952692683
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 17.405175685967116,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 0.000799633664345942
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 68.87296214775407,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0011423616592655423
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 24.78225679091594,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.0012565988317579967
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 0,
+   "settled": true,
+   "t_end": 79.62534641196449,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 2.9115019976648938e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 16.237128188097078,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 0.0009138812338655565
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 57.74069766595754,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.000970990154665952
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 16.927030038480925,
+   "labels_holding": 3,
+   "split": [
+    13,
+    6,
+    5
+   ],
+   "max_chord_to_label": 0.0004569301250813274
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 1,
+   "settled": true,
+   "t_end": 58.894086758142564,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 3.882002488780675e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 14.900575242096837,
+   "labels_holding": 3,
+   "split": [
+    9,
+    8,
+    7
+   ],
+   "max_chord_to_label": 0.00011423256463401328
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 11.699027892241393,
+   "labels_holding": 3,
+   "split": [
+    20,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.0010852336266622936
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 2,
+   "settled": true,
+   "t_end": 145.1113573826425,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 4.852503797835226e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 4,
+   "settled": true,
+   "t_end": 92.38765664300576,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 1.9410011063047958e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 6,
+   "settled": true,
+   "t_end": 183.29453226972564,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 8.73450627736127e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 61.68428506588271,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.9485696942015384e-12
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 3,
+   "settled": true,
+   "t_end": 469.9128611149017,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0001067551010845265
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 10,
+   "settled": true,
+   "t_end": 361.2183298875316,
+   "labels_holding": 3,
+   "split": [
+    8,
+    3,
+    1
+   ],
+   "max_chord_to_label": 6.793505068004712e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 9,
+   "settled": true,
+   "t_end": 317.9495945402981,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 7.764005653241529e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 11,
+   "settled": true,
+   "t_end": 126.3990707202325,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 4.852503822208608e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 12,
+   "settled": true,
+   "t_end": 143.45718098254528,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 7.764007250032949e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 5,
+   "settled": true,
+   "t_end": 161.23777501782095,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 7.764007251027897e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 8,
+   "settled": true,
+   "t_end": 94.93894409489398,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 8.73450821526587e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 7,
+   "settled": true,
+   "t_end": 572.1906698821529,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 7.76400567246448e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 13,
+   "settled": true,
+   "t_end": 151.59076832697585,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 7.764007252001274e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 14,
+   "settled": true,
+   "t_end": 78.61441957661971,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 3.8820024949861185e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 15,
+   "settled": true,
+   "t_end": 66.46876605817711,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 7.764007248206047e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 16,
+   "settled": true,
+   "t_end": 117.52858684484137,
+   "labels_holding": 3,
+   "split": [
+    7,
+    3,
+    2
+   ],
+   "max_chord_to_label": 4.852502913948222e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 15.067168375312384,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 0.0007996516105452671
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 17.9932276350609,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 0.0006282806513781805
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 17,
+   "settled": true,
+   "t_end": 80.3948544568267,
+   "labels_holding": 3,
+   "split": [
+    7,
+    4,
+    1
+   ],
+   "max_chord_to_label": 5.823004448568051e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 19,
+   "settled": true,
+   "t_end": 99.4563911250988,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 3.882002494941365e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 11.274289658595647,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 0.0005140530301691905
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 13.735095654255636,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 0.0006282806513584812
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 1,
+   "settled": true,
+   "t_end": 22.491669954953437,
+   "labels_holding": 3,
+   "split": [
+    11,
+    8,
+    5
+   ],
+   "max_chord_to_label": 5.3088928067418926e-05
+  },
+  {
+   "key": "E",
+   "beta": 7.6,
+   "seed": 18,
+   "settled": true,
+   "t_end": 250.44349583739455,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 3.8820024949822804e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 2,
+   "settled": true,
+   "t_end": 51.583152035532656,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 7.078526473439655e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 0,
+   "settled": true,
+   "t_end": 96.4035234184625,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 6.193707767280051e-05
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 13.562234921723539,
+   "labels_holding": 3,
+   "split": [
+    13,
+    10,
+    1
+   ],
+   "max_chord_to_label": 0.0006854113984901327
+  },
+  {
+   "key": "C",
+   "beta": 5.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 11.980837499936621,
+   "labels_holding": 3,
+   "split": [
+    14,
+    7,
+    3
+   ],
+   "max_chord_to_label": 0.0006282856214999232
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 4,
+   "settled": true,
+   "t_end": 46.155524859574044,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 6.193707767020397e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 5,
+   "settled": true,
+   "t_end": 94.9840852502125,
+   "labels_holding": 2,
+   "split": [
+    18,
+    6,
+    0
+   ],
+   "max_chord_to_label": 0.00015926694803041267
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 8,
+   "settled": true,
+   "t_end": 68.26941422582259,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.00017696327940851722
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 10,
+   "settled": true,
+   "t_end": 47.74347498710086,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.0001504186845060328
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 6,
+   "settled": true,
+   "t_end": 66.44677710161322,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 0.000141570576230687
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 9,
+   "settled": true,
+   "t_end": 114.17813745536735,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 7.96334191082213e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 13,
+   "settled": true,
+   "t_end": 154.32077323072457,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 0.000150418782534929
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 7,
+   "settled": true,
+   "t_end": 50.36572941426253,
+   "labels_holding": 3,
+   "split": [
+    18,
+    3,
+    3
+   ],
+   "max_chord_to_label": 0.00013272232989872771
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 56.043923996466496,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.00015212172486433117
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 14,
+   "settled": true,
+   "t_end": 130.34757905296397,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 0.00011502602906050001
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 18,
+   "settled": true,
+   "t_end": 103.76695987790792,
+   "labels_holding": 2,
+   "split": [
+    13,
+    11,
+    0
+   ],
+   "max_chord_to_label": 0.00011502612376828684
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 75.86119023052461,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 0.00025353671873294464
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 32.92481438460576,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.00020282878907799145
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 16,
+   "settled": true,
+   "t_end": 142.15791468074792,
+   "labels_holding": 3,
+   "split": [
+    11,
+    8,
+    5
+   ],
+   "max_chord_to_label": 5.3088928092895556e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 15,
+   "settled": true,
+   "t_end": 49.337658797430855,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 0.00012387428819919728
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 11,
+   "settled": true,
+   "t_end": 71.32965534187203,
+   "labels_holding": 3,
+   "split": [
+    12,
+    9,
+    3
+   ],
+   "max_chord_to_label": 7.963341910353359e-05
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 19,
+   "settled": true,
+   "t_end": 39.66382491447499,
+   "labels_holding": 3,
+   "split": [
+    15,
+    6,
+    3
+   ],
+   "max_chord_to_label": 0.00010617787771176476
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 79.08153610526087,
+   "labels_holding": 3,
+   "split": [
+    5,
+    4,
+    3
+   ],
+   "max_chord_to_label": 0.00010141424138012814
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 84.11383335496457,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.00040566002866124153
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 17,
+   "settled": true,
+   "t_end": 64.00966047906161,
+   "labels_holding": 3,
+   "split": [
+    14,
+    8,
+    2
+   ],
+   "max_chord_to_label": 0.00010617790867689501
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 475.7304084366899,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0005577828119972752
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 99.08000465885075,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 0.00045636546643760737
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 77.23646790324442,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.0004563676007076411
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 3,
+   "settled": true,
+   "t_end": 756.0733988795548,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 0.00012387422020874222
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 89.39791245403549,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 0.0004563654670169705
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 34.40185131845961,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.00040566002858363726
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 239.48834139190512,
+   "labels_holding": 3,
+   "split": [
+    9,
+    2,
+    1
+   ],
+   "max_chord_to_label": 0.00040565831892052935
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 60.251203390894574,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.00015212172484951666
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 102.18692371545146,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0004056600286598915
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 422.97927601001874,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.00040566002866874036
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 70.36558820022236,
+   "labels_holding": 3,
+   "split": [
+    7,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.00025353576924459027
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 283.23749321549275,
+   "labels_holding": 3,
+   "split": [
+    8,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.00035495114866850545
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 35.73338059353154,
+   "labels_holding": 3,
+   "split": [
+    8,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.00035495114870143116
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 49.71704186087936,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.00020282878907063295
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 121.24731890047114,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0004056600287867286
+  },
+  {
+   "key": "E",
+   "beta": 6.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 65.16815455543978,
+   "labels_holding": 2,
+   "split": [
+    6,
+    6,
+    0
+   ],
+   "max_chord_to_label": 0.0003042449472491263
+  },
+  {
+   "key": "D",
+   "beta": 7.2,
+   "seed": 12,
+   "settled": true,
+   "t_end": 883.6767986710804,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0002035077800425202
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 22.616691156989774,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.0057900456522940675
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 17.890481804303903,
+   "labels_holding": 3,
+   "split": [
+    19,
+    4,
+    1
+   ],
+   "max_chord_to_label": 0.004736588098754224
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 44.976412710976646,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 7.860646003214207e-13
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 35.05597249134442,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 0.0052628783271758
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 22.006825711961852,
+   "labels_holding": 3,
+   "split": [
+    15,
+    5,
+    4
+   ],
+   "max_chord_to_label": 0.002893700899532894
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 63.12381286076997,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.00552682016242169
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 26.591401325328796,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.006053277325752026
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 28.512539067116208,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.006053277325740549
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 30.034350050560676,
+   "labels_holding": 3,
+   "split": [
+    19,
+    4,
+    1
+   ],
+   "max_chord_to_label": 0.004736588098753977
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 0,
+   "settled": true,
+   "t_end": 47.40490624729233,
+   "labels_holding": 3,
+   "split": [
+    10,
+    9,
+    5
+   ],
+   "max_chord_to_label": 0.0002695201391478385
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 12.232703975552,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0060532773257498925
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 11.716389156067963,
+   "labels_holding": 3,
+   "split": [
+    10,
+    7,
+    7
+   ],
+   "max_chord_to_label": 0.0007891232129871112
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 2,
+   "settled": true,
+   "t_end": 30.496443476073104,
+   "labels_holding": 3,
+   "split": [
+    11,
+    10,
+    3
+   ],
+   "max_chord_to_label": 0.00043123573997699144
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 5,
+   "settled": true,
+   "t_end": 101.27799882343919,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.001132014889051597
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 4,
+   "settled": true,
+   "t_end": 23.491766927535743,
+   "labels_holding": 3,
+   "split": [
+    12,
+    7,
+    5
+   ],
+   "max_chord_to_label": 0.00037732655277749916
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 12.03689610697663,
+   "labels_holding": 3,
+   "split": [
+    13,
+    10,
+    1
+   ],
+   "max_chord_to_label": 0.003157749417038009
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 6,
+   "settled": true,
+   "t_end": 48.502806599608135,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 0.0008624793439484377
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 7,
+   "settled": true,
+   "t_end": 39.464321638465314,
+   "labels_holding": 3,
+   "split": [
+    18,
+    3,
+    3
+   ],
+   "max_chord_to_label": 0.0008085604588715726
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 15.031293556250379,
+   "labels_holding": 3,
+   "split": [
+    14,
+    7,
+    3
+   ],
+   "max_chord_to_label": 0.002894040571849736
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 10,
+   "settled": true,
+   "t_end": 19.073907895173498,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.0009163757724007814
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 11,
+   "settled": true,
+   "t_end": 75.80668078264848,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.0008624718385136996
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 3,
+   "settled": true,
+   "t_end": 293.6913123016124,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.7685378868866834e-08
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 8,
+   "settled": true,
+   "t_end": 27.842254545113345,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0010781090138152825
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 19.826985572701307,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.005526820162375429
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 1,
+   "settled": true,
+   "t_end": 14.333464894549962,
+   "labels_holding": 3,
+   "split": [
+    11,
+    8,
+    5
+   ],
+   "max_chord_to_label": 0.0003234234596256321
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 9,
+   "settled": true,
+   "t_end": 64.883512103945,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 0.0005390433739126502
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 23.600343587829414,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.005526820162361228
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 17,
+   "settled": true,
+   "t_end": 16.87752923421446,
+   "labels_holding": 3,
+   "split": [
+    17,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.0008085678571048855
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 16,
+   "settled": true,
+   "t_end": 165.14533709350613,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 0.000916391721995878
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 15,
+   "settled": true,
+   "t_end": 32.43304266335105,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 0.0007546748941173929
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 18.53436865142468,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.004472861742778062
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 29.472267402461327,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.0009206282077352827
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 24.17386806337015,
+   "labels_holding": 2,
+   "split": [
+    7,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.0016112463474722296
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 14,
+   "settled": true,
+   "t_end": 147.2681620288126,
+   "labels_holding": 3,
+   "split": [
+    16,
+    6,
+    2
+   ],
+   "max_chord_to_label": 0.0007546638196472556
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 18,
+   "settled": true,
+   "t_end": 18.945878657326233,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 0.0008085804583295599
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 98.60538123305703,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 0.001150836347727234
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 47.5733424135306,
+   "labels_holding": 3,
+   "split": [
+    6,
+    5,
+    1
+   ],
+   "max_chord_to_label": 0.0011508363477080279
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 92.49270490219385,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.002531986995499209
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 62.79474410898202,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 0.0020714647603542716
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 181.19410412049828,
+   "labels_holding": 2,
+   "split": [
+    11,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.002531986973692026
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 19,
+   "settled": true,
+   "t_end": 20.877993451387958,
+   "labels_holding": 3,
+   "split": [
+    15,
+    6,
+    3
+   ],
+   "max_chord_to_label": 0.0006468505378699018
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 220.3865006446241,
+   "labels_holding": 2,
+   "split": [
+    10,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.002301798724929907
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 90.69308050536056,
+   "labels_holding": 3,
+   "split": [
+    10,
+    1,
+    1
+   ],
+   "max_chord_to_label": 0.0020714647578101114
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 113.53231643765443,
+   "labels_holding": 1,
+   "split": [
+    12,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.831105354688957e-08
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 81.23735917750106,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0018414286727654753
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 324.25481549304857,
+   "labels_holding": 1,
+   "split": [
+    12,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.739979523269857e-08
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 43.57380465642641,
+   "labels_holding": 3,
+   "split": [
+    5,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.0006904802511887576
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 18.794913660357846,
+   "labels_holding": 3,
+   "split": [
+    8,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.0016111539787752186
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 13,
+   "settled": true,
+   "t_end": 210.20780734294436,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.773607614667878e-08
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 104.51941466005034,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.002071612722438798
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 347.85032547061746,
+   "labels_holding": 2,
+   "split": [
+    9,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.002071612723726171
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 48.41171147922985,
+   "labels_holding": 2,
+   "split": [
+    7,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.0016112463476677388
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 40.05520786714113,
+   "labels_holding": 3,
+   "split": [
+    6,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.0009206282077328783
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 42.20434190621459,
+   "labels_holding": 2,
+   "split": [
+    8,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0018414286724272022
+  },
+  {
+   "key": "D",
+   "beta": 6,
+   "seed": 12,
+   "settled": true,
+   "t_end": 547.8119051737175,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.0012398267426435936
+  },
+  {
+   "key": "E",
+   "beta": 5.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 301.42958637152634,
+   "labels_holding": 1,
+   "split": [
+    12,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.792414697004768e-08
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 104.62388478335737,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 7.773217782883592e-12
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 7,
+   "settled": true,
+   "t_end": 39.14392039677175,
+   "labels_holding": 3,
+   "split": [
+    20,
+    3,
+    1
+   ],
+   "max_chord_to_label": 0.004033906729270423
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 1,
+   "settled": true,
+   "t_end": 13.944584777126181,
+   "labels_holding": 3,
+   "split": [
+    11,
+    8,
+    5
+   ],
+   "max_chord_to_label": 0.00127357414362362
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 2,
+   "settled": true,
+   "t_end": 22.779936474732065,
+   "labels_holding": 3,
+   "split": [
+    14,
+    9,
+    1
+   ],
+   "max_chord_to_label": 0.002760061879320535
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 3,
+   "settled": true,
+   "t_end": 158.7238306905269,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.004883773346710412
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 0,
+   "settled": true,
+   "t_end": 43.721621525717644,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.004034336010755877
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 9,
+   "settled": true,
+   "t_end": 44.32567117132645,
+   "labels_holding": 3,
+   "split": [
+    13,
+    8,
+    3
+   ],
+   "max_chord_to_label": 0.00212282227792774
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 20.175013653768122,
+   "labels_holding": 3,
+   "split": [
+    18,
+    4,
+    2
+   ],
+   "max_chord_to_label": 0.004209781881071144
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 11.961500505767132,
+   "labels_holding": 3,
+   "split": [
+    18,
+    3,
+    3
+   ],
+   "max_chord_to_label": 0.003946185759381777
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 10,
+   "settled": true,
+   "t_end": 19.53025282199365,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.00360890671764684
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 8,
+   "settled": true,
+   "t_end": 32.28365868896121,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.0042466903659753
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 11,
+   "settled": true,
+   "t_end": 43.767099335297324,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.004246690305815745
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 6,
+   "settled": true,
+   "t_end": 41.21732166598766,
+   "labels_holding": 3,
+   "split": [
+    17,
+    6,
+    1
+   ],
+   "max_chord_to_label": 0.0033969824867231676
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 4,
+   "settled": true,
+   "t_end": 39.48152916677107,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.004459047773552003
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 19,
+   "settled": true,
+   "t_end": 16.95025415817588,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 0.002759562241537952
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 14,
+   "settled": true,
+   "t_end": 116.99298386240767,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.004671408704501932
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 5,
+   "settled": true,
+   "t_end": 88.25294167433299,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.004459047932770129
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 13,
+   "settled": true,
+   "t_end": 147.9778793613158,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.729834212667747e-08
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 15,
+   "settled": true,
+   "t_end": 25.865209198025912,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 0.0029726075290986407
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 18,
+   "settled": true,
+   "t_end": 16.155651364025935,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 0.003184948059853728
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 16,
+   "settled": true,
+   "t_end": 182.59531718952258,
+   "labels_holding": 2,
+   "split": [
+    17,
+    7,
+    0
+   ],
+   "max_chord_to_label": 0.0036096365339126956
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 12,
+   "settled": true,
+   "t_end": 313.74795188518414,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.7571538061887515e-08
+  },
+  {
+   "key": "D",
+   "beta": 5.1,
+   "seed": 17,
+   "settled": true,
+   "t_end": 18.157054938059204,
+   "labels_holding": 3,
+   "split": [
+    17,
+    5,
+    2
+   ],
+   "max_chord_to_label": 0.003184370323227381
+  },
+  {
+   "key": "C",
+   "beta": 4.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 67.5908556141979,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.619803253722594e-11
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 29.925680022176287,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.030349918140744742
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 26.920474599627987,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.7283311610618623e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 33.3098101158944,
+   "labels_holding": 2,
+   "split": [
+    18,
+    6,
+    0
+   ],
+   "max_chord_to_label": 0.023732139671809913
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 27.111130542953525,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.5897240298251005e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 63.94512334342127,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 3.3856224414858102e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 47.120120921462046,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.248327490559641e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 40.17821219780708,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 3.298101663571892e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 14.064338213595834,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 2.8001725637935914e-13
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 1,
+   "settled": true,
+   "t_end": 45.5379229971952,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.014223979717089443
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 56.80934778918746,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 7.524768114794819e-13
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 0,
+   "settled": true,
+   "t_end": 33.98869082624407,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.014223979808383887
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 4,
+   "settled": true,
+   "t_end": 41.98733254601946,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.015723064278841747
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 34.8487305405612,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 2.36146450720271e-12
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 2,
+   "settled": true,
+   "t_end": 34.819393842311285,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.017222724473552633
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 105.84344030867479,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 3.295345262512123e-12
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 6,
+   "settled": true,
+   "t_end": 48.051118868863256,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.016472819022807488
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 3,
+   "settled": true,
+   "t_end": 142.9831293025761,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.7650615611753166e-08
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 60.19893178043859,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.03034991814062763
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 8,
+   "settled": true,
+   "t_end": 42.96125211576205,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.967414869560867e-08
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 7,
+   "settled": true,
+   "t_end": 37.502684129503876,
+   "labels_holding": 3,
+   "split": [
+    21,
+    2,
+    1
+   ],
+   "max_chord_to_label": 0.014958058504381023
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 9,
+   "settled": true,
+   "t_end": 109.23414741713925,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.015723064418268904
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 13,
+   "settled": true,
+   "t_end": 112.43842556518396,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.7730609822213446e-08
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 10,
+   "settled": true,
+   "t_end": 20.591368667829297,
+   "labels_holding": 3,
+   "split": [
+    19,
+    3,
+    2
+   ],
+   "max_chord_to_label": 0.01270167494203268
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 5,
+   "settled": true,
+   "t_end": 119.82037770498142,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.942865403877499e-08
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 11,
+   "settled": true,
+   "t_end": 28.989740649585162,
+   "labels_holding": 2,
+   "split": [
+    20,
+    4,
+    0
+   ],
+   "max_chord_to_label": 0.014973453801998873
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 17,
+   "settled": true,
+   "t_end": 36.129352861935004,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.016472817830841122
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 15,
+   "settled": true,
+   "t_end": 26.48444472424781,
+   "labels_holding": 2,
+   "split": [
+    14,
+    10,
+    0
+   ],
+   "max_chord_to_label": 0.010478396188155402
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 12,
+   "settled": true,
+   "t_end": 210.2083809956483,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.924128962741948e-08
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 19,
+   "settled": true,
+   "t_end": 14.794548869306764,
+   "labels_holding": 3,
+   "split": [
+    16,
+    5,
+    3
+   ],
+   "max_chord_to_label": 0.009706480257985059
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 37.52007329270216,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 8.825272118289229e-13
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 0,
+   "settled": true,
+   "t_end": 57.89609023223525,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.172215530382167e-08
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 52.503687165322525,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.029024894402033624
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 14,
+   "settled": true,
+   "t_end": 140.54248774699013,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.8853641144023533e-08
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 16,
+   "settled": true,
+   "t_end": 97.17379217326165,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 5.981625772855988e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 35.56284981652999,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.332797012045634e-08
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 2,
+   "settled": true,
+   "t_end": 25.35525141065495,
+   "labels_holding": 2,
+   "split": [
+    23,
+    1,
+    0
+   ],
+   "max_chord_to_label": 0.030349918140324634
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 3,
+   "settled": true,
+   "t_end": 90.24500765168492,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.080431183767082e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 44.93326431239053,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.05880903921211057
+  },
+  {
+   "key": "D",
+   "beta": 4.3,
+   "seed": 18,
+   "settled": true,
+   "t_end": 20.95741762994187,
+   "labels_holding": 2,
+   "split": [
+    15,
+    9,
+    0
+   ],
+   "max_chord_to_label": 0.01122729963851817
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 4,
+   "settled": true,
+   "t_end": 43.90852001000384,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.129688793959261e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 8,
+   "settled": true,
+   "t_end": 41.79760986026368,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 7.139625391232204e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 9,
+   "settled": true,
+   "t_end": 91.90645294440375,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.160184069078667e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 6,
+   "settled": true,
+   "t_end": 47.33949128346386,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.157599765036299e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 7,
+   "settled": true,
+   "t_end": 36.990018893718265,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.0683396968344147
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 1,
+   "settled": true,
+   "t_end": 33.86718945997835,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.5196013051270202e-12
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 86.3197114088349,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.153079202534948e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 104.14283141018022,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.702870825541395e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 5,
+   "settled": true,
+   "t_end": 94.84018974695981,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.994108429256238e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 12,
+   "settled": true,
+   "t_end": 140.7094078805698,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.971927164724216e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 16,
+   "settled": true,
+   "t_end": 68.16520018826222,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.778112459083096e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 10,
+   "settled": true,
+   "t_end": 24.24555875051951,
+   "labels_holding": 2,
+   "split": [
+    21,
+    3,
+    0
+   ],
+   "max_chord_to_label": 0.06514933607204729
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 36.01899112604122,
+   "labels_holding": 2,
+   "split": [
+    22,
+    2,
+    0
+   ],
+   "max_chord_to_label": 0.06833968749789412
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 19,
+   "settled": true,
+   "t_end": 14.454294099158247,
+   "labels_holding": 3,
+   "split": [
+    17,
+    4,
+    3
+   ],
+   "max_chord_to_label": 0.04184474337248138
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 15,
+   "settled": true,
+   "t_end": 78.61836920161578,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 8.143021969446087e-08
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 11,
+   "settled": true,
+   "t_end": 21.489720376718076,
+   "labels_holding": 2,
+   "split": [
+    19,
+    5,
+    0
+   ],
+   "max_chord_to_label": 0.0588090413024534
+  },
+  {
+   "key": "D",
+   "beta": 3.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 90.17696542312247,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 8.656385383066845e-08
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 17,
+   "settled": true,
+   "t_end": 28.26330566413835,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 2.7997587419013673e-12
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 13,
+   "settled": true,
+   "t_end": 56.09216161714371,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 3.11158754433581e-11
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 14,
+   "settled": true,
+   "t_end": 21.2445442466976,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 1.8196563918699555e-11
+  },
+  {
+   "key": "C",
+   "beta": 3.5,
+   "seed": 18,
+   "settled": true,
+   "t_end": 45.395658324447304,
+   "labels_holding": 1,
+   "split": [
+    24,
+    0,
+    0
+   ],
+   "max_chord_to_label": 6.286892369444135e-11
+  }
+ ]
+}

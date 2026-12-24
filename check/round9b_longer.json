@@ -1,0 +1,384 @@
+{
+ "32": {
+  "d": 32,
+  "beta": 12.875503299472802,
+  "counts": {
+   "KEEP": 17,
+   "CAPTURED": 3,
+   "OTHER": 0
+  },
+  "runs": [
+   {
+    "seed": 0,
+    "outcome": "KEEP",
+    "split": [
+     3,
+     21
+    ],
+    "t_settle": 17226.272236090455
+   },
+   {
+    "seed": 1,
+    "outcome": "KEEP",
+    "split": [
+     3,
+     21
+    ],
+    "t_settle": 8514.671519167821
+   },
+   {
+    "seed": 2,
+    "outcome": "CAPTURED",
+    "split": [
+     24,
+     0
+    ],
+    "t_settle": 35104.42598566478
+   },
+   {
+    "seed": 3,
+    "outcome": "KEEP",
+    "split": [
+     7,
+     17
+    ],
+    "t_settle": 17616.45413379088
+   },
+   {
+    "seed": 4,
+    "outcome": "KEEP",
+    "split": [
+     5,
+     19
+    ],
+    "t_settle": 3991.345476697989
+   },
+   {
+    "seed": 5,
+    "outcome": "CAPTURED",
+    "split": [
+     24,
+     0
+    ],
+    "t_settle": 44600.07898264438
+   },
+   {
+    "seed": 6,
+    "outcome": "KEEP",
+    "split": [
+     17,
+     7
+    ],
+    "t_settle": 12482.899591677078
+   },
+   {
+    "seed": 7,
+    "outcome": "KEEP",
+    "split": [
+     20,
+     4
+    ],
+    "t_settle": 111783.12656879704
+   },
+   {
+    "seed": 8,
+    "outcome": "KEEP",
+    "split": [
+     3,
+     21
+    ],
+    "t_settle": 42533.68279429597
+   },
+   {
+    "seed": 9,
+    "outcome": "KEEP",
+    "split": [
+     3,
+     21
+    ],
+    "t_settle": 14749.579465841087
+   },
+   {
+    "seed": 10,
+    "outcome": "KEEP",
+    "split": [
+     18,
+     6
+    ],
+    "t_settle": 22813.408428817762
+   },
+   {
+    "seed": 11,
+    "outcome": "KEEP",
+    "split": [
+     6,
+     18
+    ],
+    "t_settle": 43445.519881789885
+   },
+   {
+    "seed": 12,
+    "outcome": "KEEP",
+    "split": [
+     8,
+     16
+    ],
+    "t_settle": 39912.818129125335
+   },
+   {
+    "seed": 13,
+    "outcome": "CAPTURED",
+    "split": [
+     24,
+     0
+    ],
+    "t_settle": 15791.480879516253
+   },
+   {
+    "seed": 14,
+    "outcome": "KEEP",
+    "split": [
+     23,
+     1
+    ],
+    "t_settle": 13072.313207037967
+   },
+   {
+    "seed": 15,
+    "outcome": "KEEP",
+    "split": [
+     4,
+     20
+    ],
+    "t_settle": 20579.57803091683
+   },
+   {
+    "seed": 16,
+    "outcome": "KEEP",
+    "split": [
+     11,
+     13
+    ],
+    "t_settle": 39235.204122776064
+   },
+   {
+    "seed": 17,
+    "outcome": "KEEP",
+    "split": [
+     11,
+     13
+    ],
+    "t_settle": 59499.08550408047
+   },
+   {
+    "seed": 18,
+    "outcome": "KEEP",
+    "split": [
+     23,
+     1
+    ],
+    "t_settle": 13542.108897559172
+   },
+   {
+    "seed": 19,
+    "outcome": "KEEP",
+    "split": [
+     13,
+     11
+    ],
+    "t_settle": 26048.933882288376
+   }
+  ]
+ },
+ "64": {
+  "d": 64,
+  "beta": 12.875503299472802,
+  "counts": {
+   "KEEP": 15,
+   "CAPTURED": 5,
+   "OTHER": 0
+  },
+  "runs": [
+   {
+    "seed": 0,
+    "outcome": "KEEP",
+    "split": [
+     2,
+     22
+    ],
+    "t_settle": 318452.8933918243
+   },
+   {
+    "seed": 1,
+    "outcome": "KEEP",
+    "split": [
+     1,
+     23
+    ],
+    "t_settle": 100962.52937013356
+   },
+   {
+    "seed": 2,
+    "outcome": "CAPTURED",
+    "split": [
+     0,
+     24
+    ],
+    "t_settle": 238237.08015233738
+   },
+   {
+    "seed": 3,
+    "outcome": "KEEP",
+    "split": [
+     23,
+     1
+    ],
+    "t_settle": 104489.17533943312
+   },
+   {
+    "seed": 4,
+    "outcome": "KEEP",
+    "split": [
+     1,
+     23
+    ],
+    "t_settle": 319540.99130689254
+   },
+   {
+    "seed": 5,
+    "outcome": "KEEP",
+    "split": [
+     9,
+     15
+    ],
+    "t_settle": 98658.91765779497
+   },
+   {
+    "seed": 6,
+    "outcome": "KEEP",
+    "split": [
+     23,
+     1
+    ],
+    "t_settle": 52753.216897618666
+   },
+   {
+    "seed": 7,
+    "outcome": "KEEP",
+    "split": [
+     1,
+     23
+    ],
+    "t_settle": 147459.94997246662
+   },
+   {
+    "seed": 8,
+    "outcome": "KEEP",
+    "split": [
+     1,
+     23
+    ],
+    "t_settle": 134399.83574606525
+   },
+   {
+    "seed": 9,
+    "outcome": "CAPTURED",
+    "split": [
+     0,
+     24
+    ],
+    "t_settle": 19032.57257231825
+   },
+   {
+    "seed": 10,
+    "outcome": "KEEP",
+    "split": [
+     17,
+     7
+    ],
+    "t_settle": 74196.94172288505
+   },
+   {
+    "seed": 11,
+    "outcome": "KEEP",
+    "split": [
+     10,
+     14
+    ],
+    "t_settle": 52181.49839673338
+   },
+   {
+    "seed": 12,
+    "outcome": "CAPTURED",
+    "split": [
+     0,
+     24
+    ],
+    "t_settle": 55464.8290939632
+   },
+   {
+    "seed": 13,
+    "outcome": "CAPTURED",
+    "split": [
+     24,
+     0
+    ],
+    "t_settle": 94566.61410477175
+   },
+   {
+    "seed": 14,
+    "outcome": "KEEP",
+    "split": [
+     19,
+     5
+    ],
+    "t_settle": 7816.1726376272
+   },
+   {
+    "seed": 15,
+    "outcome": "KEEP",
+    "split": [
+     5,
+     19
+    ],
+    "t_settle": 19845.730785460582
+   },
+   {
+    "seed": 16,
+    "outcome": "KEEP",
+    "split": [
+     11,
+     13
+    ],
+    "t_settle": 43395.67453432368
+   },
+   {
+    "seed": 17,
+    "outcome": "CAPTURED",
+    "split": [
+     24,
+     0
+    ],
+    "t_settle": 17861.44983047637
+   },
+   {
+    "seed": 18,
+    "outcome": "KEEP",
+    "split": [
+     13,
+     11
+    ],
+    "t_settle": 24605.209337459455
+   },
+   {
+    "seed": 19,
+    "outcome": "KEEP",
+    "split": [
+     2,
+     22
+    ],
+    "t_settle": 16116.797245851823
+   }
+  ]
+ }
+}

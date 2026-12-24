@@ -1,0 +1,135 @@
+{
+ "R2": {
+  "rows": [
+   {
+    "d": 64,
+    "N": 24,
+    "m": 4,
+    "beta": 2.0,
+    "slope": 0.36839208015489694,
+    "pred": 0.38344387046920086,
+    "ok": true
+   },
+   {
+    "d": 32,
+    "N": 12,
+    "m": 1,
+    "beta": 4.0,
+    "slope": 0.11075006749878788,
+    "pred": 0.09897850000258093,
+    "ok": false
+   }
+  ],
+  "met": false
+ },
+ "Y2": {
+  "d": 64,
+  "N": 24,
+  "m": 4,
+  "rows": [
+   {
+    "beta": 1.5,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 43.97120306481136
+   },
+   {
+    "beta": 2,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 44.91847709535983
+   },
+   {
+    "beta": 2.7,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 48.68077574938435
+   },
+   {
+    "beta": 3.3,
+    "counts": {
+     "KEEP": 4,
+     "CAPTURED": 16,
+     "OTHER": 0
+    },
+    "t_settle_median": 47.25726420412117
+   },
+   {
+    "beta": 4,
+    "counts": {
+     "KEEP": 12,
+     "CAPTURED": 8,
+     "OTHER": 0
+    },
+    "t_settle_median": 40.27415618698361
+   }
+  ],
+  "half_point": 3.825,
+  "prediction": 2.675983808783205,
+  "met": false
+ },
+ "Y4": {
+  "d": 16,
+  "N": 12,
+  "m": 1,
+  "rows": [
+   {
+    "beta": 2.2,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 63.12888471522207
+   },
+   {
+    "beta": 3,
+    "counts": {
+     "KEEP": 0,
+     "CAPTURED": 20,
+     "OTHER": 0
+    },
+    "t_settle_median": 68.92379761454535
+   },
+   {
+    "beta": 3.7,
+    "counts": {
+     "KEEP": 1,
+     "CAPTURED": 19,
+     "OTHER": 0
+    },
+    "t_settle_median": 75.7344843263941
+   },
+   {
+    "beta": 4.5,
+    "counts": {
+     "KEEP": 5,
+     "CAPTURED": 15,
+     "OTHER": 0
+    },
+    "t_settle_median": 77.26064781702958
+   },
+   {
+    "beta": 5.5,
+    "counts": {
+     "KEEP": 11,
+     "CAPTURED": 9,
+     "OTHER": 0
+    },
+    "t_settle_median": 81.42189354997802
+   }
+  ],
+  "half_point": 5.333333333333333,
+  "prediction": 3.673051982854761,
+  "met": false
+ }
+}

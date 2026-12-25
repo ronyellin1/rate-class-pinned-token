@@ -14,7 +14,7 @@ from scipy.optimize import brentq
 b3=[brentq(lambda q:np.exp(1.5*q)-(nn+1)*(1+1.5*q)-nn*(0.5+0.75*q),1e-6,20) for nn in r]
 ax[1].fill_between(r,b3,6,color='0.66',lw=0); ax[1].plot(r,b3,'k--',lw=1.5,label=r'three labels at $120^\circ$ ($m=1$)'); ax[1].plot([],[],'k',lw=2,label='two opposite labels'); ax[1].legend(fontsize=8,frameon=False,loc='upper left')
 ax[1].text(60,0.45,'unstable',fontsize=8.5,ha='right')
-ax[1].text(0.42,3.3,'stable for three labels',fontsize=8.5); ax[1].text(7.5,2.02,'stable for two labels',fontsize=8.5,rotation=21,rotation_mode='anchor')
+ax[1].text(0.42,3.3,'stable for two and\nfor three labels',fontsize=8.5,linespacing=1.25); ax[1].text(7.5,2.02,'stable for two labels',fontsize=8.5,rotation=21,rotation_mode='anchor')
 ax[1].set_xscale('log'); ax[1].set_xlim(r[0],r[-1]); ax[1].set_ylim(0,5.5); ax[1].set_xlabel(r'free tokens per pinned token, $n/m$'); ax[1].set_ylabel(r'threshold $\beta_c$'); ax[1].set_title('(b)',loc='left',fontsize=9)
 fig.tight_layout(); fig.savefig(sys.argv[1])
 fig,ax=plt.subplots(figsize=(4.3,3.0),dpi=300); k=[1.2,2,3,5,8]

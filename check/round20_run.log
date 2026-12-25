@@ -1,10 +1,6 @@
 M1 [(1.047, np.float64(3.4641), '-4.8e-07', '4.8e-07', 0.4999), (1.571, np.float64(1.4142), '-4.0e-07', '4.0e-07', 0.4999), (2.094, np.float64(0.6667), '-2.9e-07', '2.9e-07', 0.4999)]
-M2 [(2, 6.9038, 28.96954), (5, 9.4786, 21.10017), (16, 12.405, 16.12247)] beta1 th^2 3.99833
-Traceback (most recent call last):
-  File "/home/claude/seedzip/seed-cluster-lifetime-paper/check/round20_mask_angle.py", line 97, in <module>
-    bM,kfail=betaM(order,th); P=np.array([[1,0,0.],[np.cos(th),np.sin(th),0.]]); lab=np.array(order); rec=dict(th=th,order=name,beta_M=bM,fail_token=kfail,fail_label=order[kfail])
-             ~~~~~^^^^^^^^^^
-  File "/home/claude/seedzip/seed-cluster-lifetime-paper/check/round20_mask_angle.py", line 50, in betaM
-    hi=60/th**2+5; assert build(order,hi,th)[0] is not None
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
+M2 [(2, 6.9038, 1.00011), (5, 9.4786, 1.00031), (16, 12.405, 1.00043)] beta1 th^2 3.99833
+M3 {'th': 1.5708, 'order': 'alternating', 'beta_M': 3.18626, 'fail_token': 7, 'fail_label': 1, 'above_max_dev': 0.0, 'above_out_of_plane': 0.0, 'below_first_to_leave': 7, 'below_time': 23.66046, 'below_event': True, 'M4_slope': -0.48154}
+M3 {'th': 1.5708, 'order': 'worst', 'beta_M': 4.16685, 'fail_token': 4, 'fail_label': 0, 'above_max_dev': 0.0, 'above_out_of_plane': 0.0, 'below_first_to_leave': 4, 'below_time': 25.50015, 'below_event': True, 'M4_slope': -0.5056}
+M3 {'th': 2.0944, 'order': 'alternating', 'beta_M': 1.78428, 'fail_token': 7, 'fail_label': 1, 'above_max_dev': 0.0, 'above_out_of_plane': 0.0, 'below_first_to_leave': 7, 'below_time': 25.82526, 'below_event': True, 'M4_slope': -0.48277}
+M3 {'th': 2.0944, 'order': 'worst', 'beta_M': 2.42448, 'fail_token': 4, 'fail_label': 0, 'above_max_dev': 0.0, 'above_out_of_plane': 0.0, 'below_first_to_leave': 4, 'below_time': 27.92806, 'below_event': True, 'M4_slope': -0.50545}

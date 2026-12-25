@@ -36,6 +36,10 @@ def node(lab,beta,th,ang,w):
     """stable resting point of one token on its own half; lab 0: (0, th/2), lab 1: (th/2, th)"""
     g=np.linspace(1e-9,th/2-1e-9,4001) if lab==0 else np.linspace(th-1e-9,th/2+1e-9,4001); f=fld(g,beta,ang,w)
     s=f if lab==0 else -f      # s>0 means moving away from the own label
+    # defect fixed after the first run stopped (committed with reason): at large beta the resting point is closer to the
+    # label than the first grid point (1e-9), and was reported as absent. Now the label itself is the first grid point.
+    lab_ang=0.0 if lab==0 else th; s0=fld(lab_ang,beta,ang,w)[0]*(1 if lab==0 else -1)
+    if s0>0 and s[0]<=0: return brentq(lambda p:fld(p,beta,ang,w)[0],lab_ang,g[0],xtol=1e-300,rtol=1e-15)
     i=np.where((s[:-1]>0)&(s[1:]<=0))[0]
     if len(i)==0: return None
     return brentq(lambda p:fld(p,beta,ang,w)[0],g[i[0]],g[i[0]+1],xtol=1e-15)

@@ -10,8 +10,11 @@ for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,
 ax[0].text(2.95,-0.33,'stable',ha='right',fontsize=8.5); ax[0].text(2.95,0.9,'unstable',ha='right',fontsize=8.5)
 ax[0].set_xlim(0,3); ax[0].set_ylim(-0.4,1.02); ax[0].set_xlabel(r'sharpness $\beta$'); ax[0].set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); ax[0].legend(fontsize=8,frameon=False,loc='upper center'); ax[0].set_title('(a)',loc='left',fontsize=9)
 r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); ax[1].fill_between(r,bc,6,color='0.92',lw=0); ax[1].plot(r,bc,'k',lw=2)
-ax[1].text(0.4,3.4,'label-keeping state stable',fontsize=8.5); ax[1].text(9,0.55,'unstable',fontsize=8.5)
-ax[1].set_xscale('log'); ax[1].set_xlim(r[0],r[-1]); ax[1].set_ylim(0,4); ax[1].set_xlabel(r'free tokens per pinned token, $n/m$'); ax[1].set_ylabel(r'threshold $\beta_c$'); ax[1].set_title('(b)',loc='left',fontsize=9)
+from scipy.optimize import brentq
+b3=[brentq(lambda q:np.exp(1.5*q)-(nn+1)*(1+1.5*q)-nn*(0.5+0.75*q),1e-6,20) for nn in r]
+ax[1].plot(r,b3,'k--',lw=1.5,label=r'three labels at $120^\circ$ ($m=1$)'); ax[1].plot([],[],'k',lw=2,label='two opposite labels'); ax[1].legend(fontsize=8,frameon=False,loc='upper left')
+ax[1].text(60,0.45,'unstable',fontsize=8.5,ha='right')
+ax[1].set_xscale('log'); ax[1].set_xlim(r[0],r[-1]); ax[1].set_ylim(0,5.5); ax[1].set_xlabel(r'free tokens per pinned token, $n/m$'); ax[1].set_ylabel(r'threshold $\beta_c$'); ax[1].set_title('(b)',loc='left',fontsize=9)
 fig.tight_layout(); fig.savefig(sys.argv[1])
 fig,ax=plt.subplots(figsize=(4.3,3.0),dpi=300); k=[1.2,2,3,5,8]
 U={3:[4,14,18,20],8:[0,3,10,20],32:[0,0,1,11,17]}; M={3:[20,20,20,20],8:[12,20,20,20],32:[6,13,18,19,19]}

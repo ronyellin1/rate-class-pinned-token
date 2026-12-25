@@ -3,16 +3,16 @@ B: counts of Table dim (rounds 4, 8, 9, 9b without the mask; round 21 with it)."
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({'font.size':9})
 fig,ax=plt.subplots(1,2,figsize=(7.4,3.0),dpi=300); b=np.linspace(0,3,400); n=4
-ax[0].axhspan(-0.4,0,color='0.92',lw=0); ax[0].axhline(0,color='k',lw=0.8)
+ax[0].axhspan(-0.4,0,color='0.84',lw=0); ax[0].axhline(0,color='k',lw=0.8)
 for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,'C2','$m=3$')):
     ax[0].plot(b,n/(n+m)-np.tanh(b),color=c,lw=2,label=l)
     if m: bc=0.5*np.log(1+2*n/m); ax[0].plot([bc],[0],'o',color=c,ms=6)
 ax[0].text(2.95,-0.33,'stable',ha='right',fontsize=8.5); ax[0].text(2.95,0.9,'unstable',ha='right',fontsize=8.5)
 ax[0].set_xlim(0,3); ax[0].set_ylim(-0.4,1.02); ax[0].set_xlabel(r'sharpness $\beta$'); ax[0].set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); ax[0].legend(fontsize=8,frameon=False,loc='upper center'); ax[0].set_title('(a)',loc='left',fontsize=9)
-r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); ax[1].fill_between(r,bc,6,color='0.92',lw=0); ax[1].plot(r,bc,'k',lw=2)
+r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); ax[1].fill_between(r,bc,6,color='0.84',lw=0); ax[1].plot(r,bc,'k',lw=2)
 from scipy.optimize import brentq
 b3=[brentq(lambda q:np.exp(1.5*q)-(nn+1)*(1+1.5*q)-nn*(0.5+0.75*q),1e-6,20) for nn in r]
-ax[1].fill_between(r,b3,6,color='0.80',lw=0); ax[1].plot(r,b3,'k--',lw=1.5,label=r'three labels at $120^\circ$ ($m=1$)'); ax[1].plot([],[],'k',lw=2,label='two opposite labels'); ax[1].legend(fontsize=8,frameon=False,loc='upper left')
+ax[1].fill_between(r,b3,6,color='0.66',lw=0); ax[1].plot(r,b3,'k--',lw=1.5,label=r'three labels at $120^\circ$ ($m=1$)'); ax[1].plot([],[],'k',lw=2,label='two opposite labels'); ax[1].legend(fontsize=8,frameon=False,loc='upper left')
 ax[1].text(60,0.45,'unstable',fontsize=8.5,ha='right')
 ax[1].set_xscale('log'); ax[1].set_xlim(r[0],r[-1]); ax[1].set_ylim(0,5.5); ax[1].set_xlabel(r'free tokens per pinned token, $n/m$'); ax[1].set_ylabel(r'threshold $\beta_c$'); ax[1].set_title('(b)',loc='left',fontsize=9)
 fig.tight_layout(); fig.savefig(sys.argv[1])

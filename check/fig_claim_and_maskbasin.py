@@ -7,7 +7,7 @@ ax[0].axhspan(-0.4,0,color='0.84',lw=0); ax[0].axhline(0,color='k',lw=0.8)
 for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,'C2','$m=3$')):
     ax[0].plot(b,n/(n+m)-np.tanh(b),color=c,lw=2,label=l)
     if m: bc=0.5*np.log(1+2*n/m); ax[0].plot([bc],[0],'o',color=c,ms=6)
-ax[0].text(2.95,-0.33,'stable',ha='right',fontsize=8.5); ax[0].text(2.95,0.9,'unstable',ha='right',fontsize=8.5)
+ax[0].text(0.08,-0.3,'stable',ha='left',fontsize=8.5); ax[0].text(2.95,0.9,'unstable',ha='right',fontsize=8.5)
 ax[0].set_xlim(0,3); ax[0].set_ylim(-0.4,1.02); ax[0].set_xlabel(r'sharpness $\beta$'); ax[0].set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); ax[0].legend(fontsize=8,frameon=False,loc='upper center'); ax[0].set_title('(a)',loc='left',fontsize=9)
 r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); ax[1].fill_between(r,bc,6,color='0.84',lw=0); ax[1].plot(r,bc,'k',lw=2)
 from scipy.optimize import brentq

@@ -4,7 +4,7 @@ import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.py
 plt.rcParams.update({'font.size':9})
 fig,ax=plt.subplots(1,2,figsize=(7.4,3.0),dpi=300); b=np.linspace(0,3,400); n=4
 ax[0].axhspan(-0.4,0,color='0.92',lw=0); ax[0].axhline(0,color='k',lw=0.8)
-for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$')):
+for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,'C2','$m=3$')):
     ax[0].plot(b,n/(n+m)-np.tanh(b),color=c,lw=2,label=l)
     if m: bc=0.5*np.log(1+2*n/m); ax[0].plot([bc],[0],'o',color=c,ms=6)
 ax[0].text(2.95,-0.33,'stable',ha='right',fontsize=8.5); ax[0].text(2.95,0.9,'unstable',ha='right',fontsize=8.5)

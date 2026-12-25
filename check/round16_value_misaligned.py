@@ -79,7 +79,7 @@ for (n,m,v) in CASES:
         so=solve_ivp(rhs,[0,4000],X0.ravel(),rtol=1e-11,atol=1e-13,method='LSODA'); X=so.y[:,-1].reshape(-1,3); X/=np.linalg.norm(X,axis=1,keepdims=True)
         sgn=np.r_[np.ones(n),-np.ones(n)][:,None]; Y=X*sgn; ang=np.arctan2(Y[:,1],Y[:,0])-a
         R['P2'].append(dict(a=a,root=root(a,b,n,m,v),token_angle_min=float(ang.min()),token_angle_max=float(ang.max()),max_out_of_plane=float(np.abs(Y[:,2]).max()),field_norm=float(np.abs(field(X,P,V,b)).max())))
-    lam,psi,outp=top(0.05,1.5*b0,n,m,v); J,_=jac(state(0.05,psi,n),*setup(0.05,n,m,v)[2:0:-1][::-1],1.5*b0) if False else (None,None)
+    lam,psi,outp=top(0.05,1.5*b0,n,m,v)
     V,p,P=setup(0.05,n,m,v); Jm,_=jac(state(0.05,psi,n),P,V,1.5*b0); R['P3']=dict(max_real=float(np.linalg.eigvals(Jm).real.max()),psi=psi)
     bc0num=betac(0.0,n,m,v,b0); aa=[0.02,0.04,0.08,0.16]; bcs=[betac(a,n,m,v,b0) for a in aa]
     dif=[bc-bc0num for bc in bcs]; sl=float(np.polyfit(np.log(aa),np.log(np.abs(dif)),1)[0])

@@ -1,7 +1,7 @@
-"""Fig. basin: measured half-points against the fitted power law (eq. power). Data: rounds 4, 8, 9, 11, 12, 13, 13b, 14."""
+"""Fig. basin (half-points recomputed from the stored counts, round 23; x-axis: the registered law): measured half-points against the fitted power law (eq. power). Data: rounds 4, 8, 9, 11, 12, 13, 13b, 14."""
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, sys
 law=lambda d,N,m:1.2562804716*d**0.40316*N**0.14058*m**(-0.71274)
-fit=[(3,24,1,2.9),(8,24,1,4.83),(16,24,1,6.0),(32,24,1,7.9),(64,24,1,10.7),(64,24,4,3.825),(16,12,1,5.333),(3,48,1,3.3),(3,24,2,1.95)]
+fit=[(3,24,1,2.704),(8,24,1,4.828),(16,24,1,6.0),(32,24,1,7.725),(64,24,1,10.681),(64,24,4,3.825),(16,12,1,5.333),(3,48,1,3.308),(3,24,2,1.949)]
 test=[(64,24,2,6.8),(64,12,1,9.0)]
 two3=[(8,24,1,3.8),(16,24,1,5.43),(32,24,1,7.17)]
 all3=[(8,24,1,6.43),(16,24,1,7.5),(32,24,1,12.0),(64,24,2,8.5),(64,24,4,4.5),(16,24,2,5.55),(16,12,1,6.0)]

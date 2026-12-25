@@ -38,6 +38,21 @@ try:
     close=[abs(a['lambda_max']-b['lambda_max'])<=1e-6*abs(b['lambda_max']) for a,b in zip(rows,saved)]
     out['check5a']=dict(structure_equal=int(structure),lambda_within_1e6=int(sum(close)),lambda_max_of_the_others=[b['lambda_max'] for a,b,c in zip(rows,saved,close) if not c])
 except Exception as e: out['check5a']=dict(error=str(e))
+# The two estimates of rounds 11 and 12 used the same two wrongly entered half-points; their one constant refitted.
+import math as _m
+def _est(vals):
+    six=[(3,24,1,vals[0]),(8,24,1,vals[1]),(32,24,1,vals[2]),(64,24,1,vals[3]),(3,48,1,vals[4]),(3,24,2,vals[5])]
+    kap=sum(b/(_m.sqrt(d)*_m.log(N/m)) for d,N,m,b in six)/6
+    e1={'kappa':kap,'(16,24,1) found 6.0':kap*4*_m.log(24),'(64,24,4) found 3.825':kap*8*_m.log(6)}
+    lc=sum((2*b-1)*_m.log(24)/23-_m.log(d) for d,b in ((16,6.0),(32,vals[2]),(64,vals[3])))/3
+    pr=lambda d,N,m:(1+(N-1)*(lc+_m.log(d))/_m.log(N))/(2*m)
+    e2={'ln_c2':lc,'Y1 found 6.8':pr(64,24,2),'Y2 found 3.825':pr(64,24,4),'Y3 found 9.0':pr(64,12,1),'Y4 found 5.333':pr(16,12,1)}
+    return dict(first_estimate=e1,second_estimate=e2)
+_h=out['half_points_from_counts']
+out['estimates_rounds_11_12']=dict(as_registered=_est([2.9,4.83,7.9,10.7,3.3,1.95]),
+  corrected=_est([_h['(3, 24, 1)'],_h['(8, 24, 1)'],_h['(32, 24, 1)'],_h['(64, 24, 1)'],_h['(3, 48, 1)'],_h['(3, 24, 2)']]),
+  pass_band='20 % in both rounds')
+print('estimates',out['estimates_rounds_11_12'])
 json.dump(out,open('round23_powerfit_correction.json','w'),indent=1)
 for k,v in out.items():
     if k not in('registered_inputs','corrected_inputs'): print(k,v)

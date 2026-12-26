@@ -18,7 +18,7 @@ a.text(-0.05,1.13,r'label: $m$ pinned tokens',ha='center',fontsize=8.5); a.text(
 a.text(0.52,0.98,r'$n$ free tokens',fontsize=8.5,color='C0'); a.text(0.52,-1.05,r'$n$ free tokens',fontsize=8.5,color='C0')
 a.set_xlim(-1.3,1.75); a.set_ylim(-1.35,1.3); a.set_aspect('equal'); a.axis('off'); a.set_title('(a)',loc='left',fontsize=9)
 b=np.linspace(0,3,400); n=4; a=ax[1]
-INSET=(len(sys.argv)>2 and sys.argv[2]=='inset')
+INSET=not (len(sys.argv)>2 and sys.argv[2]=='noinset')
 def tok(m,opp,bb): Z=(m+1)*np.exp(bb)+(opp+m)*np.exp(-bb); return (-m*np.exp(bb)+(opp+m)*np.exp(-bb))/Z   # under the mask: a token with none of its own label before it and opp of the other (round 26)
 a.axhspan(-0.4,0,color='0.84',lw=0); a.axhline(0,color='k',lw=0.8)
 a.fill_between(b,tok(0,1,b),tok(0,n,b),color='0.25',alpha=0.13,lw=0)
@@ -29,13 +29,15 @@ a.plot(b,tok(0,n,b),color='0.25',lw=1.3,ls='--',label='no pinned token, mask:\nw
 a.text(0.08,-0.3,'stable',ha='left',fontsize=8.5)
 a.set_xlim(0,3); a.set_ylim(-0.4,1.02); a.set_xlabel(r'sharpness $\beta$'); a.set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); a.set_title('(b)',loc='left',fontsize=9)
 if INSET:
-    h,l=a.get_legend_handles_labels(); a.legend(h[:4],l[:4],fontsize=7.2,frameon=False,loc='upper left',bbox_to_anchor=(0.10,1.0),handlelength=1.5,labelspacing=0.25)
-    a.annotate('band: no pinned token, under the mask',xy=(1.2,0.2),xytext=(1.62,0.19),fontsize=6.6,ha='left',va='center',arrowprops=dict(arrowstyle='-',color='0.3',lw=0.6))
-    q=a.inset_axes([0.57,0.52,0.41,0.45]); bb=np.linspace(0,1.8,300); q.axhspan(-0.45,0,color='0.84',lw=0); q.axhline(0,color='k',lw=0.6)
+    h,l=a.get_legend_handles_labels(); a.text(0.42,0.955,'unstable',ha='left',va='center',fontsize=8.5)
+    a.legend(h[:4],l[:4],fontsize=7.2,frameon=False,loc='upper left',bbox_to_anchor=(0.115,0.93),ncol=2,handlelength=1.4,labelspacing=0.3,columnspacing=1.0,handletextpad=0.5)
+    a.annotate('band: no pinned token, under the mask',xy=(1.2,0.2),xytext=(1.62,0.3),fontsize=6.6,ha='left',va='center',arrowprops=dict(arrowstyle='-',color='0.3',lw=0.6))
+    q=a.inset_axes([0.66,0.60,0.32,0.37]); bb=np.linspace(0,1.8,300); q.axhspan(-0.45,0,color='0.84',lw=0); q.axhline(0,color='k',lw=0.6)
+    q.plot(bb,1-np.tanh(bb),color='0.25',lw=1.4)
     for m,c in ((0,'0.25'),(1,'C0'),(2,'C3'),(3,'C2')):
         q.plot(bb,tok(m,n,bb),color=c,lw=1.4,ls='--')
         if m: q.plot([0.5*np.log(1+n/m)],[0],'o',mfc='w',mec=c,mew=1.1,ms=4.5)
-    q.set_xlim(0,1.8); q.set_ylim(-0.45,0.9); q.tick_params(labelsize=6.3,length=2,pad=1.5); q.set_xticks([0,0.5,1,1.5]); q.set_yticks([-0.4,0,0.4,0.8]); q.text(1.75,0.78,'under the mask,\nworst order',fontsize=6.6,ha='right',va='top',linespacing=1.1)
+    q.set_xlim(0,1.8); q.set_ylim(-0.45,1.02); q.tick_params(labelsize=5.8,length=2,pad=1.5); q.set_xticks([0,0.5,1,1.5]); q.set_yticks([0,0.5,1.0]); q.text(1.75,0.95,'mask,\nworst order',fontsize=6.2,ha='right',va='top',linespacing=1.1)
 else:
     a.text(2.95,0.9,'unstable',ha='right',fontsize=8.5); a.legend(fontsize=7.6,frameon=False,loc='upper center',bbox_to_anchor=(0.6,1.0))
 a=ax[2]; r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); a.fill_between(r,bc,6,color='0.84',lw=0); a.plot(r,bc,'k',lw=2,label='two opposite labels')

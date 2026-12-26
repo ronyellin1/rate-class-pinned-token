@@ -4,7 +4,7 @@ with the threshold under the causal mask in the worst order of the tokens, (1/2)
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 plt.rcParams.update({'font.size':9})
-fig,ax=plt.subplots(1,3,figsize=(10.6,3.1),dpi=300,gridspec_kw={'width_ratios':[0.8,1,1]})
+fig,ax=plt.subplots(1,3,figsize=(11.4,3.2),dpi=300,gridspec_kw={'width_ratios':[0.72,1.18,1]})
 a=ax[0]; t=np.linspace(0,2*np.pi,300); a.plot(np.cos(t),np.sin(t),color='0.6',lw=1.2); a.plot([0,0],[-1,1],color='0.8',lw=0.8,ls=':')
 ph=0.36
 for base,sg in ((0.0,1),(np.pi,-1)):                     # top label, bottom label; angles measured from the top, clockwise
@@ -18,12 +18,26 @@ a.text(-0.05,1.13,r'label: $m$ pinned tokens',ha='center',fontsize=8.5); a.text(
 a.text(0.52,0.98,r'$n$ free tokens',fontsize=8.5,color='C0'); a.text(0.52,-1.05,r'$n$ free tokens',fontsize=8.5,color='C0')
 a.set_xlim(-1.3,1.75); a.set_ylim(-1.35,1.3); a.set_aspect('equal'); a.axis('off'); a.set_title('(a)',loc='left',fontsize=9)
 b=np.linspace(0,3,400); n=4; a=ax[1]
+INSET=(len(sys.argv)>2 and sys.argv[2]=='inset')
+def tok(m,opp,bb): Z=(m+1)*np.exp(bb)+(opp+m)*np.exp(-bb); return (-m*np.exp(bb)+(opp+m)*np.exp(-bb))/Z   # under the mask: a token with none of its own label before it and opp of the other (round 26)
 a.axhspan(-0.4,0,color='0.84',lw=0); a.axhline(0,color='k',lw=0.8)
-for m,c,l in ((0,'0.35','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,'C2','$m=3$')):
+a.fill_between(b,tok(0,1,b),tok(0,n,b),color='0.25',alpha=0.13,lw=0)
+for m,c,l in ((0,'0.25','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,'C2','$m=3$')):
     a.plot(b,n/(n+m)-np.tanh(b),color=c,lw=2,label=l)
     if m: a.plot([0.5*np.log(1+2*n/m)],[0],'o',color=c,ms=6)
-a.text(0.08,-0.3,'stable',ha='left',fontsize=8.5); a.text(2.95,0.9,'unstable',ha='right',fontsize=8.5)
-a.set_xlim(0,3); a.set_ylim(-0.4,1.02); a.set_xlabel(r'sharpness $\beta$'); a.set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); a.legend(fontsize=8,frameon=False,loc='upper center'); a.set_title('(b)',loc='left',fontsize=9)
+a.plot(b,tok(0,n,b),color='0.25',lw=1.3,ls='--',label='no pinned token, mask:\nworst order'); a.plot(b,tok(0,1,b),color='0.25',lw=1.3,ls=':',label='best order')
+a.text(0.08,-0.3,'stable',ha='left',fontsize=8.5)
+a.set_xlim(0,3); a.set_ylim(-0.4,1.02); a.set_xlabel(r'sharpness $\beta$'); a.set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); a.set_title('(b)',loc='left',fontsize=9)
+if INSET:
+    h,l=a.get_legend_handles_labels(); a.legend(h[:4],l[:4],fontsize=7.2,frameon=False,loc='upper left',bbox_to_anchor=(0.10,1.0),handlelength=1.5,labelspacing=0.25)
+    a.annotate('band: no pinned token, under the mask',xy=(1.2,0.2),xytext=(1.62,0.19),fontsize=6.6,ha='left',va='center',arrowprops=dict(arrowstyle='-',color='0.3',lw=0.6))
+    q=a.inset_axes([0.57,0.52,0.41,0.45]); bb=np.linspace(0,1.8,300); q.axhspan(-0.45,0,color='0.84',lw=0); q.axhline(0,color='k',lw=0.6)
+    for m,c in ((0,'0.25'),(1,'C0'),(2,'C3'),(3,'C2')):
+        q.plot(bb,tok(m,n,bb),color=c,lw=1.4,ls='--')
+        if m: q.plot([0.5*np.log(1+n/m)],[0],'o',mfc='w',mec=c,mew=1.1,ms=4.5)
+    q.set_xlim(0,1.8); q.set_ylim(-0.45,0.9); q.tick_params(labelsize=6.3,length=2,pad=1.5); q.set_xticks([0,0.5,1,1.5]); q.set_yticks([-0.4,0,0.4,0.8]); q.text(1.75,0.78,'under the mask,\nworst order',fontsize=6.6,ha='right',va='top',linespacing=1.1)
+else:
+    a.text(2.95,0.9,'unstable',ha='right',fontsize=8.5); a.legend(fontsize=7.6,frameon=False,loc='upper center',bbox_to_anchor=(0.6,1.0))
 a=ax[2]; r=np.logspace(-0.5,2,200); bc=0.5*np.log(1+2*r); a.fill_between(r,bc,6,color='0.84',lw=0); a.plot(r,bc,'k',lw=2,label='two opposite labels')
 f3=lambda rr:brentq(lambda q:np.exp(1.5*q)-(3*rr+2)*(0.5+0.75*q),1e-6,20)
 b3=[f3(x) for x in r]; a.fill_between(r,b3,6,color='0.66',lw=0); a.plot(r,b3,'k--',lw=1.5,label=r'three labels at $120^\circ$')

@@ -5,7 +5,7 @@ with the threshold under the causal mask in the worst order of the tokens, (1/2)
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 plt.rcParams.update({'font.size':9})
-fig,ax=plt.subplots(1,3,figsize=(11.6,3.5),dpi=300,gridspec_kw={'width_ratios':[1.3,1.08,0.62]}); ax=[ax[2],ax[0],ax[1]]   # code order: the state (right, small), rate (left), threshold (middle)
+fig,ax=plt.subplots(1,3,figsize=(11.6,3.5),dpi=300,gridspec_kw={'width_ratios':[0.62,1.3,1.08]})   # the state (left, small), rate, threshold
 a=ax[0]; t=np.linspace(0,2*np.pi,300); a.plot(np.cos(t),np.sin(t),color='0.6',lw=1.2); a.plot([0,0],[-1,1],color='0.8',lw=0.8,ls=':')
 ph=0.36
 for base,sg in ((0.0,1),(np.pi,-1)):                     # top label, bottom label; angles measured from the top, clockwise
@@ -18,7 +18,7 @@ a.text(0.02,0.52,r'tilt $\varphi$',color='C3',fontsize=8.5)
 a.text(0,1.17,'label',ha='center',fontsize=8.5); a.text(0,-1.27,'label',ha='center',fontsize=8.5)
 a.text(-0.14,1.0,r'$m$ pinned',ha='right',va='center',fontsize=8.5); a.text(-0.14,-1.0,r'$m$ pinned',ha='right',va='center',fontsize=8.5)
 a.text(0.6,0.93,r'$n$ free',fontsize=8.5,color='C0',va='center'); a.text(0.6,-0.93,r'$n$ free',fontsize=8.5,color='C0',va='center')
-a.set_xlim(-1.35,1.35); a.set_ylim(-1.4,1.35); a.set_aspect('equal'); a.axis('off'); a.set_title('(c)',loc='left',fontsize=9)
+a.set_xlim(-1.35,1.35); a.set_ylim(-1.4,1.35); a.set_aspect('equal'); a.axis('off'); a.set_title('(a)',loc='left',fontsize=9)
 b=np.linspace(0,3,400); n=4; a=ax[1]
 INSET=not (len(sys.argv)>2 and sys.argv[2]=='noinset')
 def tok(m,opp,bb): Z=(m+1)*np.exp(bb)+(opp+m)*np.exp(-bb); return (-m*np.exp(bb)+(opp+m)*np.exp(-bb))/Z   # under the mask: a token with none of its own label before it and opp of the other (round 26)
@@ -29,7 +29,7 @@ for m,c,l in ((0,'0.25','no pinned token'),(1,'C0','$m=1$'),(2,'C3','$m=2$'),(3,
     if m: a.plot([0.5*np.log(1+2*n/m)],[0],'o',color=c,ms=6)
 a.plot(b,tok(0,n,b),color='0.25',lw=1.3,ls='--',label='no pinned token, mask:\nworst order'); a.plot(b,tok(0,1,b),color='0.25',lw=1.3,ls=':',label='best order')
 a.text(0.08,-0.3,'stable',ha='left',fontsize=8.5)
-a.set_xlim(0,3); a.set_ylim(-0.4,1.02); a.set_xlabel(r'sharpness $\beta$'); a.set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); a.set_title('(a)',loc='left',fontsize=9)
+a.set_xlim(0,3); a.set_ylim(-0.4,1.02); a.set_xlabel(r'sharpness $\beta$'); a.set_ylabel(r'growth rate of the fastest mode, $\lambda/g$'); a.set_title('(b)',loc='left',fontsize=9)
 if INSET:
     h,l=a.get_legend_handles_labels(); a.text(0.42,0.955,'unstable',ha='left',va='center',fontsize=8.5)
     a.legend(h[:4],l[:4],fontsize=7.2,frameon=False,loc='upper left',bbox_to_anchor=(0.115,0.93),ncol=2,handlelength=1.4,labelspacing=0.3,columnspacing=1.0,handletextpad=0.5)
@@ -48,5 +48,5 @@ b3=[f3(x) for x in r]; a.fill_between(r,b3,6,color='0.66',lw=0); a.plot(r,b3,'k-
 a.plot(r,0.5*np.log(1+r),color='C1',lw=1.6,ls=':',label='under the mask, worst order')
 for mm,cc in ((1,'C0'),(2,'C3'),(3,'C2')): a.plot([n/mm],[0.5*np.log(1+2*n/mm)],'o',color=cc,ms=6,mec='k',mew=0.6,zorder=5); a.plot([n/mm],[f3(n/mm)],'o',color=cc,ms=6,mec='k',mew=0.6,zorder=5)
 a.legend(fontsize=7.3,frameon=False,loc='upper left'); a.text(90,1.05,'unstable',fontsize=8.5,ha='right')
-a.set_xscale('log'); a.set_xlim(r[0],r[-1]); a.set_ylim(0,5.5); a.set_xlabel(r'free tokens per pinned token, $n/m$'); a.set_ylabel(r'threshold $\beta_c$'); a.set_title('(b)',loc='left',fontsize=9)
+a.set_xscale('log'); a.set_xlim(r[0],r[-1]); a.set_ylim(0,5.5); a.set_xlabel(r'free tokens per pinned token, $n/m$'); a.set_ylabel(r'threshold $\beta_c$'); a.set_title('(c)',loc='left',fontsize=9)
 fig.tight_layout(); fig.savefig(sys.argv[1])

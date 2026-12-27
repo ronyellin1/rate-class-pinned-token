@@ -19,7 +19,7 @@ ax[0].plot(bl,gl,':',color='C3',lw=1.6,label='no fixed point: slowest place (gho
 ax[0].plot([1],[pf],'o',color='C3',ms=6); ax[0].axvline(1,color='0.7',lw=0.7); ax[0].axvspan(0.85,1,color='C3',alpha=0.07)
 ax[0].annotate('the two meet',xy=(1,pf),xytext=(0.885,0.22),fontsize=7.5,color='C3',arrowprops=dict(arrowstyle='->',color='C3',lw=0.8))
 ax[0].text(0.862,0.03,'the cluster leaves',fontsize=7.5,color='0.3')
-ax[0].set_xlim(0.85,1.35); ax[0].set_ylim(0,0.45); ax[0].set_xlabel(r'sharpness of attention, $\beta/\beta_c$'); ax[0].set_ylabel(r'distance of the cluster from its label, $\varphi$ (rad)'); ax[0].legend(frameon=False,fontsize=8,loc='upper right')
+ax[0].set_xlim(0.85,1.35); ax[0].set_ylim(0,0.45); ax[0].set_xlabel(r'sharpness in units of the threshold, $\beta/\beta_c$'); ax[0].set_ylabel(r'distance of the cluster from its label, $\varphi$ (rad)'); ax[0].legend(frameon=False,fontsize=8,loc='upper right')
 ps=np.linspace(0,0.3,600)
 for fac,c,l in ((1.03,'C0',r'$1.03\,\beta_c$: two fixed points'),(1.0,'k',r'$\beta_c$: they meet'),(0.97,'C3',r'$0.97\,\beta_c$: none')):
     axm.plot(ps,fvec(ps,fac*bc,th,r),color=c,lw=1.6,label=l)

@@ -15,12 +15,12 @@ P(two3,marker='^',ms=7,mfc='w',mec='C2',mew=1.5,label='three labels, two kept')
 P(all3,marker='s',ms=6,mfc='w',mec='C3',mew=1.5,label='three labels, all kept')
 ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(1.5,16); ax.set_ylim(1.5,16)
 t=[2,3,4,6,8,12]; ax.set_xticks(t); ax.set_yticks(t); ax.set_xticklabels(t); ax.set_yticklabels(t); ax.minorticks_off()
-ax.set_xlabel(r'fitted law, $1.26\,d^{0.40}N^{0.14}m^{-0.71}$'); ax.set_ylabel(r'measured $\beta^{*}$')
+ax.set_xlabel(r'fitted law, $1.26\,d^{0.40}N^{0.14}m^{-0.71}$'); ax.set_ylabel(r'measured sharpness at the half-point, $\beta^{*}$')
 ax.legend(fontsize=8,loc='upper left',frameon=False,handletextpad=0.3); ax.set_aspect('equal'); ax.set_title('(a)',loc='left',fontsize=9)
 ax=axs[1]; k=[1.2,2,3,5,8]
 U={3:[4,14,18,20],8:[0,3,10,20],32:[0,0,1,11,17]}; M={3:[20,20,20,20],8:[12,20,20,20],32:[6,13,18,19,19]}
 for d,c in ((3,'C0'),(8,'C2'),(32,'C3')):
     ax.plot(k[:len(U[d])],U[d],'o-',color=c,lw=1.6,ms=5,label=f'$d={d}$, no mask'); ax.plot(k[:len(M[d])],M[d],'s--',color=c,lw=1.6,ms=5,mfc='w',label=f'$d={d}$, mask')
 ax.set_xscale('log'); ax.set_xticks(k); ax.set_xticklabels(['1.2','2','3','5','8']); ax.minorticks_off(); ax.set_ylim(-0.8,21); ax.set_yticks([0,5,10,15,20])
-ax.set_xlabel(r'sharpness $\beta/\beta_c$'); ax.set_ylabel('runs of 20 keeping both labels'); ax.legend(fontsize=7.5,frameon=False,loc='lower right'); ax.set_title('(b)',loc='left',fontsize=9); fig.tight_layout()
+ax.set_xlabel(r'sharpness in units of the threshold, $\beta/\beta_c$'); ax.set_ylabel('runs of 20 keeping both labels'); ax.legend(fontsize=7.5,frameon=False,loc='lower right'); ax.set_title('(b)',loc='left',fontsize=9); fig.tight_layout()
 for f in sys.argv[1:]: fig.savefig(f)

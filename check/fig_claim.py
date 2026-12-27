@@ -5,7 +5,7 @@ with the threshold under the causal mask in the worst order of the tokens, (1/2)
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 plt.rcParams.update({'font.size':9})
-fig=plt.figure(figsize=(9.6,6.0),dpi=300); gs=fig.add_gridspec(2,2,height_ratios=[1,0.52]); ax=[fig.add_subplot(gs[1,:]),fig.add_subplot(gs[0,0]),fig.add_subplot(gs[0,1])]   # code order: the state (bottom, small), rate (top left), threshold (top right)
+fig=plt.figure(figsize=(9.6,6.9),dpi=300); gs=fig.add_gridspec(2,2,height_ratios=[1,0.78]); ax=[fig.add_subplot(gs[1,:]),fig.add_subplot(gs[0,0]),fig.add_subplot(gs[0,1])]   # code order: the state (bottom, small), rate (top left), threshold (top right)
 a=ax[0]; t=np.linspace(0,2*np.pi,300); a.plot(np.cos(t),np.sin(t),color='0.6',lw=1.2); a.plot([0,0],[-1,1],color='0.8',lw=0.8,ls=':')
 ph=0.36
 for base,sg in ((0.0,1),(np.pi,-1)):                     # top label, bottom label; angles measured from the top, clockwise
@@ -18,7 +18,8 @@ a.text(0.02,0.52,r'tilt $\varphi$',color='C3',fontsize=8.5)
 a.text(0,1.17,'label',ha='center',fontsize=8.5); a.text(0,-1.27,'label',ha='center',fontsize=8.5)
 a.text(-0.14,1.0,r'$m$ pinned',ha='right',va='center',fontsize=8.5); a.text(-0.14,-1.0,r'$m$ pinned',ha='right',va='center',fontsize=8.5)
 a.text(0.6,0.93,r'$n$ free',fontsize=8.5,color='C0',va='center'); a.text(0.6,-0.93,r'$n$ free',fontsize=8.5,color='C0',va='center')
-a.set_xlim(-1.35,1.35); a.set_ylim(-1.4,1.35); a.set_aspect('equal'); a.axis('off'); a.set_title('(c)',loc='left',fontsize=9)
+a.set_xlim(-2.5,2.5); a.set_ylim(-1.4,1.33); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
+for sp in a.spines.values(): sp.set_color('k'); sp.set_linewidth(0.8); a.set_title('(c)',loc='left',fontsize=9)
 b=np.linspace(0,3,400); n=4; a=ax[1]
 INSET=not (len(sys.argv)>2 and sys.argv[2]=='noinset')
 def tok(m,opp,bb): Z=(m+1)*np.exp(bb)+(opp+m)*np.exp(-bb); return (-m*np.exp(bb)+(opp+m)*np.exp(-bb))/Z   # under the mask: a token with none of its own label before it and opp of the other (round 26)

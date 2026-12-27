@@ -5,7 +5,7 @@ with the threshold under the causal mask in the worst order of the tokens, (1/2)
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 plt.rcParams.update({'font.size':9})
-fig,ax=plt.subplots(1,3,figsize=(11.6,3.5),dpi=300,gridspec_kw={'width_ratios':[1.3,1.08,0.62]}); ax=[ax[2],ax[0],ax[1]]   # drawn order: rate, threshold, model
+fig=plt.figure(figsize=(9.6,6.0),dpi=300); gs=fig.add_gridspec(2,2,height_ratios=[1,0.52]); ax=[fig.add_subplot(gs[1,:]),fig.add_subplot(gs[0,0]),fig.add_subplot(gs[0,1])]   # code order: the state (bottom, small), rate (top left), threshold (top right)
 a=ax[0]; t=np.linspace(0,2*np.pi,300); a.plot(np.cos(t),np.sin(t),color='0.6',lw=1.2); a.plot([0,0],[-1,1],color='0.8',lw=0.8,ls=':')
 ph=0.36
 for base,sg in ((0.0,1),(np.pi,-1)):                     # top label, bottom label; angles measured from the top, clockwise

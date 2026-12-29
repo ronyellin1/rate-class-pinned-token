@@ -1,0 +1,817 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[colorlinks=false]{hyperref}
+\usepackage{lineno}
+\usepackage{capt-of}
+\usepackage{longtable}
+\usepackage[font=footnotesize,labelfont=bf,skip=4pt]{caption}
+
+% ---- working remarks for Ron: set \ronfalse to strip them at the final build
+\newif\ifron \ronfalse
+% \arxivtrue: short acknowledgment on AI use, as in the arXiv version of paper 1; \arxivfalse: the full three-paragraph statement and the three references it cites (kept for the journal).
+\newif\ifarxiv \arxivtrue
+\newcommand{\ron}[1]{\ifron\textbf{[RON: \MakeUppercase{#1}]}\fi}
+\newcommand{\bc}{\beta_c}
+\newcommand{\lpar}{v_{\parallel}}
+\newcommand{\lperp}{v_{\perp}}
+\newcommand{\T}{^{\top}}
+\title{Rate, class, and a pinned token:\\ an exact stability threshold in the attention flow}
+\author{R.~Yellin Bergovoy\thanks{Corresponding author: rony@kmslh.com}, Y.~David, D.~Gower\\[2pt]
+\small Core AI Research, KMS Lighthouse, Israel}
+\date{December 2026}
+\begin{document}
+\ifron\linenumbers\fi
+\maketitle
+
+\ifron
+\noindent\fbox{\parbox{0.97\textwidth}{\small\textbf{RON --- DRAFT 55 (27 DEC). NO OPEN ITEMS.} Settled 27 Dec: the AI statement (one model, Claude Fable 5.2, throughout), the arXiv category (cs.LG, cross-list cond-mat.stat-mech), reference [1] as version 3. Pending: your read of the changed parts, then one cold reader. This box disappears at the final build.}}
+\medskip
+\fi
+
+\begin{abstract}
+In the particle model of a transformer with an identity value map, tokens on a sphere are pulled toward their attention-weighted average and, in three or more dimensions, every clustered state except a single cluster is unstable; sharper attention only lengthens its life. We add the smallest structure that changes this: a pinned token, which pulls and is not pulled. For two opposite labels, each held by $m$ pinned tokens and carrying $n$ free ones, the label-keeping state is stable exactly when $\tanh\beta>n/(n+m)$, with $\beta$ the sharpness (inverse temperature) of attention; with no pinned token the threshold is infinite. Below it, opposite labels lose the state by a subcritical pitchfork and labels at an angle by a saddle-node: no resting point is left, yet the flow lingers for a time that grows as $(\bc-\beta)^{-1/2}$. The threshold $\bc$ is given at every angle $\theta$ between the labels: it grows as $\theta^{-2}$ for close labels and rises as $(\pi-\theta)^{2/3}$ near opposite ones. A value map that prefers another direction raises the threshold and can remove it; for labels at an angle to the map's directions there is, in the case computed, a best sharpness, beyond which a weaker value map loses the label. Under the causal mask the pull acts one way and each token is a pinned token for those after it: for opposite labels the threshold is at most that of half the free tokens, and the labels are reached from far more random starts. Without the mask a random start reaches them only well above the threshold, at a sharpness that follows an empirical power law in the dimension and the counts. A slowly moving pinned token gives a long lifetime, not a stable state. Every prediction was fixed before its check; failed ones are reported. Two results without pinned tokens: the exact lifetime of two clusters at an angle, and the spectrum of $k$ equal clusters on a regular simplex.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+With an identity value map, no sharpness of attention makes a clustered state of the attention flow stable, and a pinned token does, above an exact threshold. That is the one claim of this paper. The companion paper~\cite{P1} separates the rate of a process, set by a local rule, from its class, set by structure, and computes the two-cluster state of the model of~\cite{GLPR} as a saddle with escape rate $2g\,\sigma(-2\beta)$, with $g$ the gain of the flow, $\beta$ the inverse temperature of attention and $\sigma(z)=1/(1+e^{-z})$: a lifetime $\propto e^{2\beta}$, long and finite at every $\beta$. Here the same state is given one structural element, a token that is read and never updated, and the saddle becomes a stable node above an exact threshold. A second structure is known to do the same: when the value map has a dominant direction, two opposite clusters along that direction can be a stable state, under the conditions of~\cite[Theorem~2]{Alt}. The two differ in what fixes the positions: the weights there, a token of the context here.
+
+The model was introduced by Geshkovski et al.~\cite{GLPR}, who also raised the question of its long-lived clustered states. For the identity value map and $d\ge3$ the tokens are known to converge to a single cluster from almost every start, at every $\beta$~\cite[Theorem~6.1 and the references there]{GLPR}; what is computed here for the states without pinned tokens is their rates. Work by Geshkovski et al.~\cite{GKPR} has shown that these states are metastable: the tokens stay near several clusters for a time exponential in $\beta$ before they collapse to one. The wider literature is surveyed in~\cite{Rig,LA}. Work by Karagodin et al.~\cite{KPR} has shown that frozen tokens can give an asymptotically stable state under sufficient conditions (causal mask, the circle, well-separated frozen tokens with weights $\ge1$; their Theorem~5.1), and that under the mask with the value map $V=I$ all tokens converge to the first one (their Theorem~4.1); see also~\cite{RST}; Nguyen et al.~\cite{NPD} proved part of the two-cluster conjecture of~\cite{KPR}, for a value map with a positive top eigenvalue. Yi~\cite[Lemma~2.1]{Yi} has shown that under the mask the first token attends only to itself. Altafini~\cite{Alt} obtained the spectrum of the two-cluster state for a general value map, and the Jacobian of~\S\ref{sec:axis} has the form of his Lemma~10; related forms appear in Kuehn and Yoon~\cite[eq.~(5.4)]{KY} and in~\cite[Lemma~2.2]{Yi}. Gao et al.~\cite[Proposition~4.9]{GCK} have shown that a memory mixed into the tokens can stabilise the antipodal state above a mixing threshold; their memory is recomputed from the tokens at each depth. In opinion dynamics, Brooks et al.~\cite{BCP} studied agents whose opinions do not change (``zealots'') in a smooth, normalised-average model on the line and obtained closed-form linear-stability criteria in the steepness of the influence function, and Pham et al.~\cite[Theorem~4.4]{PNNVN} found a pitchfork with a closed-form threshold in a self-attention flow with cross-layer coupling.
+
+What is new here, to our knowledge, is the exact condition with the counts $n$ and $m$ and the value strengths; the time laws of the two bifurcations below it, and the laws for close and for nearly opposite labels; and, in~\S\ref{sec:off}, the exact lifetime of two clusters and the rates of the simplex for the attractive flow.
+
+The paper asks four questions about one state, the free tokens sitting on their labels. When is it held: the threshold (\S\ref{sec:thr}). How is it lost, and how fast: the two bifurcations below the threshold (\S\ref{sec:below}). How far apart must two labels be: the threshold at every angle (\S\ref{sec:angles}). Is it reached: the basin (\S\ref{sec:above}). Three of them, the threshold, the angle and the basin, are also answered under the causal mask, where each token is a pinned token for those after it; the threshold is also given for a value map that is not the identity. Section~\ref{sec:off} asks the same of a state with no pinned token, where the answer is a lifetime, and~\S\ref{sec:pred} gathers what was predicted and what was found.
+
+Each numerical check has a prediction that was written before its run, with a pass condition except where it is marked as an expectation. Those that bear on a claim are gathered in Table~\ref{tab:main} (\S\ref{sec:pred}), at the end of the results, with their outcome, met or not met. The checks, with rule, band and what was found, are in the tables of Appendix~\ref{app:checks}, and the text gives the result and the row; a few that only verify a formula to numerical precision are given in the text alone. Numbers given without a row are descriptive. The symbols are listed in Appendix~\ref{app:symbols}. All results are for the idealised flow: one head, no feed-forward block, weights constant in depth, depth as time. Nothing here is measured on a trained model; the trained-model test is in preparation~\cite{P2}.
+
+\section{The model and the Jacobian on an axis}\label{sec:axis}
+
+Tokens $x_i$ on the unit sphere of $\mathbb{R}^d$ obey \cite{GLPR}, \cite[eq.~(2), scheme~(I)]{P1}
+\begin{equation}\label{eq:flow}
+\dot x_i=g\,P_i V \bar x_i,\qquad \bar x_i=\sum_j A_{ij}x_j,\qquad A_{ij}=\frac{e^{\beta x_i\cdot x_j}}{\sum_l e^{\beta x_i\cdot x_l}},\qquad P_i=I-x_ix_i\T ,
+\end{equation}
+with $g$ the gain, $\beta$ the inverse temperature and $V$ symmetric. The equation is first order in time: the pull on a token sets its velocity, and there is no inertia. In the limit of many tokens it becomes a continuity equation for their density on the sphere~\cite[eq.~(3.4)]{GLPR}, \cite{Rig}. A \emph{pinned token} (a pin, for short) enters the sums in~\eqref{eq:flow} and has no equation of its own (Fig.~\ref{fig:claim}a); a token that has one is \emph{free}. Under the causal mask a free token attends to the pinned tokens, to the free tokens before it, and to itself.
+
+Without the mask, tokens at one point move together. So $k$ clusters of sizes $n_i$ at unit centres $c_i$ obey~\eqref{eq:flow} with weights $w_{ij}\propto n_je^{\beta c_i\cdot c_j}$: the \emph{reduced flow}, exact.
+
+\paragraph{Axis states.} Let $\hat e$ be a unit eigenvector of $V$ with eigenvalue $\lpar$, and let every token sit at $+\hat e$ or $-\hat e$. Then $\bar x_i$ is along $\hat e$ and the state is at rest. Tilt the free tokens by $\delta_i\perp\hat e$. No inner product changes at first order, so the weights do not move, and only two terms remain: the pull of the tokens that also moved, and the loss from the token's own turn. For each eigen-direction of $V$ across the axis, with eigenvalue $\lperp$, the tilts along it obey
+\begin{equation}\label{eq:axis}
+\dot\delta=g\,\bigl[\lperp W-\lpar Q\bigr]\delta ,
+\end{equation}
+with $W$ the attention matrix restricted to the free tokens and $Q=\mathrm{diag}(q_i)$, $q_i=x_i\cdot \bar x_i$ the alignment of token $i$ with its own attention average. Under the mask $W$ is triangular and the rates are $g[\lperp A_{ii}-\lpar q_i]$, one per token. The derivation is in Appendix~\ref{app:axis}.
+
+Equation~\eqref{eq:axis} appears in earlier work in three forms. Without mask and pins it is the Jacobian of~\cite[Lemma~10]{Alt} (arXiv v1 numbering), written token by token. That lemma is stated under his Assumption~1, a simple positive top eigenvalue of $V$, which excludes $V=I$; the formula holds there too, as~\cite[\S4.2]{P1} notes for equal sizes and as is verified here for unequal ones (ambient finite-difference Jacobian against his eigenvalue list, $8$ cases under the assumption and $4$ at $V=I$, largest difference $1\times10^{-10}$). The same linearisation with unequal groups appears as~\cite[eq.~(5.4)]{KY} for a flow whose scores also carry $V$; with the mask its diagonal is~\cite[Lemma~2.2]{Yi} at an axis state, where the gradient terms of his eq.~(3) vanish on the tangent space. The form used here differs by the rows removed for the pinned tokens. Verified against a finite-difference Jacobian: $24$ random axis states ($d=3,4,6$; $2$--$6$ free and $0$--$3$ pinned tokens; $\beta$ from $0.3$ to $3$; half masked), largest eigenvalue difference $2\times10^{-12}$.
+
+\section{The threshold}\label{sec:thr}
+
+\subsection{Two opposite labels}\label{sec:two}
+Put $m$ pinned and $n$ free tokens at each of $\pm\hat e$. We call a position held by pinned tokens a \emph{label}, and the state in which the free tokens sit at their labels, every label holding some, the \emph{label-keeping} state. A free token gives weight $e^{\beta}/Z$ to each token at its own pole and $e^{-\beta}/Z$ to each at the other, $Z=(n+m)(e^{\beta}+e^{-\beta})$, so $q=\tanh\beta$ for every free token, and $W$ has three eigenvalues: $n/(n+m)$ when all free tokens tilt the same way (the two clusters turn toward each other), $\frac{n}{n+m}\tanh\beta$ when the two poles tilt oppositely (a rigid turn of the free tokens), and $0$ within a cluster. For $\lperp>0$ the fastest mode of~\eqref{eq:axis} therefore grows at the rate
+\begin{equation}\label{eq:rate}
+\lambda=g\Bigl[\lperp\frac{n}{n+m}-\lpar\tanh\beta\Bigr],
+\end{equation}
+with $\lperp$ now the largest eigenvalue of $V$ across the axis. At $V=I$:
+\begin{equation}\label{eq:bc}
+\text{stable}\iff\tanh\beta>\frac{n}{n+m}\iff\beta>\bc=\tfrac12\ln\Bigl(1+\frac{2n}{m}\Bigr).
+\end{equation}
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig-claim.png}
+\caption{(a) The state: two opposite labels on the sphere, each held by $m$ pinned tokens (squares) and carrying $n$ free tokens (circles); the free clusters are tilted by $\varphi$ toward each other. (b) The growth rate~\eqref{eq:rate} of that tilt against the sharpness, at $V=I$ and $n=4$, for $m=0$, $1$, $2$, $3$ pinned tokens; the dots mark the threshold~\eqref{eq:bc}. Light band: no pinned token under the causal mask, between the worst and the best order of the tokens. Inset: the worst order under the mask for the same $m$ (dashed), with the unmasked curve for $m=0$ (solid). (c) The threshold against the number of free tokens per pinned token: two opposite labels, eq.~\eqref{eq:bc} (solid); three labels at $120^\circ$, eq.~\eqref{eq:three} (dashed); two opposite labels under the mask in the worst order, eq.~\eqref{eq:maskaxis} (dotted). Dots: $n=4$ with $m=1$, $2$, $3$, in the colours of (b). Grey: the labels are kept without the mask.}\label{fig:claim}
+\end{figure}
+
+The chain is short (Fig.~\ref{fig:claim}a,~b). The $n$ free tokens at a pole pull a tilting token along with them: a share $n/(n+m)$ of its own pole's attention moves. Its alignment with what it attends to, $\tanh\beta$, pulls it back. The pinned tokens add to the alignment and not to the moving share, and the state is stable when alignment wins.
+
+Three limits of~\eqref{eq:rate}:
+\begin{itemize}\setlength\itemsep{1pt}
+\item $m=0$, $V=I$: $\lambda=g(1-\tanh\beta)=2g\,\sigma(-2\beta)$, the saddle of~\cite[eq.~(6)]{P1}; $\bc=\infty$. Without a pinned token no sharpness gives stability (Fig.~\ref{fig:claim}b).
+\item $m=0$, $\lpar=1$, $\lperp<1$: stable when $\tanh\beta>\lperp$. A dominant value direction stabilises the aligned pair, as shown by Altafini~\cite[Lemma~10, Theorem~2]{Alt}, who gives the conditions as an equivalence for any two cluster sizes; this is the equal-size case.
+\item $m\to0$ continuously: $\lambda\to2g\,\sigma(-2\beta)$ and $\bc\to\infty$: the passage from the saddle of~\cite{P1} to a node is continuous in the pinned weight.
+\end{itemize}
+In the count, \eqref{eq:bc} reads $n<n_c=\tfrac m2(e^{2\beta}-1)$: a label holds a number of leaning tokens that grows as $e^{2\beta}$. Work by Chen et al.~\cite[Theorem~2.1]{CLPR} has shown that a single attention layer with $n$ tokens at a common inner product (their $\rho\in(0,1)$) stops contracting them when $\beta$ exceeds $\log n/(1-\rho)$. The threshold here is the same balance with a pinned count in it: at $\rho=-1$, outside their hypothesis, that scale is $\tfrac12\log n$, and~\eqref{eq:bc} is $\bc\simeq\tfrac12\log(2n/m)$ for large $n/m$. The stability is local; its basin is in~\S\ref{sec:above}. The captured state, with all $2n$ free tokens at one pole, is stable at every $\beta>0$: from~\eqref{eq:axis} its fastest rate is $g\,m(e^{-\beta}-e^{\beta})/Z'<0$, $Z'=(2n+m)e^{\beta}+me^{-\beta}$. Checked by bisection on the sign of the numerical rate on a grid fixed in advance, $n\in\{1,2,4,8,15,31,64\}$, $m\in\{1,2,3,5\}$: $\bc$ equals~\eqref{eq:bc} within $10^{-10}$ in all $28$ cases.
+
+\paragraph{Unequal clusters, one pinned token per pole.} With $n_1$ and $n_2$ free tokens the $2\times2$ form of~\eqref{eq:axis} has determinant zero where $(y-1)(y-N-1)=0$, $y=e^{2\beta}$, $N=n_1+n_2$ (Appendix~\ref{app:axis}): $\bc=\tfrac12\ln(N+1)$. Only the total number of free tokens enters.
+
+\subsection{The value map}\label{sec:value}
+A trained value map is not the identity, and nothing aligns the labels with its directions. What does that do to the threshold? Two cases are treated: labels along a direction of the value map, where the answer is one line, and labels at an angle to it. Let the labels lie on a direction of strength $v$ and let $V$ have strength $1$ across it ($\lpar=v$, $\lperp=1$). Then~\eqref{eq:rate} gives stability iff
+\begin{equation}\label{eq:v}
+v\tanh\beta>\frac{n}{n+m}.
+\end{equation}
+Sharpness cannot buy this: at $\beta\to\infty$ the condition is $1-v<m/(n+m)$. The value map's preference for another direction must be smaller than the pinned share of the cluster. With $15$ free tokens on one pinned token, $v$ must exceed $15/16$.
+
+\paragraph{Labels at an angle to the directions of the value map.} Above, the labels lie along a direction that $V$ only stretches. Let them make an angle $\Omega$ with it, in the plane of that direction, of strength $v<1$, and one of strength $1$. $V$ then pushes a token that sits on its label sideways, toward the stronger direction, and the token cannot rest there. The inversion $x\to-x$ keeps the two free clusters opposite; each rests at a distance $\varphi$ from its label, turned toward the stronger direction, where
+\begin{equation}\label{eq:turn}
+n\sinh\beta\,(1-v)\sin(\Omega+\varphi)\cos(\Omega+\varphi)=m\sinh(\beta\cos\varphi)\,\bigl[v\sin(\Omega+\varphi)\cos\Omega-\cos(\Omega+\varphi)\sin\Omega\bigr] .
+\end{equation}
+It is the balance of two sideways pulls on one cluster (Appendix~\ref{app:axis}): on the left the value map, which bends the cluster's pull along its own direction toward the stronger one, and on the right the pinned tokens, which pull the cluster back to its label. For small $\Omega$,
+\begin{equation}\label{eq:turnlin}
+\varphi\simeq\Omega\,\frac{(1-v)(n+m)}{v(n+m)-n},
+\end{equation}
+independent of $\beta$: a large free cluster on few pinned tokens is turned far by a small misalignment. Individual tokens in three dimensions come to rest at the root of~\eqref{eq:turn}, and the turned state is stable above the threshold of~\eqref{eq:v} (Table~\ref{tab:chk-thr}, rows 1 to 3). For a symmetric $V$ with strength $v_1$ along the direction the labels are close to and $v_j$ along each other direction, and labels off by small angles $\Omega_j$, the same calculation gives the turn direction by direction,
+\begin{equation}\label{eq:turngen}
+\varphi_j\simeq\Omega_j\,\frac{(v_j-v_1)(n+m)}{v_1(n+m)-v_j\,n},
+\end{equation}
+toward each stronger direction and back from each weaker one. This holds for three maps with three different strengths (row 4).
+
+\paragraph{Two ways to lose the label.} With a value map that is not the identity the label can be lost in two different ways.
+
+\emph{To the other label.} The two clusters turn toward each other and end on one label. This is the instability of~\S\ref{sec:two}, with the condition~\eqref{eq:v} for aligned labels. Where the value strength is well above $n/(n+m)$, so that the turn of the clusters is small, a misalignment hardly changes it. The mode is odd under the inversion and the turned state is even, so the bifurcation is still a pitchfork: the turned state is at rest on both sides of the threshold, and there is no slow passage of the kind found for labels at an angle in~\S\ref{sec:ghost}. And $\Omega\to-\Omega$ is a symmetry, so the threshold moves only at order $\Omega^{2}$. Both are found (rows 5 to 7), for one direction of misalignment and for the three maps above, at $v=0.9$ and $0.97$: the threshold falls by $1.1\%$ and $0.5\%$ at $\Omega=0.16$, and the mode that goes is out of the plane.
+
+\emph{To the value map.} Each cluster loses the hold of its own pinned tokens and turns toward the stronger direction of $V$; both labels are left. For aligned labels this is the mode in which the two clusters turn together, with rate $g\tanh\beta\,[n/(n+m)-v]$ by~\eqref{eq:axis}, a subcritical pitchfork at $v=n/(n+m)$; it is stable whenever~\eqref{eq:v} holds, so for aligned labels it never decides. A misalignment changes that. It makes the pitchfork a saddle-node (a stable and an unstable resting point meet and vanish; the point where they meet is also called a fold, hence the subscript of $v_{\rm f}$ below), as the tilt of the labels does in~\S\ref{sec:all}: the resting point near the label exists only for $v>v_{\rm f}$, with $v_{\rm f}-n/(n+m)\propto\Omega^{2/3}$ for small $\Omega$ (fitted for $\Omega$ from $10^{-4}$ to $10^{-2}$; row 8). Beyond that range $v_{\rm f}$ rises more slowly: for $n=4$, $m=1$, $\beta=3$, labels $1^\circ$, $5^\circ$ and $10^\circ$ off the direction need $v>0.82$, $0.85$ and $0.86$, against $0.804$ for aligned labels by~\eqref{eq:v} (Fig.~\ref{fig:value}).
+
+\emph{Which of the two decides} depends on the sharpness (Fig.~\ref{fig:value}). For $n=4$, $m=1$ and labels $5^\circ$ off, the smallest value strength at which the state is stable is as follows (row 9). At small $\beta$ it is the first way, with~\eqref{eq:v} hardly changed: $0.959$ against $0.960$ at $\beta=1.2$. At large $\beta$ it is the second: the smallest stable value coincides with the saddle-node to $10^{-4}$ at $\beta=3$ and closer beyond, $0.848$ at $\beta=3$ and $0.865$ at $\beta=6$, against $0.80$ for aligned labels. In between the first way still decides, but the clusters are now turned far and its threshold has moved: at $\beta=2$ it is $0.844$, against $0.830$ for aligned labels and $0.837$ for the saddle-node, and the mode that goes is in the plane. So the value strength needed is smallest at an intermediate sharpness and then rises. The reason is that a turned cluster gives its own pinned tokens a weight that falls as $e^{-\beta(1-\cos\varphi)}$, so sharper attention holds the label better against the other label and worse against the value map.
+
+A detail of the second way was not as expected (row 9). Just above $v_{\rm f}$ the mode nearest to zero was expected to be the common turn of the two clusters; it is the in-plane mode in which they turn against each other. The saddle-node is the loss of each cluster's hold by its own pinned tokens, so the two clusters can lose it turning together or turning against each other; the two rates differ only through the attention $w_{12}$ that one free cluster gives the other, by $2w_{12}\,[v\sin^{2}(\Omega+\varphi)+\cos^{2}(\Omega+\varphi)]$, which makes the second the less stable (row 10). So the state is lost in that mode just before the saddle-node is reached, by a margin that shrinks with the sharpness as $w_{12}$ does.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.42\textwidth]{fig-value.png}
+\caption{The smallest value strength $v$ at which the label-keeping state is stable, against the sharpness, for $n=4$ free tokens and one pinned token per label: labels along the direction of strength $v$ (black, eq.~\eqref{eq:v}) and $1^\circ$, $5^\circ$ and $10^\circ$ off it (colours). Below each curve the label is lost. The dotted line is $n/(n+m)=0.8$, below which no sharpness keeps the label. The curves are computed, with no rule registered.}\label{fig:value}
+\end{figure}
+
+\subsection{The causal mask, and three labels}\label{sec:maskthree}
+\paragraph{Under the mask, $V=I$.} A language model has the causal mask: a token attends only to those before it. Then the order of the tokens enters the threshold. With $m$ pinned tokens per pole, a free token with $n_{\rm own}$ earlier free tokens at its own pole and $n_{\rm opp}$ at the other has rate $\propto-(n_{\rm own}+m)e^{\beta}+(n_{\rm opp}+m)e^{-\beta}$ from~\eqref{eq:axis}, so it is stable iff $e^{2\beta}>(n_{\rm opp}+m)/(n_{\rm own}+m)$ (Table~\ref{tab:chk-thr}, row 16). In the worst order, in which the tokens of one pole all come first, the threshold is
+\begin{equation}\label{eq:maskaxis}
+\bc^{\rm mask}=\tfrac12\ln\Bigl(1+\frac{n}{m}\Bigr),
+\end{equation}
+which is~\eqref{eq:bc} with half the free tokens: a token is not pulled by those after it, so only the tokens before it count (Fig.~\ref{fig:claim}c). No order of the tokens gives a higher one. When the tokens of the two poles alternate it is $\tfrac12\ln(1+1/m)$, set by the second token and independent of $n$. With no pinned token the first token at the second pole has none of its own before it, so its rate is positive at every $\beta$ and in every order: the mask alone does not hold the state (Fig.~\ref{fig:claim}b, band and inset).
+
+\paragraph{Three labels.} Three labels at $120^\circ$ on a great circle, $m$ pinned and $n$ free tokens on each, $V=I$. The state is at rest by symmetry, and it is stable iff
+\begin{equation}\label{eq:three}
+m\,e^{1.5\beta}>(3n+2m)\,(0.5+0.75\beta),
+\end{equation}
+which depends on the counts through $n/m$ only, as~\eqref{eq:bc} does, and gives $\bc=1.348$, $2.290$ and $3.292$ for $n/m=1$, $4$ and $15$ (Fig.~\ref{fig:claim}c). The $\beta$ term is the new ingredient of~\S\ref{sec:simplex}: turning toward a neighbouring label raises the attention paid to it. Checked for $m=1$ against the largest eigenvalue of the numerical Jacobian of the three free clusters, moved as bodies, on the circle and in three dimensions: equal to the root of~\eqref{eq:three} within $4\times10^{-10}$ in all six cases. For $m=2$ and $3$ it was tested with individual tokens in three dimensions (row 11).
+
+\subsection{What a stored entry must be: a slow pinned token, and steps}\label{sec:entry}
+Two idealisations are built into the threshold: the pinned token does not move at all, and depth is continuous. Each is relaxed here.
+
+\paragraph{A pinned token that moves slowly.} Let a pinned token obey the same equation at a rate $\varepsilon$ times that of a free token. The free tokens relax to their label at the rate $|\lambda|=g[\tanh\beta-n/(n+m)]$ of~\eqref{eq:rate}; on the slow clock they follow the pinned tokens, and what is left is two whole clusters with nothing held. Eliminating the free tilts from~\eqref{eq:axis} gives, for the mode in which the two poles turn toward each other,
+\begin{equation}\label{eq:slowpin}
+\text{rate}=\varepsilon\,g\,\frac{\tanh\beta\,(1-\tanh\beta)}{\tanh\beta-n/(n+m)}=\varepsilon\,\lambda_{\rm s}\,\frac{g\tanh\beta}{|\lambda|},\qquad \lambda_{\rm s}=g(1-\tanh\beta),
+\end{equation}
+with $\lambda_{\rm s}$ the saddle rate of the state without pinned tokens~\cite[eq.~(6)]{P1}. It is positive at every $\beta>\bc$: the state is unstable for every $\varepsilon>0$. The full Jacobian gives this rate in four cases (row 12). The form holds for $\varepsilon\ll|\lambda|$: in the first case, $(n,m,\beta/\bc)=(15,1,1.5)$, where $|\lambda|=0.051$, rate$/\varepsilon$ is $0.223$, $0.218$, $0.183$ and $0.075$ at $\varepsilon=10^{-5}$, $10^{-3}$, $10^{-2}$ and $10^{-1}$, against $0.223$ from~\eqref{eq:slowpin}. (Our expectation that rate$/\varepsilon$ would be the same at $\varepsilon=10^{-3}$ and $10^{-2}$ was not met, for this reason; row 13.) What follows the loss of stability is in~\S\ref{sec:all}: the lifetime is proportional to $1/\varepsilon$, a rate. Only $\varepsilon=0$ gives the class. Read as a stored entry, a pinned token must be conserved exactly.
+
+\paragraph{Depth in steps.} A network takes steps. For the update $x\leftarrow(x+\eta F)/\|\cdot\|$, with $F$ the right-hand side of~\eqref{eq:flow} and $\eta$ the step, a state at rest stays at rest and a tilt is multiplied by $1+\eta\lambda_j$ for each rate $\lambda_j$ of the flow. At the two-label state the rates are $g[n/(n+m)-\tanh\beta]$, $-g\tanh\beta\,m/(n+m)$ and, for $n\ge2$, $-g\tanh\beta$ (tilts within a cluster), so for $n\ge2$ the state is stable under steps if and only if
+\begin{equation}\label{eq:steps}
+\beta>\bc\qquad\text{and}\qquad\eta\,g\tanh\beta<2 .
+\end{equation}
+The threshold is the same as for continuous depth. Work by Altafini~\cite{AltD} has shown the stability of two-cluster states of the discrete map under a sufficient bound on the step; here, with $V=I$ and pinned tokens, the bound is exact. The second condition is new: with a larger step the tokens of one cluster overshoot each other. For $n=1$ there is no tilt within a cluster and the bound is weaker, $\eta\,g\tanh\beta\,m/(n+m)<2$. With individual tokens both the multiplier and the bound are found (rows 14 and 15): at $\beta=1.5\,\bc$, where the bound is $\eta=2.15$, small tilts decay for $\eta=2.1$ and grow for $\eta=2.2$. The basin in steps is known from one case: at $n=4$, $m=1$, $\beta=1.5\,\bc$, $d=3$ the state recovers from random kicks of $0.5$~rad on every token in $5$ of $5$ seeds at $\eta=0.01$, $0.1$, $1$ and $2$. The overview~\cite[\S5]{LA} reports that multiple stable states are rarer in discrete time and have very small domains of attraction, for models without pinned tokens; those models were not tested here.
+
+\section{Below the threshold: capture, and a ghost}\label{sec:below}
+
+The threshold is the statement for unlimited depth. A network has a fixed depth, so what happens just below $\bc$, and for how long, matters as much. There are two cases, and they are different bifurcations.
+
+\subsection{Opposite labels: a subcritical pitchfork}\label{sec:pitch}
+The axis state is at rest on both sides of $\bc$. In the mode of~\eqref{eq:rate} --- both clusters turning toward each other along one direction across the axis --- the reduced field $f(\varphi)$, the speed at which the tilt $\varphi$ of a cluster from its label grows, is odd in $\varphi$: $f=\lambda\varphi+f_3\varphi^3+\dots$, and at $\bc$ the cubic coefficient is positive: $f_3=0.38$ ($n=4$) and $0.23$ ($n=15$), $m=1$. So above $\bc$ the node has an unstable point on each side, the edge of its basin in this mode, at a tilt of $0.210$, $0.570$ and $0.783$~rad for $\beta=1.05$, $1.5$ and $2.5\,\bc$, and it closes on the node as a square root: $0.0096$, $0.030$ and $0.096$~rad at $\beta/\bc-1=10^{-4}$, $10^{-3}$ and $10^{-2}$ (all for $n=15$, $m=1$). In dimension $d$ the critical mode has multiplicity $d-1$, one per direction across the axis; the edge is computed in one of them. Below $\bc$ the state is still at rest and weakly unstable, $\lambda\propto(\bc-\beta)$, and a small initial tilt $\varphi_0$ leaves in a time of order $\lambda^{-1}\ln(1/\varphi_0)$. The free tokens then all end on one pinned position: one stored label captures the rest. Both the time law and the capture are found, the second with individual tokens in three dimensions in five cases (Table~\ref{tab:chk-below}, rows 1 and 2).
+
+\subsection{Labels at an angle: a saddle-node, and its ghost}\label{sec:ghost}
+Let the two pinned positions be at an angle $\theta<\pi$. Nothing now holds the free cluster on its pin: it rests at a point displaced toward the other label, and an unstable point lies beyond it. As $\beta$ falls these two meet and vanish (Fig.~\ref{fig:ghost}a). Below $\bc$ there is no fixed point near the label, and the flow still passes slowly through the place where it was: a bottleneck, called the ghost of the saddle-node~\cite{Str} (Fig.~\ref{fig:ghost}). The inverse square-root law for the time through it holds for a generic saddle-node of a smooth vector field in any dimension~\cite{Kue}; an early use in physics is~\cite{SW}. Work by Li et al.~\cite[Theorem~3.9, Remark~3.12]{LMP} has shown a saddle-node in the linear self-attention flow on the circle, in a parameter of the value map, and reports a slow passage near it, without a law for its time. (The zeros are counted for the symmetric reduced field on the circle, between the label and the bisector.) The passage time, taken here as the time for a cluster to go from its label nine-tenths of the way to the bisector of the two labels, grows as $(\bc-\beta)^{-1/2}$ (Fig.~\ref{fig:ghost}c). Both statements were tested on the circle with $m=1$, at two angles and two counts (Table~\ref{tab:ghost}; Table~\ref{tab:chk-below}, rows 3 and 4).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{ccccccc}\toprule
+$\theta$ & $n$ & $\bc$ & $\bc\theta^2$ & $C_c$ & slope & time at $0.1\%$ below $\bc$\\\midrule
+$2\pi/3$ & 4 & 2.813 & 12.3 & 10.92 & $-0.506$ & 385\\
+$2\pi/3$ & 15 & 3.796 & 16.7 & 13.93 & $-0.508$ & 982\\
+$\pi/2$ & 4 & 4.785 & 11.8 & 10.92 & $-0.506$ & 369\\
+$\pi/2$ & 15 & 6.283 & 15.5 & 13.93 & $-0.509$ & 958\\\bottomrule
+\end{tabular}
+\caption{Two pinned labels at an angle $\theta$, $n$ free tokens and one pinned token on each. The time is that for a cluster to go from its label nine-tenths of the way to the bisector. $C_c$ is the small-angle constant of~\S\ref{sec:small}.}\label{tab:ghost}
+\end{table}
+
+With individual tokens in three dimensions and no symmetry imposed (tokens started within $10^{-6}$ of their pins), the passage time equals the reduced integral in all four cases of Table~\ref{tab:ghost} (row 5). One per cent above $\bc$, at $\theta=2\pi/3$, every token is still within $0.13$~rad of its own pin after ten times that time; the displaced node itself sits at $0.13$~rad for $n=4$ and at $0.09$~rad for $n=15$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig-ghost.png}
+\caption{The saddle-node and its ghost, for labels at a right angle, $n=4$, $m=1$ ($\bc=4.785$). (a) Where a free cluster can rest, as a distance $\varphi$ from its own label, against the sharpness of attention. Above $\bc$ there is a stable point (solid) and an unstable one beyond it (dashed); they approach as $\beta$ falls and meet at $\bc$ (dot); below $\bc$ there is none, and the dotted line marks the place where the cluster moves slowest, which is where it lingers. (b) The reason: the speed of the cluster away from its label against $\varphi$, at three values of $\beta$. Its zeros are the points of (a); below $\bc$ the curve no longer reaches zero, and the speed is smallest where the two met. (c) $\varphi(t)$ from the label at three distances below $\bc$. The cluster waits at that place (grey line) and then leaves; the dotted lines are the times of~\eqref{eq:ghostT}.}\label{fig:ghost}
+\end{figure}
+
+\paragraph{The time itself, not only its exponent.} Near the saddle-node the reduced field is $a(\bc-\beta)+b(\varphi-\varphi_f)^{2}$, with $a=-\partial_\beta f$ and $b=\tfrac12\partial_\varphi^{2}f$ taken at the point $\varphi_f$ where the two fixed points meet. The time to cross is then
+\begin{equation}\label{eq:ghostT}
+T\simeq\frac{\pi}{\sqrt{a\,b\,(\bc-\beta)}} .
+\end{equation}
+Two numbers of the field at one point give the whole time: $a$ is how fast the gap opens as attention is made less sharp, $b$ how narrow the bottleneck is. At $(\bc-\beta)/\bc=10^{-5}$ the measured time is within $0.5\%$ of~\eqref{eq:ghostT} in the four cases of Table~\ref{tab:ghost} (row 6). At $10^{-3}$ the ratio of the two is $0.97$, $0.96$, $0.97$, $0.95$: there~\eqref{eq:ghostT} overstates the time by $3$--$5\%$. The time grows with the count: at $\theta=\pi/2$ and $0.1\%$ below $\bc$ it is $217$, $260$, $369$, $589$, $958$ and $1760$ for $n/m=1,2,4,8,15,31$. A larger free cluster is held longer below its threshold, and needs a larger $\beta$ to be held for ever.
+
+\paragraph{Three labels in general position.} Pinned tokens at $0^\circ$, $100^\circ$ and $220^\circ$ on a circle, $n=4$ free tokens and one pinned token on each. No symmetry holds any cluster on its label. The label-keeping node again ends in a saddle-node, at $\bc=3.892$, with the same ghost below it (rows 7 and 8). At the threshold the clusters sit at $7.3^\circ$, $93.1^\circ$ and $219.6^\circ$: the two clusters on the closest pair of labels have moved toward each other, and the third has hardly moved. Two labels alone at $100^\circ$ with the same counts have $\bc=3.935$. So in this case the closest pair of labels sets the threshold and the third label changes it by $1\%$. Ten further arrangements, with random gaps of at least $50^\circ$ between the labels, were then run. In all ten the three-label threshold is at or just below that of the closest pair alone, within $1.5\%$ (rows 9 and 10); at the threshold the two clusters of the closest pair have moved at least six times further than the third. The third cluster pulls the two of the closest pair apart, so in these arrangements it helps. The rule ends where the two smallest gaps become equal: at three equal gaps the threshold is $2.29$ by~\eqref{eq:three}, against $2.81$ for two labels at $120^\circ$ ($n/m=4$).
+
+So the same model holds a label below its threshold in two ways. For opposite labels the state exists and is slow to leave; for labels at an angle the state is gone and its place still slows the flow. We expect the second to be the general case, for a reason and not from the four cases run: only at $\theta=\pi$ does a symmetry keep the cluster on its label, and without it nothing makes the two points meet at the label. In both, depth competes with a time that diverges at $\bc$, as $(\bc-\beta)^{-1}$ or $(\bc-\beta)^{-1/2}$, and a network of finite depth keeps the label somewhat below the threshold. 
+
+\section{The threshold at every angle}\label{sec:angles}
+
+Labels are rarely opposite. How close two labels can be and still be held apart is set by the threshold at an angle. For opposite labels the threshold is~\eqref{eq:bc}. For labels at an angle $\theta$ it is the saddle-node of~\S\ref{sec:ghost}, and it follows a scaling law at each end of the range of angles, with constants fixed by one scalar equation at the one end and by the normal form of the pitchfork at the other.
+
+\subsection{Close labels: $\bc=C_c/\theta^{2}$}\label{sec:small}
+For two labels at a small angle the threshold has a scaling form. In the symmetric reduced field put $\varphi=\xi\theta$ and $\beta=C/\theta^{2}$ and let $\theta\to0$. For two tokens at scaled positions $\xi$ and $\xi'$ the attention factor becomes a Gaussian, $e^{\beta(\cos[(\xi-\xi')\theta]-1)}\to e^{-C(\xi-\xi')^{2}/2}$, and up to a positive factor the field is $-G$,
+\begin{equation}\label{eq:G}
+G(\xi;C)=\xi\,e^{-C\xi^{2}/2}-r\,(1-2\xi)\,e^{-C(1-2\xi)^{2}/2}-(1-\xi)\,e^{-C(1-\xi)^{2}/2},\qquad r=\frac nm .
+\end{equation}
+The first term is the hold of the cluster's own pinned tokens, the second the pull of the other free cluster, the third the pull of the other label's pinned tokens. A node near the label exists iff $G$ is non-negative somewhere in the interior of $0<\xi<\tfrac12$ ($G$ vanishes at $\xi=\tfrac12$ for every $C$). Hence
+\begin{equation}\label{eq:small}
+\bc(\theta)=\frac{C_c(r)}{\theta^{2}}\,\bigl(1+O(\theta^{2})\bigr),\qquad C_c(r):\ \text{the interior maximum of }G(\,\cdot\,;C_c)\text{ in }0<\xi<\tfrac12\text{ is zero} .
+\end{equation}
+$C_c$ depends on the counts only through $r=n/m$: $C_c=8.03$, $9.42$, $10.92$, $12.49$, $13.93$, $15.59$, $17.24$ for $r=1,2,4,8,15,31,64$; it grows by $1.4$--$1.7$ per doubling of $r$. The full reduced field agrees with this at small angles, to better than $0.2\%$ at $\theta=0.2$ (Table~\ref{tab:chk-all}, rows 1 and 2). The law is not good at large angles: $\bc\theta^{2}$ exceeds $C_c$ by $3.5\%$ and $4.6\%$ at $\theta=1$, by $8\%$ and $11\%$ at $\pi/2$ and by $13\%$ and $20\%$ at $2\pi/3$ (Table~\ref{tab:ghost}).
+
+\paragraph{The next order.} Keeping one more term of each cosine and sine, every term $z\,e^{-Cz^{2}/2}$ of $G$ is multiplied by $1+\theta^{2}\,(Cz^{4}/24-z^{2}/6)$. Call the sum of the corrections $G_1$. Then, with $\xi^{*}$ the point where $G(\cdot\,;C_c)$ touches zero,
+\begin{equation}\label{eq:small2}
+\bc\,\theta^{2}=C_c+C_1\theta^{2}+O(\theta^{4}),\qquad C_1=-\frac{G_1(\xi^{*};C_c)}{\partial_CG(\xi^{*};C_c)} ,
+\end{equation}
+and $C_1=0.388$ ($r=4$) and $0.644$ ($r=15$). The two-term law is good to $0.1\%$ up to $\theta=1$ and to $0.6\%$ at $\pi/2$ (rows 3 and 4). At $2\pi/3$ it is off by $2.3\%$ and $0.6\%$. So $\bc\simeq C_c/\theta^{2}+C_1$ serves up to a right angle (dashed in Fig.~\ref{fig:angles}a).
+
+Read as a resolution: attention of sharpness $\beta$ holds apart two labels that are more than
+\begin{equation}
+\theta_{\min}\simeq\sqrt{C_c(n/m)/\beta}
+\end{equation}
+apart, and captures closer ones. The count enters only through $C_c$, which grows as the logarithm of $n/m$ (numerically; no asymptotic form is derived). The same Gaussian width, $\beta^{-1/2}$, is the separation scale in the sufficient condition of~\cite[Theorem~5.1]{KPR}, which asks for frozen tokens further apart than $c\,\beta^{-1/2}$ with their constant $c\ge5.5$ and, in their Remark~2, for $\beta\gtrsim\log N$, the scale of~\eqref{eq:bc}. Here the constant is exact for two labels: $\sqrt{C_c}$ is between $2.8$ and $4.2$ for $n/m$ from $1$ to $64$, and smaller under the mask in the cases computed (\S\ref{sec:all}).
+
+\subsection{Near opposite labels, and all angles}\label{sec:all}
+
+At $\theta=\pi$ the loss of stability is the pitchfork of~\S\ref{sec:pitch}. Let the labels be at $\theta=\pi-\chi$, with $\chi$ small. The tilt of the labels acts on each free cluster as a small constant pull toward the other label, and near $\varphi=0$ the reduced field is
+\[
+f\simeq h\,\chi+\lambda'(\beta-\beta_0)\,\varphi+f_3\varphi^{3},\qquad \beta_0=\bc(\pi),\quad h=\frac{1}{2(r+1)},\quad \lambda'=-\frac{2r+1}{(r+1)^{2}},
+\]
+with $f_3$ the cubic coefficient of~\S\ref{sec:pitch}. A pitchfork with a constant pull added is no longer a pitchfork: the node and the unstable point beside it meet in a saddle-node, which is at
+\begin{equation}\label{eq:twothirds}
+\bc(\pi-\chi)-\bc(\pi)=K\,\chi^{2/3},\qquad K=\frac{(27\,h^{2}f_3/4)^{1/3}}{|\lambda'|} .
+\end{equation}
+For $r=4$ and $15$ the power and the constant are confirmed (Table~\ref{tab:chk-all}, rows 5 and 6; Fig.~\ref{fig:angles}b): $K=0.820$ and $0.943$, and the ratio of the two sides of~\eqref{eq:twothirds} is $1.001$ at $\chi=10^{-4}$ and $1.02$ at $10^{-2}$.
+
+The power $2/3$ has a plain consequence. Opposite labels are the cheapest to hold, and only exactly so: labels $1^\circ$ away from opposite need a $\beta$ larger by $5\%$ ($r=4$) and $4\%$ ($r=15$), and at $10^\circ$ away the threshold is $27\%$ higher ($r=4$; \eqref{eq:twothirds} gives $23\%$ there). The saddle-node and its ghost are therefore the case at every angle except one.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig-all-angles.png}
+\caption{(a) The threshold $\bc$ against the angle $\theta$ between two labels, for $n/m=1,4,15$ (thick), with $C_c/\theta^{2}+C_1$ of~\eqref{eq:small2} (dashed black) and~\eqref{eq:twothirds} (dotted) for $n/m=4$ and $15$; the dots at $\theta=\pi$ are $\tfrac12\ln(1+2n/m)$. Thin blue: the threshold under the causal mask for $n=4$ free tokens and one pinned token per label, when the tokens of one label all come first (dashed) and when the two labels alternate (dash-dotted). (b) The rise of the threshold from its value at opposite labels, against $\pi-\theta$, with the lines $K(\pi-\theta)^{2/3}$. (c) The threshold under the mask divided by the threshold without it, for the two orders of (a), and $\beta_1$ of~\eqref{eq:beta1} for the first free token (dotted); the line at $1$ is the flow without the mask. The curves under the mask are computed, with no rule registered.}\label{fig:angles}
+\end{figure}
+
+\paragraph{The saddle-node is the first mode to go.} The threshold above is that of one mode, the two clusters moving toward each other in the plane of the labels. Near $\theta=\pi$ another mode competes: at $\theta=\pi$ the tilt out of the plane is the same mode, and off it the two separate at the same order. To cubic order the field in the two directions of tilt is $\lambda\boldsymbol\varphi+f_3|\boldsymbol\varphi|^{2}\boldsymbol\varphi$, by the symmetry about the axis, so at the displaced node the rate is $\lambda+3f_3\varphi^{2}$ in the plane and $\lambda+f_3\varphi^{2}$ out of it: the first reaches zero while the second is $-2f_3\varphi^{2}$. With individual tokens in three dimensions, just above $\bc$, every mode is stable and the one nearest to zero is that of the reduced field, at all nine angles tried and for $n=4$ and $15$ (row 7). The runner-up is $2.2$ to $10.5$ times further from zero; it lies in the plane for $\theta\le1$ ($n=15$) or $\theta\le\pi/2$ ($n=4$) and out of it at larger angles.
+
+\paragraph{Unequal counts on the two labels.} So far the two labels hold the same number of tokens, which a real context never does. Does the threshold at an angle hold for unequal counts, and which cluster sets it? Four cases were computed: $(n_1,n_2)=(4,12)$ and $(2,16)$ free tokens on the two labels, at $\theta=\pi/2$ and $2\pi/3$, one pinned token per label. The results show that it holds: in all four the state still ends at a saddle-node, with the same slow passage below it (rows 8 to 10), and the two end laws, tested for $(4,12)$, hold as well (rows 11 to 13). Two things can be read from the results. The larger cluster sets most of the threshold: for $(4,12)$ at $\pi/2$ it is $5.59$, between $4.79$ for two clusters of $4$ and $6.03$ for two of $12$, and in all four cases it is $65\%$ to $74\%$ of the way toward the larger value. And the smaller cluster is the one pulled away: at the saddle-node it has moved $3.0$ to $7.5$ times further from its label. The close-label constant $C_c(r_1,r_2)$, $r_i=n_i/m$, is derived for this case in Appendix~\ref{app:axis} (row 14); the constant $K$ of the rise near opposite labels is not.
+
+\paragraph{Under the causal mask.} A language model has the mask, so this is the case that decides how close two labels can be in one. With the mask a free token is pulled only by the pinned tokens and the free tokens before it; toward the later tokens it acts as a pinned token. The state is therefore built token by token, each one a single particle in the fixed field of those before it, and the Jacobian is triangular. Work by Yi~\cite[\S4]{Yi} has shown this for two tokens with a value map that is not the identity: the first token is an anchor, the second moves in its field, and its resting point off the axis is lost at a saddle-node. Here the value map is the identity and the anchors are the pinned labels. The first free token is pulled by the two pinned tokens alone. The midpoint between the labels is then always a resting point, stable below
+\begin{equation}\label{eq:beta1}
+\beta_1=\frac{\cos(\theta/2)}{\sin^{2}(\theta/2)} ,
+\end{equation}
+and above $\beta_1$ the token rests on the side of its label and reaches the midpoint continuously as $\beta$ falls to $\beta_1$: for this token there is no jump and no ghost. A later token, with weight $1$ on its own label and $\rho_{\rm m}>1$ on the other, loses its resting point at a saddle-node, at $C_{\rm m}(\rho_{\rm m})/\theta^{2}$ for close labels, with $C_{\rm m}$ from $4$ at $\rho_{\rm m}=1$ to $12.4$ at $\rho_{\rm m}=16$ (Appendix~\ref{app:axis}). Each step was tested (rows 15 to 19). The threshold of the whole state is that of the token that fails first as $\beta$ is lowered, and below it that token leaves with the same slow passage as without the mask. Three things can be read from the results (Fig.~\ref{fig:angles}a,~c). The mask lowers the threshold: at $\theta=\pi/2$ with $n=4$ free tokens per label it is $3.19$ when the tokens of the two labels alternate and $4.17$ when those of one label all come first, against $4.79$ without the mask. The order of the tokens matters. And the token that fails is the last one in the alternating order, and the first token of the second label in the other. The reason is that a token does not respond to those after it, so the pull that makes two clusters fall toward each other acts one way only.
+
+Figure~\ref{fig:angles}a gives $\bc(\theta)$ at all angles for $n/m=1$, $4$ and $15$, computed from the reduced field, with the two thresholds under the mask for $n=4$; panel (c) gives those two as a fraction of the threshold without the mask. It falls monotonically from $C_c/\theta^{2}$ to the pitchfork value, and the two laws meet it from the two ends. No closed form is known to us between them.
+
+\paragraph{A slowly moving pinned token lets go at this threshold.} For the pinned token of~\S\ref{sec:thr} that moves at a rate $\varepsilon$, what happens after the state leaves was followed for $(n,m)=(4,1)$ at $\beta=2\,\bc$, pinned tokens and their clusters started $0.01$~rad off opposite. Written before the run: the pinned tokens drift together slowly and carry their clusters; the angle between the labels falls from $\pi$; and the free clusters let go when that angle reaches the $\theta^{*}$ at which $\bc(\theta^{*})=\beta$, the saddle-node of this section, here $\theta^{*}=2.392$. They let go, counted from the moment a free cluster is $0.3$~rad from its pinned token, at $2.386$, $2.364$ and $2.275$ for $\varepsilon=10^{-4}$, $10^{-3}$ and $10^{-2}$, and the time to the merge times $\varepsilon$ is $24.3$, $24.5$ and $26.2$ (rows 20 and 21; the third value of $\varepsilon$ had no rule). So a slow pinned token gives a lifetime proportional to $1/\varepsilon$: a rate. The label is lost while the pinned tokens are still $137^\circ$ apart, at the angle where the present $\beta$ no longer holds it.
+
+\section{Above the threshold: the basin}\label{sec:above}
+
+The threshold is the condition for the label-keeping state to be held, not for the flow to reach it: above $\bc$ the captured state is stable too. Without pinned tokens, Altafini~\cite{AltD} reports from simulation that stable two-cluster states have very small basins, and Gao, Yang and Chen~\cite{GYC1} report that a random start collapses to near consensus below a finite sharpness and keeps separate clusters above it, in the limit where the dimension grows with the number of tokens. Which of the two a start reaches is decided by the pull at the start: a token far from its label overlaps it little, so it feels its label weakly and the other free tokens strongly. It is measured here in two ways, by pushing the tokens off their labels and by starting them at random. There is no theory for it here.
+
+\subsection{Kicks: a token returns to its label}\label{sec:kicks}
+Does a token pushed off its label come back? $n=4$ free tokens and one pinned token per label; every free token is displaced by a random tangent vector of size $\Delta$, and the state counts as kept if after $t=3000$ each label holds its own four tokens. The largest $\Delta$ of $0.02,\dots,1.2$~rad with five of five seeds kept is, for opposite labels, $0.5$, $0.8$, $1.2$, $1.2$, $1.2$~rad at $\beta/\bc=1.05$, $1.2$, $1.5$, $2$, $3$, and for labels at $2\pi/3$ it is $0.8$~rad at all five. The only rule registered was that this does not fall with $\beta$ (Table~\ref{tab:chk-basin}, row 1); it is a weak rule.
+
+Two cautions. A random kick is not the worst one: at $1.05\,\bc$ the edge in the critical mode, where all tokens of a cluster tilt together, is $0.22$~rad for these counts, and the tokens return from random kicks of $0.5$~rad because these are mostly not in that mode. And the limit of $0.8$~rad at $2\pi/3$ does not move with $\beta$; it belongs to three dimensions. In dimensions $8$, $32$ and $64$ the largest kick from which the tokens return is nowhere smaller than in three dimensions (row 2): for opposite labels the five values are the same in every dimension, and at $2\pi/3$ the tokens return from the largest kick tried, $1.2$~rad, at all five values of $\beta/\bc$. So in these runs, with four free tokens per label, a token that starts on its label returns to it as well in a high dimension as in a low one. With more free tokens, $(n,m)=(8,1)$, $(16,1)$ and $(8,2)$ in three dimensions, the largest kick is the same from $1.5\,\bc$ up; nearer the threshold it is one step of the list smaller in some cases with five seeds, and a finer run with twenty seeds does not show that drop (Table~\ref{tab:chk-basin2}, row 31).
+
+\subsection{Random starts, and the dimension}\label{sec:basin}
+Where does a start that knows nothing of the labels end? $24$ free tokens were started uniformly on the sphere, with one pinned token at each of two opposite points, so that $\bc=\tfrac12\ln25=1.61$, and twenty starts were run at each sharpness. A run ends in one of two ways: with both labels holding tokens, or with every token on one label. Table~\ref{tab:dim} gives the number that end the first way, and Fig.~\ref{fig:basin}b shows them for three of the four dimensions.
+
+Three things can be read from it. Below the threshold no run keeps both labels (Table~\ref{tab:chk-basin}, row 3). Above it the number rises with the sharpness until all twenty do: in three dimensions $4$, $14$, $18$ and $20$ at $1.2$, $2$, $3$ and $5$ times $\bc$. So just above the threshold the state exists and is rarely reached. The same is found with twice as many free tokens and with two pinned tokens per label (Table~\ref{tab:chk-basin}, row 5). And it is harder in a higher dimension: at every sharpness the number of kept runs falls, or stays, as the dimension rises (Table~\ref{tab:chk-basin}, row 7), and half the runs are kept at $\beta=2.7$, $4.8$, $7.7$ and $10.7$ for $d=3$, $8$, $32$ and $64$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{cccccc}\toprule
+$d$ & $1.2\,\bc$ & $2\,\bc$ & $3\,\bc$ & $5\,\bc$ & $8\,\bc$\\\midrule
+$3$ & $4$ & $14$ & $18$ & $20$ & ---\\
+$8$ & $0$ & $3$ & $10$ & $20$ & ---\\
+$32$ & $0$ & $0$ & $1$ & $11$ & $17$\\
+$64$ & $0$ & $0$ & $0$ & $4$ & $15$\\\midrule
+$3$, mask & $20$ & $20$ & $20$ & $20$ & ---\\
+$8$, mask & $12$ & $20$ & $20$ & $20$ & ---\\
+$32$, mask & $6$ & $13$ & $18$ & $19$ & $19$\\\bottomrule
+\end{tabular}
+\caption{Runs of twenty from random starts that end with both labels holding tokens; $24$ free tokens, one pinned token at each of two opposite points, $\bc=\tfrac12\ln25$. Upper rows without the causal mask, lower rows with it; every other run ends with all tokens on one label (two runs at $d=64$, $5\,\bc$ had not settled).}\label{tab:dim}
+\end{table}
+
+That growth with the dimension is slower than expected. A random token has an inner product of order $1/\sqrt d$ with a pinned token, so it should tell the two labels apart only when $\beta/\sqrt d$ is of order one, and the sharpness at which half the runs are kept should grow like $\sqrt d$, to about $10$ and $14$ for $d=32$ and $64$. That was not met (Table~\ref{tab:chk-basin}, row 9): the values are a quarter lower. The sharpness that lets a random start find its labels in a high dimension also makes the flow slow: at $8\,\bc$ the runs settle after a median of $2\times10^{4}$ and $6\times10^{4}$ time units for $d=32$ and $64$. And there a kept state is often barely kept: at $d=64$ and $8\,\bc$, eight of the fifteen kept runs have only one or two tokens on one label.
+
+\paragraph{What a random start does first.} Why is a random start captured? In dimension $64$ at $3\,\bc$, where all twenty runs are captured, the free tokens were followed in time. In all twenty they form one clump before any token is near a pinned position (Table~\ref{tab:chk-basin}, row 10): the clump has formed by $t\approx8$ ($6.5$ to $9.3$), at $61^\circ$ to $90^\circ$ from the nearer pinned position (median $84^\circ$), and the first token reaches a pinned position only at $t$ between $118$ and $1304$. So capture from a random start is not decided token by token. The free tokens first gather where their own average points, a pull in which the two pinned groups cancel, and the clump is then taken by one label. The early growth rate of the average is $(N/Z_0)(1-1/d)$ with $Z_0=e^{\beta}+N-1+2m$ and $N$ the number of free tokens on all labels together, found to $2\%$ at $\beta=3$ (Table~\ref{tab:chk-basin}, row 11); the companion rate at which a token separates toward the label on its own side, first written as $2m\beta/Z_0$, was off by $19\%$ and so not met (Table~\ref{tab:chk-basin}, row 12); with the term it lacked it is $(2m\beta-1)/Z_d$, $Z_d=e^{\beta}+(N-1)e^{\beta^{2}/2d}+2m$, found to $4\%$ and $12\%$ on two other configurations, the second outside its band of $10\%$ (Table~\ref{tab:chk-basin}, row 13).
+
+\subsection{The sharpness needed: two estimates and a fitted law}\label{sec:power}
+How much sharpness does a random start need? Call $\beta^{*}$ the sharpness at which ten of the twenty runs keep both labels, the \emph{half-point}; it is read by a straight line between the two neighbouring values of $\beta$ that were run. The half-points follow a power law. A fit to the first nine, in the dimension $d$, the number $N$ of free tokens on all labels together and the number $m$ of pinned tokens per label,
+\begin{equation}\label{eq:power}
+\beta^{*}\simeq1.26\;d^{\,0.40}\,N^{\,0.14}\,m^{-0.71},
+\end{equation}
+was registered before the last two were read, to predict them within $15\%$. Met (Table~\ref{tab:chk-basin}, row 16): $6.8$ against $6.4$ at $(d,N,m)=(64,24,2)$ and $9.0$ against $9.5$ at $(64,12,1)$ (Fig.~\ref{fig:basin}a). A refit after two input values were corrected differs from~\eqref{eq:power} by at most $2\%$ and changes no verdict (row 16). It is a fit, with no derivation. Term by term: the sharpness needed grows with the dimension, more slowly than the $\sqrt d$ that the overlap of a random token with a label suggests; it falls steeply with the number of pinned tokens on a label; and it hardly depends on the number of free tokens.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\textwidth]{fig-basin-power-law.png}
+\caption{(a) The sharpness $\beta^{*}$ at which half of twenty random starts keep their labels, against the fitted law~\eqref{eq:power}; the law is a fit and is not derived. Circles: the nine two-label configurations it was fitted to, with the two corrected values of row 16. Stars: the two predicted before they were read. Triangles: three labels, at least two kept. Squares: three labels, all three kept, from random starts. Bars: the spread from twenty starts (row 30); an arrow marks a bar that is open on that side. The band is $\pm15\%$ and the dotted line is $1.4$ times the law. (b) The number of runs of twenty from random starts that end with both labels holding tokens, against $\beta/\bc$, in dimensions $3$, $8$ and $32$: without the mask (filled, solid) and with it (open, dashed); the counts of Table~\ref{tab:dim}.}\label{fig:basin}
+\end{figure}
+
+Simpler forms do not fit. Every quantity in~\eqref{eq:power} is a pure number, so there is no dimensional argument for the exponents. On the nine half-points: with the exponent of $d$ fixed at $1/2$ the fit misses by up to $20\%$; with $N$ and $m$ entering only through $N/m$, by up to $30\%$; with $N$ left out, $\beta^{*}\simeq2.0\,d^{\,0.39}m^{-0.70}$, by up to $13\%$. Each half-point comes from twenty runs at each of four to six values of $\beta$. Its error bar in Fig.~\ref{fig:basin}a is the spread from the twenty starts alone, found by redrawing the stored counts (Table~\ref{tab:chk-basin2}, row 30): $3$ to $15\%$ of the half-point, with a median of $7\%$, comparable to the $\pm15\%$ band. For four of the $21$ half-points the runs stop, or in one case start, at a sharpness where about half the starts keep their labels, and the bar is open on that side.
+
+There is no theory for it here. Two estimates built on the picture of the clump were tried, and both failed. The first let a token choose, once the clump has formed, between the clump and the label on its own side by the attention it gives each, which makes $\beta^{*}$ proportional to $\sqrt d\,\ln(N/m)$. It is right at one new point, $6.0$ against $6.1$ at $(16,24,1)$, and wrong by almost a factor of two at the other, where the half-point, measured in the run of the second estimate, is $3.8$ against $6.9$ at $(64,24,4)$ (row 14): it has the wrong dependence on the number of pinned tokens. The second treated the start as a race between the gathering of the tokens and their separation toward the labels (the two rates are in row 15). All four of its predictions are too low, by $21$ to $31\%$ of the measured value (row 15). Both estimates treat the attention weights as nearly uniform at the start. Where half the runs keep both labels, $\beta$ times the overlap of a random token with a label, $\beta/\sqrt d$, is of order one, so that step is not allowed there.
+
+\subsection{Three labels, and the causal mask}\label{sec:basin3}
+\paragraph{Three labels.} Is the state harder to reach when there are more labels? Random starts were run in the same way with three pinned tokens at $120^\circ$ on a great circle, one per label, and $24$ free tokens, in dimensions $8$, $16$ and $32$. Holding two of the three labels follows the law fitted for two labels, a little below it: half the runs end with at least two labels held at $\beta=4.3$, $5.4$ and $7.2$, against $4.5$, $6.0$ and $7.9$ from~\eqref{eq:power} (Table~\ref{tab:chk-basin2}, row 17). At $\beta=4$ some of these runs, four in dimension $8$ and five in dimension $16$, end with two labels held and the smaller cluster resting a little off its label: the displaced resting point of~\S\ref{sec:ghost}. Keeping all three labels needs more: half the runs do at $\beta=6.4$, $7.5$ and $12.0$. Two simple rules were tried for the sharpness that keeps all three, and neither holds. A single exponent in the dimension, $d^{\,0.40\pm0.15}$, was expected and not met (row 18): the exponent is $0.22$ from dimension $8$ to $16$ and $0.68$ from $16$ to $32$. A single factor, $1.40$ times~\eqref{eq:power}, was then tested on five configurations, four of them new, and not met either (row 19): the measured factor runs from $1.10$ to $1.51$ (squares in Fig.~\ref{fig:basin}a).
+
+What decides the third label is the division at the start. In a further set of runs the free tokens start uniform on the sphere with a set number of them pointing most toward each label, $8$-$8$-$8$, $4$-$10$-$10$ or $2$-$11$-$11$. The smaller the smallest share, the more sharpness is needed to keep all three labels (rows 20 to 22): half the runs keep all three at $\beta=5.8$, $6.8$ and above $12$ in dimension $8$, and at $7.0$, $9.5$ and $12.0$ in dimension $16$. Of the $160$ runs from unequal divisions that end with two labels at $\beta\ge7$, $158$ have lost the label with the small share. So the third label is lost where its share of the tokens at the start is small: a token there has two larger groups pulling against its own. In dimension $16$ the division does not account for every loss (row 21).
+
+\paragraph{Under the causal mask.} Is the state reached under the mask, the case of a language model? The runs of Table~\ref{tab:dim} were repeated with it, at the same values of $\beta$, in dimensions $3$, $8$ and $32$. The labels are reached far more often (Fig.~\ref{fig:basin}b; last rows of Table~\ref{tab:dim}; rows 23 to 26): in dimension $32$ at $3\,\bc$, $18$ of $20$ runs keep both labels, against $1$ without the mask. The reason is in the order. Without the mask all the tokens gather into one clump, which is then captured. Under the mask an early token is pulled by few others, so the early tokens go to their own labels, and each later token is drawn to the nearer of two groups that are already there. The runs show this: in $86\%$ of the runs that keep both labels the first six tokens already hold both, and every captured run follows its first token.
+
+\subsection{The staircase stops at the labels}\label{sec:stair}
+Without pins the flow passes from saddle to saddle and the cluster count falls in steps \cite{GKPR}, \cite[\S5.2]{Rig}, \cite[Fig.~2b]{P1}. With three pinned tokens at $120^\circ$ and $24$ free tokens on $S^{2}$, five seeds, to $t=10^{4}$ (rows 27 to 29): at $\beta=6$ every free token ends within $0.002$ of a pinned position --- near it, not on it, the displaced node above --- with three clusters in three seeds and two in two; at $\beta=1.5$ all $24$ are on one pinned position by $t=10$--$22$; with no pins at $\beta=6$ the count falls to $2$ by $t=10^{3}$ in all five seeds and to $1$ by $t=10^{4}$ in two (Fig.~\ref{fig:stair}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig-staircase-pins.png}
+\caption{Number of clusters of the $24$ free tokens against depth, five seeds. Left: no pinned tokens, $\beta=6$. Middle: three pinned tokens at $120^\circ$, $\beta=6$. Right: the same pinned tokens, $\beta=1.5$.}\label{fig:stair}
+\end{figure}
+
+\paragraph{What the basin says about the threshold.} The threshold is where the label-keeping state begins to exist, not where it begins to be reached. Without the mask, just above $\bc$ most random starts are captured, by the route described above. In three dimensions the label-keeping state is reached from most starts at two to three times $\bc$; the factor grows with the dimension and is between five and eight at $d=64$ with one pinned token per label, and it is smaller with four, about four (\eqref{eq:power}). Under the mask it is reached from most starts already at $1.2$ to $2$ times the $\bc$ of the unmasked flow, in the three dimensions run (Fig.~\ref{fig:basin}b).
+
+\section{Off the axis, without pins}\label{sec:off}
+
+The sections above ask what a pinned token changes. This one gives the other side: what a clustered state does with no pinned token. It is never held. It has a lifetime, and the two results here give it. For two clusters at an angle the lifetime is exact (\S\ref{sec:drift}); it is the rate against which the threshold is read: without a pinned token sharper attention lengthens a life, and with one the state is kept. For $k$ clusters as far apart as they can be, the regular simplex, every direction is unstable and the whole spectrum is known (\S\ref{sec:simplex}); three labels at $120^\circ$ (\S\ref{sec:thr}) are this state with pinned tokens added. Both lie off the axis, where~\eqref{eq:axis} no longer holds as it stands: in the first the clusters move, and in the second the attention weights change at first order.
+
+\subsection{Two clusters at an angle: a drift, and a lifetime}\label{sec:drift}
+Two clusters at an angle $\Theta<\pi$ are not at rest; here there are no labels, and $\Theta$ is the angle between the two clusters, which moves. With sizes $n_1$, $n_2$ and $V=I$ the reduced flow is one equation,
+\begin{equation}\label{eq:drift}
+\dot\Theta=-g\sin\Theta\Bigl[\frac{n_2\kappa}{n_1+n_2\kappa}+\frac{n_1\kappa}{n_2+n_1\kappa}\Bigr],\qquad\kappa=e^{-\beta(1-\cos\Theta)},
+\end{equation}
+and the lifetime of the pair is the integral of $1/\dot\Theta$ from the starting angle down to the angle at which the two are counted as one cluster (chord $0.05$ throughout, as in~\cite{P1}; the integral to $\Theta=0$ diverges logarithmically). For equal sizes \eqref{eq:drift} is $\dot\Theta=-2g\,\sigma(-\beta(1-\cos\Theta))\sin\Theta$, the reduction of~\cite[Appendix~A]{P1}; it has the form of the equiangular equation of~\cite[Theorem~6.8, eq.~(6.9)]{GLPR} (arXiv v5) for two tokens, proved there from orthogonal initial tokens. Its exponent $\beta(1-\alpha)$, $\alpha=\cos\Theta$, is that of the lower bound of~\cite[Theorem~1.2]{GKPR} on their time, which grows as $e^{(1-\alpha)\beta}$; \eqref{eq:drift} has the same exponent, while their time, their $\alpha$ and their hypotheses are those of tokens confined to caps, a different object. For large $\beta$, lifetime $\approx e^{\beta(1-\alpha)}/[g\beta(1-\alpha^{2})(n_1/n_2+n_2/n_1)]$ --- a leading-order form; the exact statement is the integral. Against the integral to chord $0.05$, for equal sizes and $\beta=4,6,8,10$, it is off by $36\%$, $14\%$, $5\%$ and $3\%$ at $\alpha=0$ and by $10$--$13\%$ at $\alpha=-0.5$; the figures depend on the end point.
+
+\paragraph{Unequal clusters close faster.} Write $\rho=n_2/n_1$ and $B$ for the bracket of~\eqref{eq:drift}. Then $\partial_\rho B=\kappa/(1+\rho\kappa)^{2}-\kappa/(\rho+\kappa)^{2}$, which for $\kappa<1$ is negative for $\rho<1$ and positive for $\rho>1$. So at a given angle and $\beta>0$ two equal clusters close slowest, and any inequality of sizes shortens the lifetime. At $\Theta=\pi$ the rate is $g\,B\simeq g\,e^{-2\beta}(n_1/n_2+n_2/n_1)$ for large $\beta$, and the saddle rate of~\cite[eq.~(6)]{P1} is its smallest value. The two-cluster plateaus of~\cite{P1}, which sit short of $180^\circ$ with unequal sizes, escape $1.4$ to $29$ times faster than its eq.~(6), as reported there.
+
+\paragraph{The fastest pair sets the lifetime of a random state.} For $120$ random states of $3$--$5$ clusters on $S^{2}$ (sizes $1$--$8$, $\beta=6$ and $9$) the simulated time to the first merge was compared with the smallest pair-alone time from~\eqref{eq:drift} (Table~\ref{tab:chk-off}, row 1): median ratio $1.006$ ($\beta=9$) and $1.019$ ($\beta=6$), range $0.98$--$1.92$; the pair that merges is the predicted one in $100\%$ and $95\%$ of states. The other clusters almost never speed a merge and slow it by at most a factor $1.9$.
+
+\paragraph{The plateaus of~\cite{P1} are drifts.} The companion paper~\cite[\S4.2]{P1} reports long plateaus of several clusters in the full flow and states that their length is a drift time. The check behind that statement is given here. There are two ways to read a plateau, and which of them gives its length was written down before these runs, after the drift reading had passed on other runs of the same kind (row 3). In the first, the reading of~\cite{P1}, a plateau is a pair of clusters drifting together, and its length is the smallest pair-alone time of~\eqref{eq:drift}. In the second a plateau is a state at rest from which a tilt grows, and its length follows from the largest eigenvalue of the Jacobian there, which~\cite{P1} also computed for each plateau. The first was expected to give the lengths and the second not: an eigenvalue gives a time only for a state at rest that is left through a small tilt, and a plateau is neither. The $30$ plateaus of~\cite[Table~B4]{P1} ($32$ tokens, $d=3$, $\beta=6$ and $9$) were recomputed from its code with the token states kept (all thirty are reproduced, seven of their largest eigenvalues not to the registered $10^{-6}$; row 2); $18$ of them end within the run. The drift time gives the length of all eighteen within a factor $1.03$ to $1.76$, median $1.10$, and names the pair that merges in every case (Table~\ref{tab:chk-off}, row 3). The eigenvalue reading does not give the lengths, as expected: its test fails for $17$ of the $18$ (row 4). The pairs that merge are at $55^\circ$ to $107^\circ$, far from opposite: a plateau is not a state at rest, it is a pair drifting together. The products of eigenvalue and duration reported in~\cite{P1}, of a few units, are reproduced; they describe a plateau after it has ended and do not give its length beforehand.
+
+\subsection{The regular simplex: the weights move}\label{sec:simplex}
+$k$ equal clusters as far from each other as they can be sit at the corners of a regular simplex: two opposite points, a triangle at $120^\circ$, a tetrahedron. The simplex spans $k-1$ dimensions, so it is the arrangement that one dimension fewer cannot hold, and dimension $d$ holds at most $d+1$ such clusters. If any state of several clusters were held without a pinned token it would be this one, the most separated and the most balanced. At $k$ equal clusters on a regular simplex ($c_i\cdot c_j=-1/(k-1)$) the state is at rest and the weights change at first order, which adds a $\beta$ term. With $w=1/(e^{\beta k/(k-1)}+k-1)$ the cross weight and $V=I$, for $k\ge3$:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Mode & Eigenvalue & Multiplicity\\\midrule
+all clusters lean out of their span & $g\,k\,w$ & $d-k+1$\\
+in the span, first family & $g\,k\,w\bigl[\tfrac{k-2}{k-1}+\tfrac{\beta k}{(k-1)^{2}}\bigr]$ & $k-1$\\
+in the span, second family ($k\ge4$) & $2g\beta k\,w/(k-1)$ & $k(k-3)/2$\\
+rotations & $0$ & the rest\\\bottomrule
+\end{tabular}
+\end{center}
+All are positive: the simplex is unstable in every cluster direction, at rates of order $e^{-\beta k/(k-1)}$ for large $\beta$. The exponent is $\beta(1-c_i\cdot c_j)$: it falls from $2\beta$ for two clusters toward $\beta$ for many, because more clusters sit closer together, $120^\circ$ apart for three and tending to $90^\circ$, and attend to each other more. At the same sharpness, more clusters live a shorter time: at $\beta=6$ the rate of the first line is $1.2\times10^{-5}$ for two clusters and $3.7\times10^{-4}$ for three. For $k=2$ the first line is $2g\,\sigma(-2\beta)$. The proof is in Appendix~\ref{app:simplex}: relabelling the clusters commutes with the Jacobian; under relabelling the in-span tilts split into three different irreducible pieces, each once; so the Jacobian is a number on each; one is the rotations, one follows from a test vector and the last from the trace. The out-of-span line also follows from~\cite[eq.~(6.9)]{GLPR} continued to $\gamma=-1/(k-1)$. Checked against a finite-difference Jacobian at $V=I$ for $k=3$ to $8$, $\beta=0.7$ and $2.5$: largest difference $7\times10^{-11}$ (row 5). Work by Gao, Yang and Chen~\cite[App.~H]{GYC2} has shown the same three sectors, with the same multiplicities, for the regular simplex of the repulsive discrete map ($V=-I$, one token per corner, no self-attention), and gives the multiplier of each. In the limit the two share --- a small step, one token per corner, no self-attention, so that $w=1/(k-1)$ --- their multipliers reduce to minus the rates of the table, to the order of the step (checked for $k=4$ to $8$). The table is for the attractive flow and for clusters with their own weight.
+
+The rates for a symmetric value map that is not the identity are in Appendix~\ref{app:simplex}.
+
+\section{What was predicted and what was found}\label{sec:pred}
+
+Table~\ref{tab:main} gathers what was predicted before the runs and what was found. The predictions that were not met are of three kinds: an expectation of which mode goes first or how a quantity scales, where the run showed another; an estimate tried where we have no theory; a band or a tolerance that was missed; and one reading, of the plateaus of~\S\ref{sec:off}, that was expected to fail and did. Where a failed expectation suggested a corrected statement, that statement was written down and tested on cases not yet run. A missed band was not run again; it stands as not met. Table~\ref{tab:main} has those that bear on a claim; the others are in Appendix~\ref{app:checks} only.
+
+{\footnotesize
+\begin{longtable}{p{0.50\textwidth}p{0.26\textwidth}p{0.11\textwidth}}
+\caption{The predictions that bear on a claim, with their outcome. Each was written before its run, with a pass condition except where Appendix~\ref{app:checks} marks it as an expectation; the rules, the bands and the numbers found are in the tables of Appendix~\ref{app:checks}, at the rows given. Smaller checks, some of them not met, are in the appendix only.}\label{tab:main}\\
+\toprule
+Predicted before the run & Outcome & Table: rows\\
+\endfirsthead
+\toprule
+Predicted before the run & Outcome & Table: rows\\
+\endhead
+\midrule[0.2pt]
+\multicolumn{3}{l}{\emph{The threshold (\S\ref{sec:thr})}}\\[1pt]
+three labels at $120^\circ$ are stable above the root of~\eqref{eq:three}, for $m=1$, $2$ and $3$ & met & \ref{tab:chk-thr}: 11\\[0.6pt]
+labels off the directions of $V$: the clusters turn by~\eqref{eq:turnlin}, the loss of stability stays a pitchfork, and the label is lost to $V$ at a saddle-node with power $2/3$ & met & \ref{tab:chk-thr}: 1--8\\[0.6pt]
+at that saddle-node the mode nearest to zero is the common turn of the two clusters & not met: they turn against each other & \ref{tab:chk-thr}: 9, 10\\[0.6pt]
+a pinned token moving at a rate $\varepsilon$ makes the state unstable at a rate $\propto\varepsilon$ & met, for $\varepsilon\ll|\lambda|$ & \ref{tab:chk-thr}: 12\\[0.6pt]
+in steps: the same threshold, and a bound on the step & met & \ref{tab:chk-thr}: 14, 15\\[0.6pt]
+under the mask the threshold on the axis is~\eqref{eq:maskaxis} in the worst order & met & \ref{tab:chk-thr}: 16\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{3}{l}{\emph{Below the threshold (\S\ref{sec:below})}}\\[1pt]
+opposite labels: escape in a time $\propto(\bc-\beta)^{-1}$, then capture by one label & met & \ref{tab:chk-below}: 1, 2\\[0.6pt]
+labels at an angle: a saddle-node, and a passage time~\eqref{eq:ghostT} & met & \ref{tab:chk-below}: 3--6\\[0.6pt]
+three labels in general position: the same, and the closest pair sets the threshold & met & \ref{tab:chk-below}: 7--10\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{3}{l}{\emph{Every angle (\S\ref{sec:angles})}}\\[1pt]
+close labels: $\bc=C_c/\theta^{2}+C_1$ & met & \ref{tab:chk-all}: 1--4\\[0.6pt]
+near opposite labels: $\bc$ rises as $K\chi^{2/3}$ & met & \ref{tab:chk-all}: 5, 6\\[0.6pt]
+the mode of the reduced field is the first to go at every angle & met & \ref{tab:chk-all}: 7\\[0.6pt]
+unequal counts: still a saddle-node; both end laws for one pair of counts & met & \ref{tab:chk-all}: 8--14\\[0.6pt]
+under the mask the state is built token by token and fails at one token & met & \ref{tab:chk-all}: 15--19\\[0.6pt]
+a slowly moving pinned token lets go at the angle where $\bc(\theta)=\beta$ & met & \ref{tab:chk-all}: 20, 21\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{3}{l}{\emph{The basin (\S\ref{sec:above})}}\\[1pt]
+the largest kick from which the tokens return does not fall with $\beta$, nor with the dimension & met & \ref{tab:chk-basin}: 1, 2\\[0.6pt]
+from a random start: no run keeps its labels at $0.8\,\bc$; the kept runs do not rise with the dimension & met & \ref{tab:chk-basin}: 3, 5, 7\\[0.6pt]
+the sharpness needed from a random start grows like $\sqrt d$ & not met: it grows more slowly & \ref{tab:chk-basin}: 9\\[0.6pt]
+the free tokens gather into one clump before any reaches a label & met & \ref{tab:chk-basin}: 10\\[0.6pt]
+two estimates of the sharpness needed & not met, both & \ref{tab:chk-basin}: 14, 15\\[0.6pt]
+the power law~\eqref{eq:power} predicts two half-points not yet read & met & \ref{tab:chk-basin}: 16\\[0.6pt]
+three labels: the first split follows~\eqref{eq:power} & met & \ref{tab:chk-basin2}: 17\\[0.6pt]
+three labels: the third label follows it with one exponent, or one factor & not met, both & \ref{tab:chk-basin2}: 18, 19\\[0.6pt]
+three labels: the smaller the smallest share at the start, the more sharpness is needed & met & \ref{tab:chk-basin2}: 20, 22\\[0.6pt]
+under the mask the labels are reached from more starts, and the first tokens decide & met & \ref{tab:chk-basin2}: 23--26\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{3}{l}{\emph{Without pinned tokens (\S\ref{sec:off})}}\\[1pt]
+the fastest pair sets the time to the first merge of a random state & met & \ref{tab:chk-off}: 1\\[0.6pt]
+the plateaus of~\cite{P1}: their length is the drift time of~\eqref{eq:drift} & met & \ref{tab:chk-off}: 3\\[0.6pt]
+the same plateaus: their length follows from the largest eigenvalue (expected to fail) & not met, as expected & \ref{tab:chk-off}: 4\\[0.6pt]
+the spectrum of the regular simplex & met & \ref{tab:chk-off}: 5\\[0.6pt]
+\bottomrule
+\end{longtable}
+}
+
+\section{Discussion}\label{sec:disc}
+
+\paragraph{What a pinned token is, and is not.} In the toy it is a cluster with its equation removed. Read as a model, it is an entry that the layers read and do not write --- cross-attention to a fixed encoder output, as~\cite{KPR} note, or a stored value. This paper does not address how such an entry is written or chosen; that is the subject of~\cite{P2}. The overview~\cite[\S5]{LA} asks how a real transformer avoids consensus and lists residual scaling, the spectra of the value and attention matrices, and masking with normalisation; a token that is read and not written is a further answer, exact in this toy. Work by Alcalde et al.~\cite[Theorem~1.1]{AFZ} has shown that with hard attention some tokens, the leaders, stop after finitely many layers and the other tokens converge to points set by them. A pinned token is such a token put in by hand, at finite sharpness. Nothing in the results uses the reading of the particles as tokens: they hold for any system of this form, in which some members are attended to and do not move.
+
+\paragraph{What the mask does.} Most of what is known about clustering in this model is for the flow without the mask. Here the mask helps on each question where it was computed: the threshold is lower at every angle computed, for four free tokens per label in two orders; the first free token leaves its label continuously, with no jump; and a random start reaches the labels far more often. The reason is one. Under the mask an earlier token is, for every later one, a token that pulls and is not pulled, so the causal order supplies part of what a pinned token supplies. It does not supply all of it: with the mask and no pinned token, all tokens converge to the first one~\cite[Theorem~4.1]{KPR}.
+
+\paragraph{Rate and class.} With $m=0$, sharper attention changes a lifetime; the gain $g$ multiplies~\eqref{eq:rate} and changes nothing. With $m>0$ and $\beta>\bc$ the state is locally stable. The class changed, and at $V=I$ it took a structure to change it. This is the statement of~\cite{P1} in closed form on its own toy.
+
+\paragraph{A related model of errors.} Raju and Netrapalli~\cite{RN} model the errors of large language models on long repetitive tasks by assuming an attention error that grows with the number of context tokens and a wrong token when it crosses a threshold; the resulting law is fitted to three models. The toy has its own versions of both, derived: the pull of the leaning tokens is $n/(n+m)$, and the label is lost where it crosses $\tanh\beta$. The toy's pull depends on the count as $n/(n+m)$ because the free tokens sit at one point. The differences matter more than the likeness: their threshold is on an error, and crossing it is a mistake; ours is on the dynamics, and above it the label-keeping state is stable within its basin. Their model has no state that sharpness makes stable; \cite{P1} notes that it makes no class claim on their exponent. This is an analogy between a fitted model and an exact toy, and it is evidence for neither.
+
+\paragraph{Limits, assessed.} Each limit is given with what we can say about its weight.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \emph{Local, not global.} Above $\bc$ the label-keeping state has a finite basin, and the captured state is stable too. There is no theory of the basin. How often a random start reaches the labels is known only from the runs of~\S\ref{sec:above}: two opposite labels and one arrangement of three, the fitted law~\eqref{eq:power}, and two estimates that failed their tests. Without the mask it falls with the dimension, and at $d=64$ it needs five to eight times $\bc$ and a time of order $10^{5}$ (Table~\ref{tab:dim}). A random start is the hardest case, since nothing places a token near its label to begin with; tokens kicked off their labels return as well in a high dimension as in a low one, in runs with four free tokens per label (\S\ref{sec:kicks}). In steps the basin is known from one case (\S\ref{sec:entry}).
+\item \emph{The value map.} The claim is for $V=I$. A weaker value direction along the labels raises the threshold and can remove it, by~\eqref{eq:v}. Labels at an angle to its directions are treated for small angles and a general symmetric $V$, and for any angle in one plane with two strengths (\S\ref{sec:thr}).
+\item \emph{Below the threshold.} The passage time is shown for two labels at two angles and two sizes and for one case of three labels in general position, with one pinned token per label. Between its two end laws (\S\ref{sec:small}, \S\ref{sec:all}) the threshold is numerical. For three labels in general position the closest pair sets it in the eleven arrangements run, and not where the two smallest gaps are equal. For unequal counts the saddle-node, its exponent and the close-label law are checked in two pairs of counts and the $2/3$ law in one; $C_c$ is derived and $K$ is not.
+\item \emph{The causal mask.} Under the mask the threshold is given on the axis (\S\ref{sec:thr}) and, for labels at an angle, token by token and for two orders of the tokens (\S\ref{sec:all}). Under the mask the basin is known from one set of runs (\S\ref{sec:basin3}).
+\item \emph{One head, no feed-forward block, weights constant in depth, $V$ symmetric.} These define the model of~\cite{GLPR} used here; each is outside the scope of this paper.
+\item \emph{Counts.} $n$ is the number of free tokens that sit on a label. In a trained model which tokens lean on which entry is the question, not a given.
+\item \emph{Nothing here is measured on a trained model.} Outside~\S\ref{sec:above} the numerics compare a simulation with a formula of the same equation, and verify the mathematics. The counts of that section are measurements on the toy itself.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:concl}
+
+A token that is read and not written makes a clustered state of the attention flow stable when $\tanh\beta>n/(n+m)$. Below that sharpness the state is lost through one of two bifurcations, slowly near the threshold, with a time law given here. The threshold depends on the angle between the labels: opposite labels are the cheapest to hold, and two close labels are both held only if the angle between them exceeds $\sqrt{C_c/\beta}$, so that sharpness acts as a resolution. Above the threshold the state is stable but not always reached.
+
+Under the causal mask, the case of a language model, the threshold is lower in every case computed, for opposite labels at most that of half the free tokens, and the labels are reached from far more random starts.
+
+Without a pinned token and with an identity value map none of this holds: in three or more dimensions every state of more than one cluster is unstable, and sharper attention only lengthens its life.
+
+\paragraph{In preparation.} A test on trained models~\cite{P2}. The results of this paper are its predictions and are stated here before that test: a label is kept above a threshold set by the counts of free and pinned tokens, the threshold is lower under the causal mask, and below it the label is lost after a time that grows as the threshold is approached. Whether a trained model stores a label in this way, and whether a store can be learned, are the questions of that work.
+
+\appendix
+\section{Proof of the simplex spectrum}\label{app:simplex}
+
+\paragraph{Setting.} $k\ge3$ unit centres $c_i$ in their span $\mathbb{R}^{k-1}$, with $c_i\cdot c_j=-1/(k-1)$ for $i\ne j$. Then $\sum_ic_i=0$ and $\sum_lc_lc_l\T=\tfrac{k}{k-1}I$ on the span. Each cluster has weight $w_0$ on itself and $w$ on each other, $w_0+(k-1)w=1$, $w=1/(e^{\beta k/(k-1)}+k-1)$. Hence $\bar x_i=(w_0-w)c_i$ and the state is at rest. $V=I$.
+
+\paragraph{Step 1 --- the operator.} Differentiating~\eqref{eq:flow} for clusters at this state, for tilts $\delta_i\perp c_i$ inside the span:
+\begin{equation}\label{eq:L}
+(L\delta)_i=g\Bigl\{D\,\delta_i+w\sum_{j\ne i}\bigl[P_i\delta_j+\beta\,(c_i\cdot\delta_j)\,P_ic_j\bigr]\Bigr\},\qquad D=w\Bigl[1+\frac{\beta k}{k-1}\Bigr].
+\end{equation}
+The diagonal coefficient: the own-tilt term of the attention average is $w_0\delta_i$; the change of the weights with the own tilt contributes $\beta P_i\Gamma_i\delta_i$ with $\Gamma_i=\sum_lw_{il}c_lc_l\T-\bar x_i\bar x_i\T$, which on the tangent space is $\beta w\tfrac{k}{k-1}$; and the turn of the projector removes $c_i\cdot \bar x_i=w_0-w$. Sum: $w+\beta wk/(k-1)$. The off-diagonal terms: the tilt of cluster $j$ moves the average by $w\delta_j$ and changes the weight on $j$ by $\beta w(c_i\cdot\delta_j)$, which multiplies $c_j-\bar x_i$; $P_i$ removes $\bar x_i$.
+
+\paragraph{Step 2 --- the symmetry.} Relabelling the clusters by a permutation, together with the orthogonal map of the span that carries each $c_i$ to its image $c_{i'}$, maps solutions to solutions and fixes the state. So $L$ commutes with this action of the symmetric group $S_k$ on the tilts. $L$ is also symmetric: the block from $j$ to $i$ is $w[P_iP_j+\beta P_ic_jc_i\T P_j]$, whose transpose is the block from $i$ to $j$.
+
+The tilts are the arrays $(\omega_{ij})_{i\ne j}$ through $\delta_i=\sum_{j\ne i}\omega_{ij}P_ic_j$, modulo the arrays that depend on $i$ only: the $k-1$ vectors $P_ic_j$ span the tangent space at $c_i$, of dimension $k-2$, with the single relation $\sum_{j\ne i}P_ic_j=-P_ic_i=0$. Call $M$ the arrays on ordered pairs and $U$ those depending on $i$ only; the tilts are $M/U$, of dimension $k(k-1)-k=k(k-2)$.
+
+Only one fact is used: for two permutation representations, the dimension of the space of maps that commute with the group equals the number of orbits of the group on pairs of basis elements (such a map is a matrix that is constant on those orbits). Counting orbits for $k\ge4$: on (ordered pair, ordered pair) there are $7$ (equal; reversed; same first; same second; first of one equal to second of the other, two ways; disjoint); on (ordered pair, point) there are $3$; on (point, point) there are $2$; on ordered pairs there is $1$. So $U$ is the trivial piece plus one irreducible piece $\mathcal T$ of dimension $k-1$; $M$ contains the trivial piece once and $\mathcal T$ twice ($3=1+2$); and the sum of squared multiplicities in $M$ is $7=1+4+2$, so $M$ has exactly two further irreducible pieces, $X$ and $Y$, each once and different from each other. Therefore
+\[
+M/U=\mathcal T\oplus X\oplus Y,\quad\text{three different irreducible pieces, each once,}
+\]
+and a symmetric $L$ that commutes with the group is a real number on each (Schur's lemma). For $k=3$ the first count is $6$ and there is one further piece only. The counts $7,3,2$ ($6,3,2$ for $k=3$) were also confirmed by enumeration for $k=3$ to $6$ (\texttt{check/orbit\_counts.py}).
+
+\paragraph{Step 3 --- the three numbers.} (i) For a fixed $\zeta$ in the span put $\delta_i=P_i\zeta$. The map $\zeta\mapsto(P_i\zeta)_i$ commutes with $S_k$, is not zero, and its source is irreducible of dimension $k-1$, so its image is $\mathcal T$. Using $\sum_{j\ne i}(c_j\cdot \zeta)c_j=\tfrac{k}{k-1}\zeta-(c_i\cdot \zeta)c_i$:
+\[
+\sum_{j\ne i}P_iP_j\zeta=\Bigl[k-1-\frac{k}{k-1}\Bigr]P_i\zeta,\qquad\sum_{j\ne i}(c_i\cdot P_j\zeta)\,P_ic_j=\frac{k}{(k-1)^{2}}P_i\zeta .
+\]
+In~\eqref{eq:L}: $\lambda_1=g\,w\{1+\tfrac{\beta k}{k-1}+k-1-\tfrac{k}{k-1}+\tfrac{\beta k}{(k-1)^{2}}\}=g\,k\,w\bigl[\tfrac{k-2}{k-1}+\tfrac{\beta k}{(k-1)^{2}}\bigr]$ on $\mathcal T$, $k-1$ times.
+
+(ii) The rotations of the span are tilts on which $L$ vanishes; they form a space $R$ of dimension $(k-1)(k-2)/2$ that $S_k$ maps to itself. Since $\lambda_1\ne0$, $R$ does not contain $\mathcal T$, so $R$ is $X$, $Y$ or $X\oplus Y$. The dimensions of $X$ and $Y$ add to $k(k-2)-(k-1)=(k-1)(k-2)/2+k(k-3)/2$, which exceeds $\dim R$ for $k\ge4$. So $R$ is one of them, say $Y$, with eigenvalue $0$, and $X$ has dimension $k(k-3)/2$.
+
+(iii) The off-diagonal blocks of $L$ have no trace, so $\mathrm{tr}\,L=k(k-2)\,g\,D$. Also $\mathrm{tr}\,L=(k-1)\lambda_1+\tfrac{k(k-3)}{2}\lambda_2$. Hence $\tfrac{k(k-3)}{2}\lambda_2=g\,w\,k\,\beta k(k-3)/(k-1)$ and $\lambda_2=2g\beta k\,w/(k-1)$ on $X$. \hfill$\square$
+
+\paragraph{Out of the span.} A tilt of all clusters along a direction $u\perp$ span changes no inner product at first order ($c_i\cdot u=0$), so the weights do not move, and the tilts along $u$ obey $g[\mathcal W-(w_0-w)I]$ with $\mathcal W$ the $k\times k$ weight matrix of the clusters ($w_0$ on the diagonal, $w$ off it): eigenvalue $g[1-(w_0-w)]=g\,k\,w$ when all clusters lean together, and $0$, $k-1$ times (rotations mixing $u$ with the span). With $V=\mu$ on the span and $\nu$ along $u$ the same matrix is $g[\nu\mathcal W-\mu(w_0-w)I]$, which gives the two rates of the next paragraph.
+
+\paragraph{A symmetric $V$.} For $\beta>0$ the simplex is at rest only if $V$ acts as a number $\mu$ on the span of the clusters (the centres sum to zero, so each $\bar x_i$ is along $c_i$; eigenvectors of a symmetric $V$ that are not perpendicular share an eigenvalue). Then the in-span spectrum is $\mu$ times the table, and a direction outside the span with eigenvalue $\nu$ has rates $g[\nu-\mu(w_0-w)]$, once, and $g(\nu-\mu)(w_0-w)$, $k-1$ times, with $w_0$ the self weight. A stronger direction outside the span ($\nu>\mu$) makes the simplex unstable by turning out of its span as well. Checked for $k=3,4,5$ at $\mu=0.8$ and three values of $\nu$: $6\times10^{-11}$; for a generic symmetric $V$ the residual field at the simplex is $0.12$--$0.48$.
+
+\section{Derivations}\label{app:axis}
+
+\paragraph{Equation~\eqref{eq:axis}.} Write $F_i=gP_iV\bar x_i$. At an axis state $x_i=s_i\hat e$ ($s_i=\pm1$), $\bar x_i=q_ix_i$ with $q_i=x_i\cdot \bar x_i$, and $V\bar x_i=\lpar \bar x_i$. Tilt the free tokens by $\delta_i\perp\hat e$. (a) The weights: $x_i\cdot x_j$ changes by $\delta_i\cdot x_j+x_i\cdot\delta_j=0$, since every $x$ is along $\hat e$. So $A$ does not change at first order. (b) The average $\bar x_i$ changes by $\sum_{j\,\mathrm{free}}A_{ij}\delta_j$. (c) The projector $P_i$ changes by $-(\delta_ix_i\T+x_i\delta_i\T)$, and $-(\delta_ix_i\T+x_i\delta_i\T)\lpar q_ix_i=-\lpar q_i\delta_i$, because $\delta_i\cdot x_i=0$. Hence $\dot\delta_i=g[V\sum_jA_{ij}\delta_j-\lpar q_i\delta_i]$ restricted to $\hat e^{\perp}$, and on an eigen-direction of $V$ with eigenvalue $\lperp$ this is~\eqref{eq:axis}. The pinned tokens appear in $A_{ij}$ through the normalisation and in $q_i$, and have no row.
+
+\paragraph{Unequal clusters, one pinned token per pole.} Free tokens $n_1$ at $+\hat e$, $n_2$ at $-\hat e$. For a token at $+\hat e$: $Z_1=(n_1+1)e^{\beta}+(n_2+1)e^{-\beta}$, $q_1=[(n_1+1)e^{\beta}-(n_2+1)e^{-\beta}]/Z_1$; for a token at $-\hat e$, $Z_2=(n_2+1)e^{\beta}+(n_1+1)e^{-\beta}$. On tilts that are equal within each cluster, \eqref{eq:axis} at $V=I$ is the $2\times2$ matrix
+\[
+\begin{pmatrix}\dfrac{-e^{\beta}+(n_2+1)e^{-\beta}}{Z_1}&\dfrac{n_2e^{-\beta}}{Z_1}\\[8pt]\dfrac{n_1e^{-\beta}}{Z_2}&\dfrac{-e^{\beta}+(n_1+1)e^{-\beta}}{Z_2}\end{pmatrix}.
+\]
+Its determinant vanishes where $(y-n_2-1)(y-n_1-1)=n_1n_2$ with $y=e^{2\beta}$, that is $(y-1)(y-N-1)=0$. The root $y=1$ is $\beta=0$; the threshold is $y=N+1$.
+
+\paragraph{Under the mask.} A free token with $m$ pinned tokens at each pole, $n_{\rm own}$ earlier free tokens at its own pole and $n_{\rm opp}$ at the other: $Z=(n_{\rm own}+m+1)e^{\beta}+(n_{\rm opp}+m)e^{-\beta}$ (itself included), $A_{ii}=e^{\beta}/Z$, $q_i=[(n_{\rm own}+m+1)e^{\beta}-(n_{\rm opp}+m)e^{-\beta}]/Z$. The rate $g(A_{ii}-q_i)=g[-(n_{\rm own}+m)e^{\beta}+(n_{\rm opp}+m)e^{-\beta}]/Z$ is negative iff $e^{2\beta}>(n_{\rm opp}+m)/(n_{\rm own}+m)$. The largest ratio over the tokens is $(n+m)/m$ when one pole comes first and $(1+m)/m$ when the poles alternate.
+
+\paragraph{Equation~\eqref{eq:turn}.} Take the plane of the two directions of $V$, with strengths $v$ and $1$. Let the label be at the angle $\Omega$ from the first, $p=(\cos\Omega,\sin\Omega)$, and its free cluster at $x=(\cos(\Omega+\varphi),\sin(\Omega+\varphi))$; by the inversion symmetry the other cluster is at $-x$ and its pinned tokens at $-p$. A token at $x$ gives the weights $e^{\beta}$, $e^{-\beta}$, $e^{\beta\cos\varphi}$ and $e^{-\beta\cos\varphi}$ to these four groups, so its attention average is proportional to $2n\sinh\beta\;x+2m\sinh(\beta\cos\varphi)\;p$. The tangent at $x$ is $\hat t=(-\sin(\Omega+\varphi),\cos(\Omega+\varphi))$, and $\hat t\cdot Vx=(1-v)\sin(\Omega+\varphi)\cos(\Omega+\varphi)$, $\hat t\cdot Vp=-[v\sin(\Omega+\varphi)\cos\Omega-\cos(\Omega+\varphi)\sin\Omega]$. Setting the tangential part of $V\bar x$ to zero gives~\eqref{eq:turn}.
+
+\paragraph{The constants of~\eqref{eq:twothirds}.} Let $p_1$ and $p_2$ be the two labels, $p_1\cdot p_2=\cos(\pi-\chi)=-\cos\chi$, with $n+m$ tokens on each, and take a free token at $x=p_1$. It is pulled toward its attention average
+\[
+\bar x=\frac{(n+m)\,e^{\beta}\,p_1+(n+m)\,e^{-\beta\cos\chi}\,p_2}{Z},\qquad Z=(n+m)\bigl(e^{\beta}+e^{-\beta\cos\chi}\bigr),
+\]
+and moves with the part of $\bar x$ tangent at $p_1$. Its own group contributes $p_1-(p_1\cdot p_1)p_1=0$. The other group contributes $p_2-(p_1\cdot p_2)p_1$, which is tangent at $p_1$, points toward $p_2$ and has length $\sin\chi$. So, exactly for this state, the speed toward the other label is $e^{-\beta\cos\chi}\sin\chi/(e^{\beta}+e^{-\beta\cos\chi})=\chi/(e^{2\beta}+1)+O(\chi^{3})$. At $\beta_0$, where $\tanh\beta_0=r/(r+1)$ and so $e^{2\beta_0}=1+2r$, the coefficient is $h=1/(2(r+1))$. The linear rate at $\chi=0$ is $r/(r+1)-\tanh\beta$ by~\eqref{eq:rate}, so $\lambda'=-\mathrm{sech}^{2}\beta_0=-(2r+1)/(r+1)^{2}$. Both equal the finite-difference values to $10^{-10}$.
+
+\paragraph{The small-angle field.} With pins at angles $0$ and $\theta$, clusters at $\varphi$ and $\theta-\varphi$, the numerator of the reduced field on cluster~1 is $-m\,e^{\beta\cos\varphi}\sin\varphi+n\,e^{\beta\cos(\theta-2\varphi)}\sin(\theta-2\varphi)+m\,e^{\beta\cos(\theta-\varphi)}\sin(\theta-\varphi)$. With $\varphi=\xi\theta$, $\beta=C/\theta^{2}$, dividing by $m\,\theta\,e^{\beta}$ and letting $\theta\to0$ gives $-G(\xi;C)$ of~\eqref{eq:G}.
+
+\paragraph{The close-label constants under the mask and for unequal counts.} Under the mask a later token has weight $1$ on its own label and $\rho_{\rm m}$ on the other; the same limit gives $C_{\rm m}(\rho_{\rm m})$ as the root of $\max_{0<\xi<1/2}[\xi e^{-C\xi^{2}/2}-\rho_{\rm m}(1-\xi)e^{-C(1-\xi)^{2}/2}]=0$: $C_{\rm m}=4$ at $\rho_{\rm m}=1$, from~\eqref{eq:beta1}, and $6.90$, $9.48$ and $12.41$ at $\rho_{\rm m}=2$, $5$ and $16$. For unequal counts the limit has two variables: with $r_i=n_i/m$, $E(z)=e^{-Cz^{2}/2}$ and $\varsigma=1-\xi_1-\xi_2$, the two fields are $H_1=-\xi_1E(\xi_1)+r_2\,\varsigma\,E(\varsigma)+(1-\xi_1)E(1-\xi_1)$ and $H_2$ with the indices exchanged, with $\xi_1$ and $\xi_2$ the scaled distances of the two clusters from their labels, and $C_c(r_1,r_2)$ is where $H_1=H_2=0$ and their Jacobian is singular. It returns the equal-count values; $C_c(4,12)=12.52$ and $C_c(2,16)=12.82$.
+
+\section{The registered checks}\label{app:checks}
+The numerical checks that had a rule written before their run, in the order of the text: the rule with its band, what was found, and the verdict. ``Expectation'' marks a statement written down beforehand without a pass band of its own. The history of the repository records the few places where a script was corrected and rerun with its rule unchanged, or where a rule was written after one trial case. Table~\ref{tab:main} in~\S\ref{sec:pred} gathers those that bear on a claim.
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:thr}. Each rule was written, with its band, before the run it refers to.}\label{tab:chk-thr}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Labels at an angle $\Omega$ to the directions of the value map}}\\[1pt]
+1 & $(n,m,v)=(4,1,0.9)$, $(15,1,0.97)$, $(8,2,0.9)$: $\varphi/\Omega$ within $2\%$ of~\eqref{eq:turnlin} at $\Omega=0.01$ and three values of $\beta$ & within $0.03\%$ & met\\[0.6pt]
+2 & the same three cases: individual tokens, $d=3$, come to rest at the root of~\eqref{eq:turn} & to $10^{-8}$~rad, at $\Omega=0.01$ and $0.2$ & met\\[0.6pt]
+3 & the same three cases: every eigenvalue of their Jacobian negative at $\Omega=0.05$, $\beta=1.5\,\bc$ & largest $-0.075$, $-0.028$, $-0.075$ & met\\[0.6pt]
+4 & three maps, $(v_1,v_2,v_3)=(0.9,1,0.8)$, $(0.97,1,0.9)$, $(1,0.9,0.8)$: both components of the turn within $2\%$ of~\eqref{eq:turngen} at $\Omega=(0.01,0.007)$, and individual tokens at rest there & within $0.05\%$ & met\\[0.6pt]
+5 & the turned state at rest $0.1\%$ above and below the threshold at $\Omega=0.1$, with largest eigenvalues of opposite sign and equal size within $10\%$ & equal within $0.5\%$ & met\\[0.6pt]
+6 & shift of the threshold as $\Omega^{2}$: slope $2.0\pm0.2$ & $2.00$, $2.02$, $2.00$ & met\\[0.6pt]
+7 & the three maps, $\Omega=(0.1,0.07)$: at rest on both sides of the threshold, eigenvalues equal and opposite within $10\%$ & within $0.4\%$ & met\\[0.6pt]
+8 & the saddle-node: $v_{\rm f}-n/(n+m)$ against $\Omega$ with slope $0.667\pm0.05$; $n/m=4$ and $15$, $\beta=3$ and $6$ & $0.65$ in $4$ of $4$ cases & met\\[0.6pt]
+9 & just above $v_{\rm f}$, at $\Omega=5^\circ$ and $10^\circ$: the mode nearest to zero is the common turn of the two clusters & in $8$ of $8$ cases it is the mode in which they turn against each other. For $n=4$, $m=1$, $\Omega=5^\circ$ the smallest $v$ at which the turned state is stable is $0.959$, $0.883$, $0.844$, $0.848$, $0.856$, $0.865$ at $\beta=1.2$, $1.5$, $2$, $3$, $4$, $6$; at $\beta=2$ the in-plane mode goes before the saddle-node ($v_{\rm f}=0.837$), at $\beta=3$ the two coincide to $10^{-4}$, from $\beta=4$ on it is the saddle-node & not met\\[0.6pt]
+10 & the two rates differ by $2w_{12}[v\sin^{2}(\Omega+\varphi)+\cos^{2}(\Omega+\varphi)]$ within $2\%$; five further cases & to four digits & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Three labels at $120^\circ$}}\\[1pt]
+11 & six pairs $(n,m)$ with $m=2$ or $3$, individual tokens, $d=3$: threshold within $10^{-6}$ of the root of~\eqref{eq:three} & to $10^{-8}$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{A pinned token that moves slowly}}\\[1pt]
+12 & $(n,m,\beta/\bc)=(15,1,1.5)$, $(4,1,2)$, $(8,2,1.5)$, $(15,3,3)$: top rate of the full Jacobian over $\varepsilon$ within $1\%$ of~\eqref{eq:slowpin} at $\varepsilon=10^{-5}$ and within $6\%$ at $10^{-3}$ & within $0.03\%$ and $2.2\%$ & met\\[0.6pt]
+13 & expectation, first case: rate$/\varepsilon$ equal within $10\%$ between $\varepsilon=10^{-3}$ and $10^{-2}$ & $0.218$ and $0.183$ & not met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Depth in steps: individual tokens, $n=4$, $m=1$, $d=3$}}\\[1pt]
+14 & spectral radius of the step map equal to $\max_j|1+\eta\lambda_j|$; ten cases & in $10$ of $10$ & met\\[0.6pt]
+15 & at $\beta=1.5\,\bc$, where the bound is $\eta=2.15$: tilts of $10^{-6}$ decay for $\eta=1$, $1.9$, $2.1$ and grow for $\eta=2.2$, $2.5$ & as stated, in $5$ of $5$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Under the causal mask, on the axis}}\\[1pt]
+16 & $(n,m)=(4,1)$, $(4,2)$, $(4,3)$, $(8,2)$, $(6,4)$, two orders, individual tokens, $d=3$: the rates of the full Jacobian equal the per-token rates within $10^{-6}$, and the largest changes sign at $\tfrac12\ln(1+n/m)$ (one pole first) and $\tfrac12\ln(1+1/m)$ (alternating) & to $10^{-12}$; in $30$ of $30$ cases & met\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:below}. Each rule was written, with its band, before the run it refers to.}\label{tab:chk-below}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Opposite labels, below the threshold}}\\[1pt]
+1 & escape time from $\varphi_0=10^{-6}$ to a tilt of $0.5$ against $\bc-\beta$: slope $-1.0\pm0.1$ over $(\bc-\beta)/\bc\in[10^{-5},10^{-3}]$; $n=4$ and $15$ & $-0.946$ (the $0.05$ is the logarithm) & met\\[0.6pt]
+2 & individual tokens, $d=3$, started within $10^{-3}$ of their poles, $(n,m,\beta/\bc)=(4,1,0.9)$, $(15,1,0.97)$, $(4,2,0.8)$, $(8,1,0.5)$, $(15,3,0.9)$: every free token ends within chord $0.05$ of one pole & in $5$ of $5$ cases & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Labels at an angle: the four cases of Table~\ref{tab:ghost}}}\\[1pt]
+3 & two zeros of the reduced field $1\%$ above $\bc$ and none $1\%$ below & in $4$ of $4$ cases & met\\[0.6pt]
+4 & passage time against $\bc-\beta$: slope $-0.50\pm0.05$ & $-0.506$ to $-0.509$ & met\\[0.6pt]
+5 & individual tokens, $d=3$, no symmetry imposed: passage time within $2\%$ of the reduced integral & within $2\times10^{-7}$ & met\\[0.6pt]
+6 & $T\sqrt{ab(\bc-\beta)}/\pi$ within $3\%$ of $1$ at $(\bc-\beta)/\bc=10^{-5}$ & $0.997$, $0.996$, $0.997$, $0.996$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Three labels in general position, $n=4$, $m=1$}}\\[1pt]
+7 & labels at $0^\circ$, $100^\circ$, $220^\circ$: the node ceases to exist at a $\bc$ where one eigenvalue of its Jacobian goes to zero & $5\times10^{-4}$ at a relative distance $10^{-6}$ above $\bc=3.892$ & met\\[0.6pt]
+8 & the same: below $\bc$, time for a cluster to move $0.4$~rad from its label with slope $-0.50\pm0.05$ & $-0.508$ & met\\[0.6pt]
+9 & ten further arrangements, gaps of at least $50^\circ$: threshold not above that of the closest pair alone & ratio $0.985$ to $1.000$ & met\\[0.6pt]
+10 & the same ten: within $5\%$ of it where the next gap is at least $20^\circ$ wider & ratio $0.997$ to $1.000$ in the $7$ such cases & met\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:angles}. Each rule was written, with its band, before the run it refers to.}\label{tab:chk-all}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Close labels, $r=4$ and $15$}}\\[1pt]
+1 & $\bc\theta^{2}$ from the full reduced field within $5\%$ of $C_c$ at $\theta=0.2$ and within $2\%$ at $\theta=0.1$ & $0.14\%$, $0.18\%$; $0.04\%$, $0.05\%$ & met\\[0.6pt]
+2 & $(n,m)=(8,2)$ gives the $\bc$ of $(4,1)$ & identical & met\\[0.6pt]
+3 & $C_1$ within $5\%$ of the slope measured at $\theta=0.2$ & $0.1\%$, $0.01\%$ & met\\[0.6pt]
+4 & two-term law within $0.5\%$ at $\theta=0.5$ and $1$, and within $2\%$ at $\pi/2$ & at most $0.09\%$; $0.6\%$, $0.07\%$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Near opposite labels, $r=4$ and $15$}}\\[1pt]
+5 & slope of $\log[\bc-\beta_0]$ against $\log\chi$ within $0.667\pm0.05$ over $\chi\in[10^{-4},10^{-2}]$ & $0.670$, $0.670$ & met\\[0.6pt]
+6 & ratio of the two sides of~\eqref{eq:twothirds} within $10\%$ of $1$ at $\chi=10^{-2}$ & $1.016$, $1.017$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{The saddle-node is the first mode to go}}\\[1pt]
+7 & individual tokens, $d=3$, $\beta=1.001\,\bc$, nine angles from $0.3$ to $\pi-0.01$, $n=4$ and $15$: every eigenvalue of the full Jacobian ($4n$ modes) negative, and the largest equal to the slope of the reduced field & in $18$ of $18$ cases & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Unequal counts, one pinned token per label}}\\[1pt]
+8 & $(n_1,n_2)=(4,12)$ and $(2,16)$, $\theta=\pi/2$ and $2\pi/3$: the node ends in a saddle-node: one eigenvalue falls to zero as a square root & in $4$ of $4$ cases & met\\[0.6pt]
+9 & the same four cases: passage time below it (until either cluster is $0.4$~rad from its label) with slope $-0.50\pm0.05$ & $-0.507$, $-0.508$, $-0.500$, $-0.500$ & met\\[0.6pt]
+10 & the same four cases, expectation: $\bc$ lies between the two equal-count values & in $4$ of $4$ cases, $65\%$ to $74\%$ of the way to that of the larger cluster; $(4,12)$ at $\pi/2$: $5.589$ between $4.785$ and $6.028$, and at the saddle-node the clusters are $0.133$ and $0.045$~rad from their labels & met\\[0.6pt]
+11 & $(4,12)$: $\bc\theta^{2}$ equal within $1\%$ at $\theta=0.2$ and $0.1$ & $12.54$, $12.52$ & met\\[0.6pt]
+12 & $(4,12)$: rise near opposite labels with slope $0.667\pm0.05$ in $\chi$ & $0.669$ & met\\[0.6pt]
+13 & $(4,12)$, individual tokens, $d=3$, $\theta=\pi/2$ and $2.5$, just above $\bc$: every eigenvalue negative, the largest equal to that of the reduced flow & in $2$ of $2$ cases & met\\[0.6pt]
+14 & $C_c(r_1,r_2)$ returns the equal-count values, and is within $0.5\%$ of $\bc\theta^{2}$ at $\theta=0.1$ for both pairs & $12.517$ against $12.523$; $12.823$ against $12.829$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Under the causal mask}}\\[1pt]
+15 & first free token: the midpoint changes stability at $\beta_1$, and the token approaches it as $(\beta-\beta_1)^{0.5\pm0.05}$; three angles & exponent $0.500$ & met\\[0.6pt]
+16 & one later token: threshold within $2\%$ of $C_{\rm m}/\theta^{2}$ at $\theta=0.1$ & within $0.05\%$ & met\\[0.6pt]
+17 & $n=4$ per label, $d=3$, $\theta=\pi/2$ and $2\pi/3$, two orders: above the largest $\beta$ at which the construction fails, every token rests where the construction puts it & to $10^{-15}$~rad; thresholds $3.19$ (alternating) and $4.17$ (one label first) at $\pi/2$, $1.78$ and $2.42$ at $2\pi/3$, against $4.79$ and $2.81$ without the mask & met\\[0.6pt]
+18 & the same four cases: below it, the token at which the construction fails is the first to leave & in $4$ of $4$ cases & met\\[0.6pt]
+19 & the same four cases: its passage time has slope $-0.50\pm0.05$ & $-0.48$ to $-0.51$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{A slowly moving pinned token}}\\[1pt]
+20 & $(n,m)=(4,1)$, $\beta=2\,\bc(\pi)$, $\theta^{*}=2.392$: the free clusters let go when the angle between the pinned tokens is within $3\%$ of $\theta^{*}$ at $\varepsilon=10^{-4}$ and within $10\%$ at $10^{-3}$ & $2.386$, $2.364$ & met\\[0.6pt]
+21 & time to the merge times $\varepsilon$ equal within $10\%$ between $\varepsilon=10^{-4}$ and $10^{-3}$ & $24.3$, $24.5$ & met\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:above}, first part. Each rule was written, with its band, before the run it refers to; ``expectation'' marks a statement written down beforehand without a pass band of its own.}\label{tab:chk-basin}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Kicks: $n=4$ free tokens and one pinned token per label}}\\[1pt]
+1 & $d=3$, opposite labels and labels at $2\pi/3$: the largest kick from which the tokens return does not fall with $\beta/\bc$ & $0.5$, $0.8$, $1.2$, $1.2$, $1.2$; $0.8$ at all five & met\\[0.6pt]
+2 & $d=8$, $32$, $64$: nowhere smaller than in $d=3$ & the same; $1.2$ at $2\pi/3$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Random starts, two opposite labels, twenty runs at each $\beta$}}\\[1pt]
+3 & $(d,N,m)=(3,24,1)$: no run keeps both labels at $0.8\,\bc$ & $0$ of $20$; above it $4$, $14$, $18$, $20$ at $1.2$, $2$, $3$, $5\,\bc$, with splits of the kept states from $3{:}21$ to $12{:}12$ & met\\[0.6pt]
+4 & expectation: at large $\beta$ some runs end in neither state & none & not met\\[0.6pt]
+5 & $(3,48,1)$, $(3,24,2)$, $(8,24,1)$: none kept at $0.8\,\bc$, and the kept fraction does not fall with $\beta/\bc$ & in $3$ of $3$: $5$, $13$, $18$, $20$; $6$, $16$, $19$, $20$; $0$, $3$, $10$, $20$ at $1.2$, $2$, $3$, $5\,\bc$; no run ends in neither state & met\\[0.6pt]
+6 & expectation, the same three: fewer than half kept at $1.2\,\bc$ and more than half at $3\,\bc$ & $5$, $6$, $0$; $18$, $19$, $10$ of $20$ & not met\\[0.6pt]
+7 & $d=32$ and $64$: at each $\beta/\bc$ the kept runs do not rise from $d=8$ to $32$ to $64$, to within two runs & Table~\ref{tab:dim}; the column $8\,\bc$ was run to $t=10^{7}$, the others to $10^{4}$; at $12\,\bc$ none had settled by $10^{4}$; at $d=64$, $8\,\bc$, eight of the fifteen kept runs have one or two tokens on one label & met\\[0.6pt]
+8 & expectation: half are kept first at $5$ or $8\,\bc$ ($d=32$) and at $8$ or $12\,\bc$ ($d=64$) & at $5\,\bc$ and at $8\,\bc$ & met\\[0.6pt]
+9 & expectation: that $\beta$ grows like $\sqrt d$, to about $10$ ($d=32$) and $14$ ($d=64$) & $7.7$ and $10.7$ & not met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{What a random start does first: $(d,N,m)=(64,24,1)$ unless stated}}\\[1pt]
+10 & at $3\,\bc$: in at least $16$ of $20$ runs the free tokens form one clump (largest chord below $0.3$) before any is within chord $0.3$ of a pinned position, more than $30^\circ$ from the nearer one & $20$ of $20$; $61^\circ$ to $90^\circ$ & met\\[0.6pt]
+11 & at $\beta=3$, at the start: growth rate of the average within $15\%$ of $(N/Z_0)(1-1/d)$ & $2\%$ & (with 12)\\[0.6pt]
+12 & the same registered rule, second part: separation rate within $15\%$ of $2m\beta/Z_0$ & $19\%$ & not met\\[0.6pt]
+13 & separation rate within $10\%$ of $(2m\beta-1)/Z_d$, at $(d,N,m,\beta)=(64,24,4,2)$ and $(32,12,1,4)$ & $4\%$, $12\%$ & not met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{The half-point $\beta^{*}$}}\\[1pt]
+14 & first estimate, $\beta^{*}\propto\sqrt d\,\ln(N/m)$: two new half-points within $20\%$, both & $6.0$ against $6.1$; at $(64,24,4)$ the registered run already kept $12$ of $20$ at its lowest $\beta$, $4$, so the half-point is below $4$ against $6.9$; the run of row 15 gives it as $3.8$ & not met\\[0.6pt]
+15 & second estimate, a race between the gathering of the tokens, at the rate $(N-1)/Z_d$, and their separation along the axis of the labels, at $(2m\beta-1)/Z_d$, which makes $\beta^{*}$ grow as $\ln d$ and as $1/m$: four new half-points within $20\%$ & $6.8$, $3.8$, $9.0$, $5.3$ against $5.4$, $2.7$, $6.7$, $3.7$ & not met\\[0.6pt]
+16 & the power law~\eqref{eq:power}: two half-points not yet read, within $15\%$ & $6.8$ against $6.4$; $9.0$ against $9.5$. Two of the nine inputs of the registered fit were entered as $2.9$ and $7.9$ for half-points measured as $2.7$ at $(3,24,1)$ and $7.7$ at $(32,24,1)$. Refitted with them the law is $1.19\,d^{\,0.41}N^{\,0.15}m^{-0.71}$, within $11\%$ of the nine points and within $2.0\%$ of~\eqref{eq:power} on every configuration used; \eqref{eq:power} lies within $13.1\%$ of the nine points. The constants of the two estimates used the same values; corrected, their predictions are $6.0$, $6.7$ and $5.3$, $2.7$, $6.7$, $3.6$. No verdict changes & met\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:above}, second part; the rows are numbered on from Table~\ref{tab:chk-basin}.}\label{tab:chk-basin2}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Three labels at $120^\circ$, $24$ free tokens}}\\[1pt]
+17 & $d=8$, $16$, $32$: the $\beta$ at which half the runs keep at least two labels within $25\%$ of~\eqref{eq:power} & $4.3$, $5.4$, $7.2$ against $4.5$, $6.0$, $7.9$; at $\beta=4$, four runs ($d=8$) and five ($d=16$) rest with two labels held and the smaller cluster at a chord of about $0.06$ from its label, the displaced resting point of~\S\ref{sec:ghost}; counting them, $3.8$ in $d=8$ & met\\[0.6pt]
+18 & expectation: the $\beta$ at which half keep all three grows as $d^{\,0.40\pm0.15}$ & $0.22$ from $d=8$ to $16$; with the half-point $12.0$ in $d=32$, $0.68$ from $16$ to $32$ and $0.45$ overall & not met\\[0.6pt]
+19 & five configurations, four new and $(32,24,1)$ again at higher $\beta$ ($d$ from $16$ to $64$, $N=12$ or $24$, $m=1$, $2$ or $4$): half keep all three at $1.40$ times~\eqref{eq:power}, within $20\%$ & four inside; one $21\%$ below; ratio $1.10$ to $1.51$ & not met\\[0.6pt]
+20 & division set at the start, $d=8$ and $16$: that $\beta$ at least $15\%$ higher for $2$-$11$-$11$ than for $8$-$8$-$8$, with $4$-$10$-$10$ between & $5.8$, $6.8$, above $12$; $7.0$, $9.5$, $12.0$ & met\\[0.6pt]
+21 & $8$-$8$-$8$: at least $18$ of $20$ runs keep all three at $\beta=12$ & $20$ ($d=8$); $16$ ($d=16$) & not met\\[0.6pt]
+22 & $8$-$8$-$8$: that $\beta$ not above its value for a random start & $5.8$ against $6.4$; $7.0$ against $7.5$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Under the causal mask: $d=3$, $8$, $32$}}\\[1pt]
+23 & in every cell at least as many runs keep both labels as without the mask, less three & Table~\ref{tab:dim}; runs continued until every token was within chord $0.25$ of a pinned token, and all settled & met\\[0.6pt]
+24 & at $3\,\bc$ in $d=32$ at least $10$ of $20$ keep both & $18$ & met\\[0.6pt]
+25 & in at least $80\%$ of the runs that keep both labels, both are held among the first six tokens & $86\%$ of $227$ & met\\[0.6pt]
+26 & in at least $80\%$ of the captured runs the label that takes every token is the one nearer to the first token at the start & $33$ of $33$ & met\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{The staircase: $24$ free tokens, $d=3$, five seeds, to $t=10^{4}$}}\\[1pt]
+27 & three pinned tokens at $120^\circ$, $\beta=6$: every free token within chord $0.05$ of a pinned position, at least two of them holding tokens & $5$ of $5$ & met\\[0.6pt]
+28 & the same, $\beta=1.5$: all free tokens in one cluster at one pinned position & $5$ of $5$ & met\\[0.6pt]
+29 & no pinned token, $\beta=6$: the cluster count never rises and is below $24$ at the end & $5$ of $5$ & met\\[0.6pt]
+\multicolumn{4}{l}{\emph{Error bars of the half-points}}\\[1pt]
+30 & from the stored counts, with no new run: each count of twenty is redrawn from a binomial distribution, the half-point is read again by the same rule, and the bar is the 16th to 84th percentile of $20\,000$ redraws. Expectation: bars of roughly $5$ to $10\%$ of the half-point, comparable to the $\pm15\%$ band & $3$ to $15\%$, median $7\%$; $24$ of the $38$ closed sides are between $5$ and $10\%$. For four of the $21$ half-points more than $5\%$ of the redraws do not cross ten inside the range run, and the bar is open on that side & met\\[0.6pt]
+\multicolumn{4}{l}{\emph{Kicks, other counts}}\\[1pt]
+31 & the kick test of rows 1 and 2 in $d=3$ for $(n,m)=(8,1)$, $(16,1)$ and $(8,2)$: at both angles and all five $\beta/\bc$ the largest kick is not smaller than for $(4,1)$ & the same at $1.5$, $2$ and $3\,\bc$ in all six cases; one step of the list smaller at $1.05\,\bc$ in four of the six and at $1.2\,\bc$ in one. A finer run with twenty seeds and kicks in steps of $0.05$~rad, kept in the repository as an exploration: at $1.05\,\bc$, opposite labels, all twenty return up to $0.35$~rad for $(4,1)$ and up to $0.45$~rad for the three larger counts of this row & not met near the threshold\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\begin{longtable}{p{0.02\textwidth}p{0.535\textwidth}p{0.26\textwidth}p{0.08\textwidth}}
+\caption{The checks of~\S\ref{sec:off}. Each rule was written, with its band, before the run it refers to.}\label{tab:chk-off}\\
+\toprule
+ & Registered before the run & Found & \\
+\endfirsthead
+\toprule
+ & Registered before the run & Found & \\
+\endhead
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{Two clusters at an angle}}\\[1pt]
+1 & $120$ random states of $3$--$5$ clusters: time to the first merge over the smallest pair-alone time of~\eqref{eq:drift} within a factor $2$ ($\beta=9$) or $3$ ($\beta=6$) & median $1.006$, $1.019$; range $0.98$--$1.92$ & met\\[0.6pt]
+2 & the $30$ plateaus of~\cite{P1} reproduced with the same start, end and cluster count, and largest eigenvalue within $10^{-6}$ & $30$ of $30$; $23$ of $30$ & not met\\[0.6pt]
+3 & drift form: duration over the smallest pair-alone time within a factor $2$ for at least $80\%$ of completed plateaus, median in $[0.7,1.5]$ & $18$ of $18$; $1.03$--$1.76$; median $1.10$. With other initial conditions and an adaptive integrator: $18$ plateaus, $1.006$--$1.38$, median $1.03$ & met\\[0.6pt]
+4 & eigenvalue form, expected to fail: residual of $\lambda_{\max}\tau=\ln(\psi_{\rm exit}/\psi_0)$ within $\pm1$ for at least $80\%$, with $\lambda_{\max}$ the largest eigenvalue at the midpoint of the plateau and $\psi_0$, $\psi_{\rm exit}$ the distance from $180^\circ$ of the merging pair at its start and at the merge & $1$ of $18$; $-0.2$ to $4.6$, median $2.2$ & not met, as expected\\[0.6pt]
+\midrule[0.2pt]
+\multicolumn{4}{l}{\emph{The regular simplex}}\\[1pt]
+5 & the table of~\S\ref{sec:simplex} against a finite-difference Jacobian, $k=3$ to $8$, $\beta=0.7$ and $2.5$: largest difference below $10^{-8}$ & $7\times10^{-11}$ & met\\[0.6pt]
+\bottomrule
+\end{longtable}}
+
+\section{Code and data}\label{app:trace}
+All scripts and result files are in the folders \texttt{check/} and \texttt{handoff/} of the repository of this paper, \url{https://github.com/ronyellin1/rate-class-pinned-token}; each script's header states what was registered before its run. The file \texttt{TRACE.md} there maps each passage, table and figure of the text to the result file its numbers come from.
+
+\section{Symbols}\label{app:symbols}
+Each symbol has one meaning throughout the paper. The table gives it, grouped by kind, and where it is introduced. Where an earlier paper's own letters are quoted ($\rho$ and $n$ of~\cite{CLPR} in~\S\ref{sec:two}, $c$ and $N$ of~\cite{KPR} in~\S\ref{sec:small}), the text says so there.
+{\scriptsize
+\begin{longtable}{p{0.20\textwidth}p{0.58\textwidth}p{0.14\textwidth}}
+\toprule
+Symbol & Meaning & Introduced\\\midrule
+\endhead
+\multicolumn{3}{l}{\emph{The model}}\\[1pt]
+$x_i$, $\bar x_i$ & token (unit vector); its attention average (\cite{P1} writes $D_i$) & \S\ref{sec:axis}\\
+$A_{ij}$, $P_i$ & attention weight; projector on the tangent space at $x_i$ & \S\ref{sec:axis}\\
+$g$, $V$ & gain; value map & \S\ref{sec:intro}\\
+$\sigma(z)$ & $1/(1+e^{-z})$ & \S\ref{sec:intro}\\
+$\hat e$, $\delta_i$ & axis of an axis state; tilt of token $i$ & \S\ref{sec:axis}\\
+$W$, $Q$, $q_i$ & attention matrix on free tokens; $\mathrm{diag}(q_i)$; alignment $x_i\cdot\bar x_i$ & \S\ref{sec:axis}\\
+$Z$, $Z'$, $Z_1$, $Z_2$; $Z_0$, $Z_d$ & normalisation of the attention weights, in the case at hand; the same at a random start, in two approximations & \S\ref{sec:thr}, App.~\ref{app:axis}; \S\ref{sec:basin}\\
+$t$; $\eta$, $F$ & depth as time; step size; right-hand side of~\eqref{eq:flow} & \S\ref{sec:ghost}, \S\ref{sec:thr}\\[3pt]
+\multicolumn{3}{l}{\emph{Counts}}\\[1pt]
+$m$, $n$ & pinned and free tokens per label (named in~\S\ref{sec:intro}) & \S\ref{sec:thr}\\
+$r$, $r_i$ & $n/m$; $n_i/m$ & \S\ref{sec:small}, \S\ref{sec:all}\\
+$n_1$, $n_2$, $N$, $\rho$ & unequal free counts; their sum, and in~\S\ref{sec:above} the number of free tokens on all labels together; $n_2/n_1$ (in \S\ref{sec:two}, once, $\rho$ is the letter of~\cite{CLPR} for a common inner product) & \S\ref{sec:thr}, \S\ref{sec:drift}\\
+$n_c$ & largest count a label holds at given $\beta$ & \S\ref{sec:thr}\\
+$n_{\rm own}$, $n_{\rm opp}$, $\rho_{\rm m}$ & under the mask: earlier free tokens at the own and the other label; weight on the other label over that on the own & \S\ref{sec:thr}, \S\ref{sec:all}\\
+$d$, $S^{d-1}$; $k$, $n_i$, $c_i$, $w_{ij}$ & dimension, the unit sphere; clusters: number, sizes, unit centres, weights & \S\ref{sec:axis}\\[3pt]
+\multicolumn{3}{l}{\emph{Angles}}\\[1pt]
+$\theta$, $\theta_{\min}$, $\theta^{*}$ & between the two labels (fixed); the smallest that a given $\beta$ holds apart; the one at which a slowly moving pinned token lets go & \S\ref{sec:ghost}, \S\ref{sec:small}, \S\ref{sec:all}\\
+$\varphi$, $\varphi_0$, $\varphi_f$ & of a cluster from its own label; its initial value; its value at the saddle-node & \S\ref{sec:thr}, \S\ref{sec:pitch}, \S\ref{sec:ghost}\\
+$\chi$ & $\pi-\theta$: how far the labels are from opposite & \S\ref{sec:all}\\
+$\Theta$ & between two clusters without pinned tokens; it moves & \S\ref{sec:drift}\\
+$\Omega$, $\Omega_j$; $\varphi_j$ & of the labels from a direction of $V$; its components; the components of the turn $\varphi$ & \S\ref{sec:thr}\\
+$\xi$, $\xi'$, $\xi_1$, $\xi_2$, $\xi^*$ & $\varphi/\theta$: position as a fraction of the angle between the labels; that of a second token; the same for two unequal clusters; its value where $G$ touches zero & \S\ref{sec:small}, App.~\ref{app:axis}\\
+$\psi_0$, $\psi_{\rm exit}$ & distance of a merging pair from $180^\circ$ at the start of a plateau, at the merge & App.~\ref{app:checks}\\
+$\Delta$ & size of a kick & \S\ref{sec:kicks}\\[3pt]
+\multicolumn{3}{l}{\emph{Sharpness and thresholds}}\\[1pt]
+$\beta$ & inverse temperature of attention (sharpness) & \S\ref{sec:intro}\\
+$\bc$, $\beta_0$ & threshold; its value for opposite labels, $\bc(\pi)$ & \S\ref{sec:thr}, \S\ref{sec:all}\\
+$\beta_1$; $\bc^{\rm mask}$ & under the mask: threshold of the first free token, for labels at an angle; threshold on the axis in the worst order & \S\ref{sec:all}, \S\ref{sec:maskthree}\\
+$\beta^{*}$ & sharpness at which half the random starts keep both labels & \S\ref{sec:power}\\
+$y$, $C$ & $e^{2\beta}$; $\beta\theta^{2}$ & \S\ref{sec:thr}, \S\ref{sec:small}\\[3pt]
+\multicolumn{3}{l}{\emph{The value map}}\\[1pt]
+$\lpar$, $\lperp$, $v$ & strengths of $V$ along and across the axis; $\lpar$ when $\lperp=1$ & \S\ref{sec:axis}, \S\ref{sec:thr}\\
+$v_1$, $v_j$, $v_{\rm f}$ & strengths along the direction near the labels and along the others; value strength at the saddle-node of the turned state & \S\ref{sec:thr}\\
+$\mu$, $\nu$ & $V$ on and off the span of a simplex & App.~\ref{app:simplex}\\
+$\gamma$ & the common inner product of~\cite{GLPR}, used once & \S\ref{sec:simplex}\\[3pt]
+\multicolumn{3}{l}{\emph{Rates, fields and times}}\\[1pt]
+$\lambda$ & a growth rate, always ($\lambda_{\max}$, $\lambda_{\rm s}$, $\lambda_1$, $\lambda_2$ too); $\lambda'=d\lambda/d\beta$ at $\beta_0$ & \S\ref{sec:thr}, \S\ref{sec:all}\\
+$f(\varphi)$, $f_3$, $h$ & reduced field (speed of $\varphi$); its cubic coefficient at the pitchfork; pull per unit $\chi$ & \S\ref{sec:pitch}, \S\ref{sec:all}\\
+$a$, $b$ & $-\partial_\beta f$ and $\tfrac12\partial_\varphi^2f$ at the saddle-node & \S\ref{sec:ghost}\\
+$T$, $\tau$ & passage time through the ghost; duration of a plateau & \S\ref{sec:ghost}, App.~\ref{app:checks}\\
+$\varepsilon$ & speed of a slow pinned token & \S\ref{sec:thr}\\
+$w_{12}$; $w$, $w_0$ & attention one free cluster gives the other; simplex cross and self weight & \S\ref{sec:thr}, \S\ref{sec:simplex}\\
+$\kappa$, $\alpha$, $B$ & $e^{-\beta(1-\cos\Theta)}$; $\cos\Theta$; bracket of~\eqref{eq:drift} & \S\ref{sec:drift}\\[3pt]
+\multicolumn{3}{l}{\emph{Constants and functions of the close-label and nearly-opposite laws}}\\[1pt]
+$C_c$, $C_1$, $C_{\rm m}$ & close-label constant (used in Table~\ref{tab:ghost} before it); its next order; the same under the mask & \S\ref{sec:small}, \S\ref{sec:all}\\
+$K$ & constant of the $2/3$ law & \S\ref{sec:all}\\
+$G$, $G_1$ & close-label field; its next-order correction & \S\ref{sec:small}\\
+$z$ & the scaled distance in one term $z\,e^{-Cz^{2}/2}$ of $G$ & \S\ref{sec:small}\\
+$H_1$, $H_2$; $E(z)$; $\varsigma$ & the two close-label fields for unequal counts; $e^{-Cz^{2}/2}$; $1-\xi_1-\xi_2$, the scaled distance between the two clusters & App.~\ref{app:axis}\\[3pt]
+\multicolumn{3}{l}{\emph{Appendices only}}\\[1pt]
+$L$, $D$, $\Gamma_i$, $\mathcal W$, $\zeta$, $\omega_{ij}$, $M$, $U$, $X$, $Y$, $R$, $\mathcal T$, $S_k$, $u$ & the simplex proof & App.~\ref{app:simplex}\\
+$p_1$, $p_2$, $p$; $\hat t$; $s_i$ & label directions; unit tangent at a cluster; $\pm1$ & App.~\ref{app:axis}\\\bottomrule
+\end{longtable}}\addtocounter{table}{-1}
+
+\ifarxiv
+\section*{Acknowledgments}
+Claude (Anthropic) was used as an assistant in the derivations, in the code of the checks, in drafting, and in the reference audit; all derivations, runs, results and text were checked and are the responsibility of the authors.
+\else
+\section*{Use of AI tools}
+\emph{What the authors did.} The question is the authors': what a conserved entry changes for the class of a clustered state, following~\cite{P1}. The authors decided what had to be shown and how: the smallest model first and theory where it can be checked; that the state below the threshold be studied as dynamics and not only as a stability boundary, which led to the bottleneck of \S\ref{sec:below}; that the threshold be given at all angles and the basin be examined; that every prediction and pass condition be written down before a run; and that a prediction that failed be reported as a finding. The authors decided what the paper claims and what it does not. The authors read the full text repeatedly and directed its revision: the division into sections and their order, which figures are shown and what physics each must show, which numbers a paragraph carries, and what is basic enough to be left to the reader. They went through the derivations, the longer ones and the symmetry argument of Appendix~\ref{app:simplex} step by step and the short ones by inspection, returned to each point that was not clear until it was understood, and had steps added to the text and to the appendices where an argument was too short. The way the paper is built and written is the corresponding author's and predates his use of AI tools: the smallest model that shows the effect, the mathematics used to expose the mechanism, and each result stated with its dynamics. It follows his earlier papers on wave interactions and instabilities in rotating and shear flows~\cite{YB16,YB17,YB21}, and the AI tools were directed to keep to it.
+
+\emph{What AI tools did.} Claude (Anthropic; Claude Fable 5.2) was used substantively throughout, under the authors' direction: to carry out the derivations, including the threshold, the small-angle law, the normal forms and the proof of Appendix~\ref{app:simplex}; to write and run all the code of the checks; to search and read the literature and check each reference against its source; and to draft and revise the text, which was revised under the authors' reading as described above. A separate instance of the same tool, given only the draft and the files, was used as a cold reader to look for errors.
+
+\emph{How the output was verified.} Every result of this paper is produced by code in the public repository and stored in a result file. Two values were copied wrongly by hand into one fit; this is stated in Appendix~\ref{app:checks} (Table~\ref{tab:chk-basin}, row 16) with the corrected fit. Predictions and pass conditions were written down before the corresponding runs and, from the second round of checks on, committed to version control before them; each is reported as met or not met with its numbers in Appendix~\ref{app:checks}, and those not met that bear on a claim are stated in the text. Formulas taken from other papers were checked numerically before use. The authors have checked the derivations, the results, the references and the text, and are responsible for all of them.
+\fi
+
+\begin{thebibliography}{99}\small
+\bibitem{P1} R.~Yellin Bergovoy, Y.~David, D.~Gower, ``Rate, class, and the missing conserved quantity in language models: contraction, metastability and a measured memory horizon,'' arXiv:2612.07486v3 (2026).
+\bibitem{P2} R.~Yellin Bergovoy, Y.~David, D.~Gower, in preparation.
+\bibitem{GLPR} B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet, ``A mathematical perspective on Transformers,'' \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{62}(3), 427--479 (2025), doi:10.1090/bull/1863; arXiv:2312.10794 (v5; theorem numbering follows the arXiv version).
+\bibitem{GKPR} B.~Geshkovski, H.~Koubbi, Y.~Polyanskiy, P.~Rigollet, ``Dynamic metastability in the self-attention model,'' arXiv:2410.06833 (2024).
+\bibitem{KPR} N.~Karagodin, Y.~Polyanskiy, P.~Rigollet, ``Clustering in causal attention masking,'' \emph{Advances in Neural Information Processing Systems} \textbf{37} (NeurIPS 2024), doi:10.52202/079017-3673; arXiv:2411.04990. Theorem numbers are those of the proceedings version.
+\bibitem{Alt} C.~Altafini, ``Multistability of self-attention dynamics in Transformers,'' \emph{IEEE Trans.\ Automat.\ Control} \textbf{71}(10), 6582--6595 (2026), doi:10.1109/TAC.2026.3687461; arXiv:2511.11553 (lemma and theorem numbering follows the arXiv version). 
+\bibitem{Yi} J.~Yi, ``Attention can hold tokens apart: stable clusters beyond the value spectrum in causal self-attention,'' arXiv:2611.39030 (v1).
+\bibitem{KY} C.~Kuehn, J.~Yoon, ``Spectral selection in symmetric self-attention dynamics,'' arXiv:2604.26085 (2026).
+\bibitem{GCK} Z.~Gao, Y.~Chen, G.~Karniadakis, ``Clustering in hybrid self-attention dynamics with recurrent memory,'' arXiv:2612.21111 (2026).
+\bibitem{Rig} P.~Rigollet, ``The mean-field dynamics of transformers,'' in \emph{Proc.\ Int.\ Congress of Mathematicians 2026}, Vol.~7, 389--404, doi:10.1137/25M1826342; arXiv:2512.01868 (section numbers follow the arXiv version).
+\bibitem{LA} C.~Li, C.~Altafini, ``Self-attention dynamics in Transformers: an overview from a dynamical systems perspective,'' arXiv:2612.13356 (2026).
+\bibitem{RST} \'A.~Rodr\'iguez Abella, J.~P.~Silvestre, P.~Tabuada, ``The asymptotic behavior of attention in transformers,'' arXiv:2412.02682.
+\bibitem{BCP} H.~Z.~Brooks, P.~S.~Chodrow, M.~A.~Porter, ``Emergence of polarization in a sigmoidal bounded-confidence model of opinion dynamics,'' SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{23}(2), 1442--1470 (2024), doi:10.1137/22M1527258; arXiv:2209.07004.
+\bibitem{PNNVN} N.~Y.~Pham, D.~V.~Nguyen, T.~T.~Nguyen, T.~N.~Vo, T.~M.~Nguyen, ``Understanding the effects of hyper-connections on self-attention dynamics: a bifurcation analysis,'' arXiv:2612.04435 (2026).
+\bibitem{RN} S.~Raju, P.~Netrapalli, ``A model of errors in transformers,'' in \emph{Proc.\ 43rd Int.\ Conf.\ on Machine Learning}, PMLR \textbf{306}, 103321--103346 (2026); arXiv:2601.14175.
+\bibitem{CLPR} S.~Chen, Z.~Lin, Y.~Polyanskiy, P.~Rigollet, ``Critical attention scaling in long-context transformers,'' in \emph{Int.\ Conf.\ on Learning Representations} (ICLR 2026); arXiv:2510.05554.
+\bibitem{LMP} S.~Li, T.~J.~Maranzatto, J.~Peszek, T.~Teolis, S.~Akkoc, K.~Riedl, S.~Ulukus, N.~Garc\'ia Trillos, ``On the diverse dynamical behaviors arising in deep linear transformers,'' arXiv:2607.18584 (2026).
+\bibitem{AltD} C.~Altafini, ``Asymptotic analysis of discrete-time self-attention dynamics in Transformers,'' arXiv:2610.13518 (2026).
+\bibitem{NPD} T.~T.~Nguyen, D.-T.~Pham, H.-S.~Do, T.~M.~Nguyen, T.~N.~Vo, ``Two-clustering regime of token dynamics in causal attention,'' in \emph{Advances in Neural Information Processing Systems} \textbf{39} (NeurIPS 2026); arXiv:2611.18088.
+\bibitem{GYC1} Q.~Gao, Z.~Yang, X.~Chen, ``Clustered attractor manifolds and dynamical condensation in self-attention,'' arXiv:2608.08922 (2026).
+\bibitem{GYC2} Q.~Gao, Z.~Yang, X.~Chen, ``Nonequilibrium phases of repulsive self-attention: chaos, attention condensation, and emergent locality,'' arXiv:2609.28448 (2026).
+\bibitem{AFZ} A.~Alcalde, G.~Fantuzzi, E.~Zuazua, ``Clustering in pure-attention hardmax transformers and its role in sentiment analysis,'' SIAM J.\ Math.\ Data Sci.\ \textbf{7}(3), 1367--1393 (2025), doi:10.1137/24M167086X; arXiv:2407.01602.
+\bibitem{Str} S.~H.~Strogatz, \emph{Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering} (Perseus Books, 1994), \S4.3, pp.~96--101.
+\bibitem{SW} S.~H.~Strogatz, R.~M.~Westervelt, ``Predicted power laws for delayed switching of charge-density waves,'' Phys.\ Rev.\ B \textbf{40}, 10501--10508 (1989).
+\bibitem{Kue} C.~Kuehn, ``Scaling of saddle-node bifurcations: degeneracies and rapid quantitative changes,'' J.\ Phys.\ A: Math.\ Theor.\ \textbf{42}, 045101 (2009); arXiv:0807.1546.
+\ifarxiv\else
+\bibitem{YB16} R.~Yellin-Bergovoy, E.~Heifetz, O.~M.~Umurhan, ``On the mechanism of self gravitating Rossby interfacial waves in proto-stellar accretion discs,'' Geophys.\ Astrophys.\ Fluid Dyn.\ \textbf{110}(3), 274--294 (2016), doi:10.1080/03091929.2016.1158816; arXiv:1503.08470.
+\bibitem{YB17} R.~Yellin-Bergovoy, E.~Heifetz, O.~M.~Umurhan, ``Physical mechanism of centrifugal-gravity wave resonant instability in azimuthally symmetric swirling flows,'' Phys.\ Rev.\ Fluids \textbf{2}, 104801 (2017), doi:10.1103/PhysRevFluids.2.104801; arXiv:1703.03027.
+\bibitem{YB21} R.~Yellin-Bergovoy, O.~M.~Umurhan, E.~Heifetz, ``A minimal model for vertical shear instability in protoplanetary accretion disks,'' Geophys.\ Astrophys.\ Fluid Dyn.\ \textbf{115}(5--6), 674--695 (2021), doi:10.1080/03091929.2021.1941921; arXiv:2106.04617.
+\fi
+\end{thebibliography}
+\end{document}

@@ -13,11 +13,12 @@ It is the second paper of a series. The first is "Rate, class, and the missing c
 |---|---|
 | `check/` | Every script of the paper and the result file each one wrote (JSON). The header of each script states what was predicted, and the pass condition, before its first run. |
 | `handoff/` | The two runs that were made on the corresponding author's computer: the scripts, the task notes and the results. |
+| `paper/` | The submitted version: `rate-class-pinned-token.tex`, the figures `fig-*.png`, and `rate-class-pinned-token.pdf`. |
 | `TRACE.md` | For each passage, table and figure of the paper, the result file its numbers come from. |
 | `LICENSE` | MIT, for the code. |
 | `LICENSE-CC-BY-4.0.md` | CC BY 4.0, for the text and figures. |
 
-The paper's source and figures are added with the submitted version.
+The paper as submitted to arXiv on 29 December 2026 (submission 8603757; the arXiv number is added here when the paper is announced) is in `paper/`: the LaTeX source, the six figures and the PDF.
 
 ## Predictions before runs
 
